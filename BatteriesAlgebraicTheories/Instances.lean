@@ -8,11 +8,9 @@ public import BatteriesAlgebraicTheories.Signatures
 public import BatteriesAlgebraicTheories.Identities
 public import BatteriesAlgebraicTheories.Theories
 
-@[expose] public section
-
 open Algebra
 
-protected def Nat.sig : UnitalRigSig Nat where
+@[expose] public protected def Nat.sig : UnitalRigSig Nat where
   add := Nat.add
   mul := Nat.mul
   zero := Nat.zero
@@ -20,14 +18,14 @@ protected def Nat.sig : UnitalRigSig Nat where
 
 namespace Algebra.Notation
 
-scoped instance : OfNat Nat (nat_lit 0) := ⟨Nat.sig.zero⟩
-scoped instance : OfNat Nat (nat_lit 1) := ⟨Nat.sig.one⟩
-scoped instance : Add Nat := ⟨Nat.sig.add⟩
-scoped instance : Mul Nat := ⟨Nat.sig.mul⟩
+public scoped instance : OfNat Nat (nat_lit 0) := ⟨Nat.sig.zero⟩
+public scoped instance : OfNat Nat (nat_lit 1) := ⟨Nat.sig.one⟩
+public scoped instance : Add Nat := ⟨Nat.sig.add⟩
+public scoped instance : Mul Nat := ⟨Nat.sig.mul⟩
 
 end Algebra.Notation
 
-instance Nat.instUnitalCommRig : UnitalCommRig Nat.sig where
+public instance Nat.instUnitalCommRig : UnitalCommRig Nat.sig where
   add_assoc := Nat.add_assoc
   add_comm := Nat.add_comm
   add_right_id := Nat.add_zero
@@ -37,14 +35,14 @@ instance Nat.instUnitalCommRig : UnitalCommRig Nat.sig where
   mul_right_distrib := Nat.right_distrib
   mul_right_zero := Nat.mul_zero
 
-protected def Int.sig : UnitalRingSig Int where
+@[expose] public protected def Int.sig : UnitalRingSig Int where
   add := Int.add
   mul := Int.mul
   neg := Int.neg
   zero := Int.ofNat 0
   one := Int.ofNat 1
 
-instance Int.instUnitalCommRing : UnitalCommRing Int.sig where
+public instance Int.instUnitalCommRing : UnitalCommRing Int.sig where
   add_assoc := Int.add_assoc
   add_comm := Int.add_comm
   add_right_id := Int.add_zero
@@ -56,23 +54,23 @@ instance Int.instUnitalCommRing : UnitalCommRing Int.sig where
 
 namespace Algebra.Notation
 
-scoped instance : OfNat Int (nat_lit 0) := ⟨Int.sig.zero⟩
-scoped instance : OfNat Int (nat_lit 1) := ⟨Int.sig.one⟩
-scoped instance : Neg Int := ⟨Int.sig.neg⟩
-scoped instance : Add Int := ⟨Int.sig.add⟩
-scoped instance : Sub Int := ⟨Int.sig.sub⟩
-scoped instance : Mul Int := ⟨Int.sig.mul⟩
+public scoped instance : OfNat Int (nat_lit 0) := ⟨Int.sig.zero⟩
+public scoped instance : OfNat Int (nat_lit 1) := ⟨Int.sig.one⟩
+public scoped instance : Neg Int := ⟨Int.sig.neg⟩
+public scoped instance : Add Int := ⟨Int.sig.add⟩
+public scoped instance : Sub Int := ⟨Int.sig.sub⟩
+public scoped instance : Mul Int := ⟨Int.sig.mul⟩
 
 end Algebra.Notation
 
-protected def Rat.sig : UnitalRingSig Rat where
+@[expose] public protected def Rat.sig : UnitalRingSig Rat where
   add := Rat.add
   mul := Rat.mul
   neg := Rat.neg
   zero := 0
   one := 1
 
-instance Rat.instUnitalCommRing : UnitalCommRing Rat.sig where
+public instance Rat.instUnitalCommRing : UnitalCommRing Rat.sig where
   add_assoc := Rat.add_assoc
   add_comm := Rat.add_comm
   add_right_id := Rat.add_zero
@@ -84,11 +82,11 @@ instance Rat.instUnitalCommRing : UnitalCommRing Rat.sig where
 
 namespace Algebra.Notation
 
-scoped instance : OfNat Rat (nat_lit 0) := ⟨Rat.sig.zero⟩
-scoped instance : OfNat Rat (nat_lit 1) := ⟨Rat.sig.one⟩
-scoped instance : Neg Rat := ⟨Rat.sig.neg⟩
-scoped instance : Add Rat := ⟨Rat.sig.add⟩
-scoped instance : Sub Rat := ⟨Rat.sig.sub⟩
-scoped instance : Mul Rat := ⟨Rat.sig.mul⟩
+public scoped instance : OfNat Rat (nat_lit 0) := ⟨Rat.sig.zero⟩
+public scoped instance : OfNat Rat (nat_lit 1) := ⟨Rat.sig.one⟩
+public scoped instance : Neg Rat := ⟨Rat.sig.neg⟩
+public scoped instance : Add Rat := ⟨Rat.sig.add⟩
+public scoped instance : Sub Rat := ⟨Rat.sig.sub⟩
+public scoped instance : Mul Rat := ⟨Rat.sig.mul⟩
 
 end Algebra.Notation
