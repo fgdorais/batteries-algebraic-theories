@@ -7,16 +7,14 @@ module
 public import BatteriesAlgebraicTheories.Theories.Basic
 public import BatteriesAlgebraicTheories.Theories.Semicategory
 
-@[expose] public section
-
 namespace Algebra
 variable {α} {β : α → α → Sort _}
 
-class Category (s : CategorySig β) : Prop extends Semicategory (no_index s.toSemicategorySig) where
+public class Category (s : CategorySig β) : Prop extends Semicategory (no_index s.toSemicategorySig) where
   protected dop_left_id {{a b}} (x : β a b) : s.op s.id x = x
   protected dop_right_id {{a b}} (x : β a b) : s.op x s.id = x
 
-protected abbrev Category.infer (s : CategorySig β) [DOpAssoc s.op] [DOpLeftId s.op s.id] [DOpRightId s.op s.id] : Category s where
+public protected abbrev Category.infer (s : CategorySig β) [DOpAssoc s.op] [DOpLeftId s.op s.id] [DOpRightId s.op s.id] : Category s where
   dop_assoc := dop_assoc _
   dop_left_id := dop_left_id _
   dop_right_id := dop_right_id _
@@ -24,16 +22,16 @@ protected abbrev Category.infer (s : CategorySig β) [DOpAssoc s.op] [DOpLeftId 
 namespace Category
 variable {s : CategorySig β} [Category s]
 
-instance : DOpLeftId (no_index s.op) (no_index s.id) := ⟨Category.dop_left_id⟩
-instance : DOpRightId (no_index s.op) (no_index s.id) := ⟨Category.dop_right_id⟩
+public instance : DOpLeftId (no_index s.op) (no_index s.id) := ⟨Category.dop_left_id⟩
+public instance : DOpRightId (no_index s.op) (no_index s.id) := ⟨Category.dop_right_id⟩
 
-instance : Semicategory (no_index s.toSemicategorySig) := Semicategory.infer _
+public instance : Semicategory (no_index s.toSemicategorySig) := Semicategory.infer _
 
 end Category
 
-class CancelCategory (s : CategorySig β) : Prop extends Category (no_index s), CancelSemicategory (no_index s.toSemicategorySig)
+public class CancelCategory (s : CategorySig β) : Prop extends Category (no_index s), CancelSemicategory (no_index s.toSemicategorySig)
 
-protected abbrev CancelCategory.infer (s : CategorySig β) [DOpAssoc s.op] [DOpLeftId s.op s.id] [DOpRightId s.op s.id] [DOpLeftCancel s.op] [DOpRightCancel s.op] : CancelCategory s where
+public protected abbrev CancelCategory.infer (s : CategorySig β) [DOpAssoc s.op] [DOpLeftId s.op s.id] [DOpRightId s.op s.id] [DOpLeftCancel s.op] [DOpRightCancel s.op] : CancelCategory s where
   dop_assoc := dop_assoc _
   dop_left_id := dop_left_id _
   dop_right_id := dop_right_id _
@@ -43,10 +41,10 @@ protected abbrev CancelCategory.infer (s : CategorySig β) [DOpAssoc s.op] [DOpL
 namespace CancelCategory
 variable {s : CategorySig β} [CancelCategory s]
 
-instance : DOpLeftCancel (no_index s.op) := ⟨CancelCategory.dop_left_cancel⟩
-instance : DOpRightCancel (no_index s.op) := ⟨CancelCategory.dop_right_cancel⟩
+public instance : DOpLeftCancel (no_index s.op) := ⟨CancelCategory.dop_left_cancel⟩
+public instance : DOpRightCancel (no_index s.op) := ⟨CancelCategory.dop_right_cancel⟩
 
-instance : CancelSemicategory (no_index s.toSemicategorySig) := CancelSemicategory.infer _
+public instance : CancelSemicategory (no_index s.toSemicategorySig) := CancelSemicategory.infer _
 
 end CancelCategory
 

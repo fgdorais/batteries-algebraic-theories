@@ -4,12 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-@[expose] public section
-
 namespace Algebra
 
 /-- Positions in a list. The reflection procedures use these to refer to atoms. -/
-inductive Index.{u} {α : Type u} : List α → Type u where
+public inductive Index.{u} {α : Type u} : List α → Type u where
   /-- The first position. -/
   | head {x : α} {xs : List α} : Index (x :: xs)
   /-- A position in the tail. -/
@@ -18,7 +16,7 @@ inductive Index.{u} {α : Type u} : List α → Type u where
 namespace Index
 variable {α : Type _}
 
-instance instDecidableEq : {xs : List α} → DecidableEq (Index xs)
+public instance instDecidableEq : {xs : List α} → DecidableEq (Index xs)
   | _::_, head, head => isTrue rfl
   | _::_, head, tail _ => isFalse (by intro; contradiction)
   | _::_, tail _, head => isFalse (by intro; contradiction)
@@ -28,13 +26,13 @@ instance instDecidableEq : {xs : List α} → DecidableEq (Index xs)
     | isFalse h => isFalse fun | rfl => h rfl
 
 /-- The element at a position. -/
-abbrev val : {xs : List α} → Index xs → α
+public abbrev val : {xs : List α} → Index xs → α
   | x::_, head => x
   | _::_, tail i => val i
 
-@[simp] theorem val_head (x : α) (xs : List α) : (head : Index (x :: xs)).val = x := rfl
+@[simp] public theorem val_head (x : α) (xs : List α) : (head : Index (x :: xs)).val = x := rfl
 
-@[simp] theorem val_tail (x : α) (xs : List α) (i : Index xs) : (tail (x:=x) i).val = i.val := rfl
+@[simp] public theorem val_tail (x : α) (xs : List α) (i : Index xs) : (tail (x:=x) i).val = i.val := rfl
 
 end Index
 
