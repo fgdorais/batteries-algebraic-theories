@@ -131,6 +131,14 @@ Algebra.Category.mk
 Algebra.Category.rec
 Algebra.Category.recOn
 Algebra.Category.toSemicategory	10491512178663898556
+Algebra.CategoryHom
+Algebra.CategoryHom.casesOn
+Algebra.CategoryHom.did_hom	4198431125167471687
+Algebra.CategoryHom.mk
+Algebra.CategoryHom.rec
+Algebra.CategoryHom.recOn
+Algebra.CategoryHom.toMonoidHom	4471560555863315325
+Algebra.CategoryHom.toSemicategoryHom	17029464022733362204
 Algebra.CategorySig
 Algebra.CategorySig.casesOn
 Algebra.CategorySig.ctorIdx
@@ -1034,6 +1042,13 @@ Algebra.Semicategory.instDOpAssocOp	4327675026793522531
 Algebra.Semicategory.mk
 Algebra.Semicategory.rec
 Algebra.Semicategory.recOn
+Algebra.SemicategoryHom
+Algebra.SemicategoryHom.casesOn
+Algebra.SemicategoryHom.dop_hom	2816165952806886323
+Algebra.SemicategoryHom.mk
+Algebra.SemicategoryHom.rec
+Algebra.SemicategoryHom.recOn
+Algebra.SemicategoryHom.toSemigroupHom	5020080397638063912
 Algebra.SemicategorySig
 Algebra.SemicategorySig.casesOn
 Algebra.SemicategorySig.ctorIdx
