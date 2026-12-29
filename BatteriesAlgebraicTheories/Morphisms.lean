@@ -59,4 +59,28 @@ class UnitalRigHom (s : UnitalRigSig α) (t : UnitalRigSig β) (h : α → β) e
 
 class UnitalRingHom (s : UnitalRingSig α) (t : UnitalRingSig β) (h : α → β) extends RingHom (no_index s.toRingSig) (no_index t.toRingSig) h, UnitalRigHom (no_index s.toUnitalRigSig) (no_index t.toUnitalRigSig) h
 
+section Category
+variable {α α' : Type _} {β : α → α → Sort _} {β' : α' → α' → Sort _}
+
+/-- A homomorphism of semicategories, with object map `f` and arrow map `h`. -/
+class SemicategoryHom (s : SemicategorySig β) (t : SemicategorySig β') (f : α → α') (h : {{a b : α}} → β a b → β' (f a) (f b)) : Prop where
+  dop_hom {{a b c}} (x : β b c) (y : β a b) : h (s.op x y) = t.op (h x) (h y)
+export SemicategoryHom (dop_hom)
+
+/-- A homomorphism of categories, that is, a functor, with object map `f` and arrow map `h`. -/
+class CategoryHom (s : CategorySig β) (t : CategorySig β') (f : α → α') (h : {{a b : α}} → β a b → β' (f a) (f b)) : Prop extends SemicategoryHom (no_index s.toSemicategorySig) (no_index t.toSemicategorySig) f h where
+  did_hom (a) : h (s.id (a:=a)) = t.id
+export CategoryHom (did_hom)
+
+/-- A homomorphism of semicategories restricts to the arrows from an object to itself. -/
+instance SemicategoryHom.toSemigroupHom (s : SemicategorySig β) (t : SemicategorySig β') (f : α → α') (h : {{a b : α}} → β a b → β' (f a) (f b)) [self : SemicategoryHom s t f h] (a : α) : SemigroupHom (no_index (s.toSemigroupSig a)) (no_index (t.toSemigroupSig (f a))) (h (a:=a) (b:=a)) where
+  op_hom := self.dop_hom (a:=a) (b:=a) (c:=a)
+
+/-- A functor restricts to the arrows from an object to itself. -/
+instance CategoryHom.toMonoidHom (s : CategorySig β) (t : CategorySig β') (f : α → α') (h : {{a b : α}} → β a b → β' (f a) (f b)) [self : CategoryHom s t f h] (a : α) : MonoidHom (no_index (s.toMonoidSig a)) (no_index (t.toMonoidSig (f a))) (h (a:=a) (b:=a)) where
+  op_hom := self.dop_hom (a:=a) (b:=a) (c:=a)
+  id_hom := self.did_hom a
+
+end Category
+
 end Algebra
