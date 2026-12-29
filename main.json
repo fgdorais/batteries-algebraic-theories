@@ -1,0 +1,58 @@
+{
+ "schema": 1,
+ "repo": "fgdorais/batteries-algebraic-theories",
+ "branch": "main",
+ "sha": "a54c2e8a1dc74588a23c451314bc235e9a9c5c84",
+ "run": "https://github.com/fgdorais/batteries-algebraic-theories/actions/runs/52508731482",
+ "time": "2026-12-29T11:16:23+00:00",
+ "toolchain": "leanprover/lean4:v4.38.0-rc2",
+ "packages": [
+  {
+   "name": "batteries",
+   "url": "https://github.com/leanprover-community/batteries",
+   "rev": "22e7ff97d04609a39a33522f3057e47acc38d8c7",
+   "inputRev": "main",
+   "subDir": null
+  }
+ ],
+ "modules": [
+  "BatteriesAlgebraicTheories",
+  "BatteriesAlgebraicTheories.Identities",
+  "BatteriesAlgebraicTheories.Instances",
+  "BatteriesAlgebraicTheories.Morphisms",
+  "BatteriesAlgebraicTheories.Reflection",
+  "BatteriesAlgebraicTheories.Reflection.CommGroup",
+  "BatteriesAlgebraicTheories.Reflection.CommMonoid",
+  "BatteriesAlgebraicTheories.Reflection.Group",
+  "BatteriesAlgebraicTheories.Reflection.Index",
+  "BatteriesAlgebraicTheories.Reflection.Monoid",
+  "BatteriesAlgebraicTheories.Reflection.Semigroup",
+  "BatteriesAlgebraicTheories.Signatures",
+  "BatteriesAlgebraicTheories.Theories",
+  "BatteriesAlgebraicTheories.Theories.Basic",
+  "BatteriesAlgebraicTheories.Theories.Category",
+  "BatteriesAlgebraicTheories.Theories.Group",
+  "BatteriesAlgebraicTheories.Theories.Groupoid",
+  "BatteriesAlgebraicTheories.Theories.Monoid",
+  "BatteriesAlgebraicTheories.Theories.Rig",
+  "BatteriesAlgebraicTheories.Theories.Ring",
+  "BatteriesAlgebraicTheories.Theories.Semicategory",
+  "BatteriesAlgebraicTheories.Theories.Semigroup",
+  "BatteriesAlgebraicTheories.Theories.Semiring",
+  "BatteriesAlgebraicTheories.Theories.UnitalRig",
+  "BatteriesAlgebraicTheories.Theories.UnitalRing",
+  "BatteriesAlgebraicTheories.Theories.UnitalSemiring",
+  "BatteriesAlgebraicTheoriesTest",
+  "BatteriesAlgebraicTheoriesTest.Implications",
+  "BatteriesAlgebraicTheoriesTest.Reflection.CommGroup",
+  "BatteriesAlgebraicTheoriesTest.Reflection.CommMonoid",
+  "BatteriesAlgebraicTheoriesTest.Reflection.Group",
+  "BatteriesAlgebraicTheoriesTest.Reflection.Monoid",
+  "BatteriesAlgebraicTheoriesTest.Reflection.Semigroup"
+ ],
+ "declarations": {
+  "count": 1864,
+  "sha256": "0ee2e930c8e8f1cb8d035da872d7b307c6de8c3492c8dd47ded8859a54f52776",
+  "file": "main.decls.txt"
+ }
+}
