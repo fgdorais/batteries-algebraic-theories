@@ -1,6 +1,7 @@
 module
 
 import BatteriesAlgebraicTheoriesTest.Implications
+import BatteriesAlgebraicTheoriesTest.Morphisms
 import BatteriesAlgebraicTheoriesTest.Reflection.CommGroup
 import BatteriesAlgebraicTheoriesTest.Reflection.CommMonoid
 import BatteriesAlgebraicTheoriesTest.Reflection.Group
