@@ -17,7 +17,8 @@ parts of a ring are covered by the same theorems.
   semirings, rigs and rings, with their unital, commutative and cancellative variants, and
   semicategories, categories and groupoids. Each class asks for few axioms and derives the other
   laws. The `infer` function of a theory builds an instance from the laws that are already known.
-- `BatteriesAlgebraicTheories.Morphisms` defines the homomorphisms between models.
+- `BatteriesAlgebraicTheories.Morphisms` defines the homomorphisms between models, including functors
+  between categories.
 - `BatteriesAlgebraicTheories.Instances` provides the usual structures on `Nat`, `Int` and `Rat`,
   as `Nat.sig`, `Int.sig` and `Rat.sig`.
 - `BatteriesAlgebraicTheories.Reflection` decides equations in semigroups, monoids, commutative
