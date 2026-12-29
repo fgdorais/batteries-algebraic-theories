@@ -1,0 +1,8 @@
+module
+
+import BatteriesAlgebraicTheoriesTest.Implications
+import BatteriesAlgebraicTheoriesTest.Reflection.CommGroup
+import BatteriesAlgebraicTheoriesTest.Reflection.CommMonoid
+import BatteriesAlgebraicTheoriesTest.Reflection.Group
+import BatteriesAlgebraicTheoriesTest.Reflection.Monoid
+import BatteriesAlgebraicTheoriesTest.Reflection.Semigroup

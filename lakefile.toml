@@ -1,10 +1,14 @@
-name = "batteries-cell-test"
-defaultTargets = ["BatteriesCell"]
+name = "batteries-algebraic-theories"
+defaultTargets = ["BatteriesAlgebraicTheories", "BatteriesAlgebraicTheoriesTest"]
 
 [[lean_lib]]
-name = "BatteriesCell"
+name = "BatteriesAlgebraicTheories"
+
+[[lean_lib]]
+name = "BatteriesAlgebraicTheoriesTest"
 
 [[require]]
 name = "batteries"
-git = "https://github.com/leanprover-community/batteries"
-rev = "main"
+git = "https://github.com/leanprover/downstream-lean4"
+rev = "green"
+subDir = "batteries"
