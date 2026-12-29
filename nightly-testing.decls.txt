@@ -26,8 +26,6 @@ Algebra.CancelCommRig.add_right_cancel	13693930825501685469
 Algebra.CancelCommRig.add_right_id	15265908926885907670
 Algebra.CancelCommRig.casesOn
 Algebra.CancelCommRig.infer
-Algebra.CancelCommRig.instOpRightCancelAdd	13339442012894183129
-Algebra.CancelCommRig.instOpRightIdAddZero	734237864174432614
 Algebra.CancelCommRig.mk
 Algebra.CancelCommRig.rec
 Algebra.CancelCommRig.recOn
@@ -37,8 +35,6 @@ Algebra.CancelCommRig.toCommSemiring	1072453471613099733
 Algebra.CancelCommSemigroup
 Algebra.CancelCommSemigroup.casesOn
 Algebra.CancelCommSemigroup.infer
-Algebra.CancelCommSemigroup.instOpLeftCancelOp	14633276257403894303
-Algebra.CancelCommSemigroup.instOpRightCancelOp	5939827383263378082
 Algebra.CancelCommSemigroup.mk
 Algebra.CancelCommSemigroup.op_left_cancel	10722991476874631193
 Algebra.CancelCommSemigroup.op_right_cancel	11313682629298989664
@@ -62,10 +58,6 @@ Algebra.CancelRig.add_right_cancel	2573338328138839509
 Algebra.CancelRig.add_right_id	10668674848437796840
 Algebra.CancelRig.casesOn
 Algebra.CancelRig.infer
-Algebra.CancelRig.instOpLeftNilMulZero	17082132244518670436
-Algebra.CancelRig.instOpRightCancelAdd	16642728047247946880
-Algebra.CancelRig.instOpRightIdAddZero	8726052569220705387
-Algebra.CancelRig.instOpRightNilMulZero	6778260794822088992
 Algebra.CancelRig.mk
 Algebra.CancelRig.mul_left_zero	12309782220255377232
 Algebra.CancelRig.mul_right_zero	10966728186306124283
@@ -170,7 +162,7 @@ Algebra.CommGroup.Expr.cons.sizeOf_spec	7587456952594435160
 Algebra.CommGroup.Expr.ctorElim
 Algebra.CommGroup.Expr.ctorElimType
 Algebra.CommGroup.Expr.ctorIdx
-Algebra.CommGroup.Expr.eval
+Algebra.CommGroup.Expr.eval	3641046945857955444
 Algebra.CommGroup.Expr.eval_cons_neg_succ	16640886164685447335
 Algebra.CommGroup.Expr.eval_cons_one	12238324129677103742
 Algebra.CommGroup.Expr.eval_cons_pos_succ	11583416779629038859
@@ -178,17 +170,12 @@ Algebra.CommGroup.Expr.eval_cons_zero	12457018609505637727
 Algebra.CommGroup.Expr.eval_id	6581259861892728752
 Algebra.CommGroup.Expr.eval_inv	9025832821515213444
 Algebra.CommGroup.Expr.eval_lift	3331721434937727261
-Algebra.CommGroup.Expr.eval_mk	17719764725116640622
 Algebra.CommGroup.Expr.eval_op	3869091150292337
 Algebra.CommGroup.Expr.id
 Algebra.CommGroup.Expr.instDecidableEq
 Algebra.CommGroup.Expr.instSig	12968529281169588235
 Algebra.CommGroup.Expr.inv
-Algebra.CommGroup.Expr.inv_mk	7236851133998688989
 Algebra.CommGroup.Expr.lift
-Algebra.CommGroup.Expr.mk
-Algebra.CommGroup.Expr.mk_op_mk	17838275969503530666
-Algebra.CommGroup.Expr.mk_split	7863050482023073485
 Algebra.CommGroup.Expr.nil
 Algebra.CommGroup.Expr.nil.elim
 Algebra.CommGroup.Expr.nil.sizeOf_spec	6512658643340306089
@@ -202,9 +189,6 @@ Algebra.CommGroup.Expr.op_right_inv	13320475477675638195
 Algebra.CommGroup.Expr.rec
 Algebra.CommGroup.Expr.recOn
 Algebra.CommGroup.Expr.sig
-Algebra.CommGroup.Expr.split
-Algebra.CommGroup.Expr.split_cons	1920709946954267978
-Algebra.CommGroup.Expr.split_nil	13859090294006245448
 Algebra.CommGroup.Reflect
 Algebra.CommGroup.Reflect.Var
 Algebra.CommGroup.Reflect.Var.casesOn
@@ -260,8 +244,7 @@ Algebra.CommMonoid.Expr.cons.sizeOf_spec	7648158932930055532
 Algebra.CommMonoid.Expr.ctorElim
 Algebra.CommMonoid.Expr.ctorElimType
 Algebra.CommMonoid.Expr.ctorIdx
-Algebra.CommMonoid.Expr.eval
-Algebra.CommMonoid.Expr.eval.eq_def	13568338083643727903
+Algebra.CommMonoid.Expr.eval	137616705094360385
 Algebra.CommMonoid.Expr.eval_cons_succ	4451772767343201980
 Algebra.CommMonoid.Expr.eval_cons_zero	15620857521574779195
 Algebra.CommMonoid.Expr.eval_id	11456486986816195538
@@ -312,8 +295,6 @@ Algebra.CommMonoid.Reflect.recOn
 Algebra.CommMonoid.casesOn
 Algebra.CommMonoid.infer
 Algebra.CommMonoid.instMonoid	15626543595843324886
-Algebra.CommMonoid.instOpLeftIdOpId	12912947232091100339
-Algebra.CommMonoid.instOpRightIdOpId	4980363866425948113
 Algebra.CommMonoid.mk
 Algebra.CommMonoid.op_left_id	17207335364265095789
 Algebra.CommMonoid.op_right_id	13595655936031197224
@@ -325,9 +306,6 @@ Algebra.CommRig
 Algebra.CommRig.add_right_id	13372533038782056133
 Algebra.CommRig.casesOn
 Algebra.CommRig.infer
-Algebra.CommRig.instOpLeftNilMulZero	8763227366375374418
-Algebra.CommRig.instOpRightIdAddZero	11939192819248743342
-Algebra.CommRig.instOpRightNilMulZero	13040596789457193455
 Algebra.CommRig.mk
 Algebra.CommRig.mul_left_zero	1876300039001868078
 Algebra.CommRig.mul_right_zero	962098712568916586
@@ -340,8 +318,6 @@ Algebra.CommRing.add_right_id	4179622542284159319
 Algebra.CommRing.add_right_inv	14115264688995116150
 Algebra.CommRing.casesOn
 Algebra.CommRing.infer
-Algebra.CommRing.instOpRightIdAddZero	6702591116158624530
-Algebra.CommRing.instOpRightInvAddNegZero	16006902066089236221
 Algebra.CommRing.mk
 Algebra.CommRing.rec
 Algebra.CommRing.recOn
@@ -368,12 +344,6 @@ Algebra.CommSemiring.add_assoc	6987866389134638997
 Algebra.CommSemiring.add_comm	6305048202649894524
 Algebra.CommSemiring.casesOn
 Algebra.CommSemiring.infer
-Algebra.CommSemiring.instOpAssocAdd	605020547741115676
-Algebra.CommSemiring.instOpAssocMul	14861950913079533645
-Algebra.CommSemiring.instOpCommAdd	6882478959224724097
-Algebra.CommSemiring.instOpCommMul	16212863721457833578
-Algebra.CommSemiring.instOpLeftDistribMulAdd	8073834307514030803
-Algebra.CommSemiring.instOpRightDistribMulAdd	1201196558693576091
 Algebra.CommSemiring.mk
 Algebra.CommSemiring.mul_assoc	17867231226878469688
 Algebra.CommSemiring.mul_comm	5477477725859840952
@@ -484,7 +454,7 @@ Algebra.Group.Expr
 Algebra.Group.Expr.casesOn
 Algebra.Group.Expr.ctorIdx
 Algebra.Group.Expr.eq	133930760446397452
-Algebra.Group.Expr.eval
+Algebra.Group.Expr.eval	5764225758416332917
 Algebra.Group.Expr.eval_id	9682556658553338058
 Algebra.Group.Expr.eval_inv	15410844971172356869
 Algebra.Group.Expr.eval_lift	2575992818100745597
@@ -547,12 +517,11 @@ Algebra.Group.Word.casesOn
 Algebra.Group.Word.ctorElim
 Algebra.Group.Word.ctorElimType
 Algebra.Group.Word.ctorIdx
-Algebra.Group.Word.eval
+Algebra.Group.Word.eval	17313991159959818780
 Algebra.Group.Word.eval_id	11916855944088575123
 Algebra.Group.Word.eval_lift	18260214702749897381
 Algebra.Group.Word.eval_neg	4847296931363717822
 Algebra.Group.Word.eval_pos	7025323994550709589
-Algebra.Group.Word.eval_rapp	2805097689917336333
 Algebra.Group.Word.eval_raux	6577750354132768083
 Algebra.Group.Word.eval_rinv	6642909889787364730
 Algebra.Group.Word.eval_rneg	14403144522859245520
@@ -561,12 +530,9 @@ Algebra.Group.Word.id
 Algebra.Group.Word.id.elim
 Algebra.Group.Word.id.sizeOf_spec	11703298282562418299
 Algebra.Group.Word.instDecidableEq
-Algebra.Group.Word.isReduced
+Algebra.Group.Word.isReduced	610473811934210394
 Algebra.Group.Word.isReduced_id	14607309187843704029
 Algebra.Group.Word.isReduced_lift	4083658356697190793
-Algebra.Group.Word.isReduced_neg_tail	1352107950742858901
-Algebra.Group.Word.isReduced_pos_tail	11921188619517137768
-Algebra.Group.Word.isReduced_rapp	5109166081163414286
 Algebra.Group.Word.isReduced_raux	3644825674683270989
 Algebra.Group.Word.isReduced_rinv	15359058993112697859
 Algebra.Group.Word.isReduced_rneg	1983291437386905392
@@ -586,42 +552,19 @@ Algebra.Group.Word.pos.inj	5818148329899001866
 Algebra.Group.Word.pos.injEq	4473912496456160924
 Algebra.Group.Word.pos.noConfusion
 Algebra.Group.Word.pos.sizeOf_spec	3128918649981708592
-Algebra.Group.Word.rapp
-Algebra.Group.Word.rapp_assoc	12376731513212853629
-Algebra.Group.Word.rapp_eq	9419298288537532942
-Algebra.Group.Word.rapp_id	4382457169154457360
-Algebra.Group.Word.rapp_raux_compat	4806135823089482912
-Algebra.Group.Word.rapp_rneg_left	639785267812389944
-Algebra.Group.Word.rapp_rpos_left	4161824410269287436
 Algebra.Group.Word.raux
-Algebra.Group.Word.raux_eq	3689765652467840585
-Algebra.Group.Word.raux_id	8772049321699584438
-Algebra.Group.Word.raux_rapp_compat	639821999717571163
-Algebra.Group.Word.raux_raux_compat	38879247742896048
-Algebra.Group.Word.raux_rneg_left	3822631579591141940
-Algebra.Group.Word.raux_rpos_left	594522506917698272
-Algebra.Group.Word.raux_self	8300566813793623011
 Algebra.Group.Word.rec
 Algebra.Group.Word.recOn
 Algebra.Group.Word.rinv
-Algebra.Group.Word.rinv_eq	7495120114710895612
-Algebra.Group.Word.rinv_raux	11915242320618470
-Algebra.Group.Word.rinv_rinv	13151552069651740217
 Algebra.Group.Word.rneg
-Algebra.Group.Word.rneg_rpos_cancel	16659960462065272136
 Algebra.Group.Word.rpos
-Algebra.Group.Word.rpos_rneg_cancel	13239778263900620883
 Algebra.Group.casesOn
 Algebra.Group.infer
 Algebra.Group.instGroupoidUnitToGroupoidSig	10208090318384890351
 Algebra.Group.instInvIdInvId	13258752495796385105
 Algebra.Group.instInvInvolInv	15137446202073550083
 Algebra.Group.instInvOpInvOp	5651093920160892667
-Algebra.Group.instOpLeftCancelOp	2693948976667107583
-Algebra.Group.instOpLeftIdOpId	5420849833492628952
 Algebra.Group.instOpLeftInvOpInvId	14584347434503269834
-Algebra.Group.instOpRightCancelOp	12112349552383703188
-Algebra.Group.instOpRightIdOpId	15038040472045592648
 Algebra.Group.instOpRightInvOpInvId	17130912912810601168
 Algebra.Group.mk
 Algebra.Group.op_right_id	3512642241047890816
@@ -670,12 +613,7 @@ Algebra.Groupoid.instCancelCategory	17398373298063856838
 Algebra.Groupoid.instDInvIdInvId	7946594554262615283
 Algebra.Groupoid.instDInvInvolInv	14296388006278400181
 Algebra.Groupoid.instDInvOpInvOp	11045605906150971310
-Algebra.Groupoid.instDOpAssocOp	15020548143201094650
-Algebra.Groupoid.instDOpLeftCancelOp	13611790287177493041
-Algebra.Groupoid.instDOpLeftIdOpId	4396062676081969725
 Algebra.Groupoid.instDOpLeftInvOpInvId	7770861330260970182
-Algebra.Groupoid.instDOpRightCancelOp	16502182061881338317
-Algebra.Groupoid.instDOpRightIdOpId	15273006708681971045
 Algebra.Groupoid.instDOpRightInvOpInvId	11215555186818357052
 Algebra.Groupoid.mk
 Algebra.Groupoid.rec
@@ -770,7 +708,7 @@ Algebra.Monoid.Expr.casesOn
 Algebra.Monoid.Expr.ctorElim
 Algebra.Monoid.Expr.ctorElimType
 Algebra.Monoid.Expr.ctorIdx
-Algebra.Monoid.Expr.eval
+Algebra.Monoid.Expr.eval	13282946235726825891
 Algebra.Monoid.Expr.eval_id	13384565767542267092
 Algebra.Monoid.Expr.eval_lift	503977343613529137
 Algebra.Monoid.Expr.eval_ofSemigroup	10605092750924965903
@@ -965,7 +903,6 @@ Algebra.Rig.add_right_id	788711827144630834
 Algebra.Rig.casesOn
 Algebra.Rig.infer
 Algebra.Rig.instOpLeftNilMulZero	4348701610920356880
-Algebra.Rig.instOpRightIdAddZero	11998805564027594522
 Algebra.Rig.instOpRightNilMulZero	2160413334229338518
 Algebra.Rig.mk
 Algebra.Rig.mul_left_zero	1839300606634416023
@@ -1002,8 +939,6 @@ Algebra.Ring.add_right_id	2237194606419287166
 Algebra.Ring.add_right_inv	17828806303757505918
 Algebra.Ring.casesOn
 Algebra.Ring.infer
-Algebra.Ring.instOpRightIdAddZero	10696212544648514547
-Algebra.Ring.instOpRightInvAddNegZero	9428491042760493026
 Algebra.Ring.mk
 Algebra.Ring.rec
 Algebra.Ring.recOn
@@ -1079,7 +1014,7 @@ Algebra.Semigroup.Expr.casesOn
 Algebra.Semigroup.Expr.ctorElim
 Algebra.Semigroup.Expr.ctorElimType
 Algebra.Semigroup.Expr.ctorIdx
-Algebra.Semigroup.Expr.eval
+Algebra.Semigroup.Expr.eval	8564662595171832454
 Algebra.Semigroup.Expr.eval_app	3078904503869665495
 Algebra.Semigroup.Expr.eval_lift	428229825198391483
 Algebra.Semigroup.Expr.eval_op	3017033342038644066
@@ -1159,9 +1094,6 @@ Algebra.Semiring.add_assoc	5195128918148110254
 Algebra.Semiring.add_comm	3279783549267571591
 Algebra.Semiring.casesOn
 Algebra.Semiring.infer
-Algebra.Semiring.instOpAssocAdd	436229393373909567
-Algebra.Semiring.instOpAssocMul	17944944496542721399
-Algebra.Semiring.instOpCommAdd	4547533226308130333
 Algebra.Semiring.instOpLeftDistribMulAdd	8394575483029031529
 Algebra.Semiring.instOpRightDistribMulAdd	13509595464888522433
 Algebra.Semiring.mk
@@ -1210,7 +1142,6 @@ Algebra.UnitalCommRig.toUnitalRig	5570913369252256541
 Algebra.UnitalCommRing
 Algebra.UnitalCommRing.casesOn
 Algebra.UnitalCommRing.infer
-Algebra.UnitalCommRing.instOpRightIdMulOne	1414670492177414360
 Algebra.UnitalCommRing.mk
 Algebra.UnitalCommRing.mul_right_id	16787509752597817663
 Algebra.UnitalCommRing.rec
@@ -1223,8 +1154,6 @@ Algebra.UnitalCommRing.toUnitalRing	14509606451469246702
 Algebra.UnitalCommSemiring
 Algebra.UnitalCommSemiring.casesOn
 Algebra.UnitalCommSemiring.infer
-Algebra.UnitalCommSemiring.instOpLeftIdMulOne	4738299191923993037
-Algebra.UnitalCommSemiring.instOpRightIdMulOne	10198120327214226441
 Algebra.UnitalCommSemiring.mk
 Algebra.UnitalCommSemiring.mul_left_id	17814596196871252397
 Algebra.UnitalCommSemiring.mul_right_id	8992860526976299260
@@ -1270,8 +1199,6 @@ Algebra.UnitalRigSig.toUnitalSemiringSig
 Algebra.UnitalRing
 Algebra.UnitalRing.casesOn
 Algebra.UnitalRing.infer
-Algebra.UnitalRing.instOpLeftIdMulOne	5148696287697677757
-Algebra.UnitalRing.instOpRightIdMulOne	11319101970501402638
 Algebra.UnitalRing.mk
 Algebra.UnitalRing.mul_left_id	5133890967018137522
 Algebra.UnitalRing.mul_right_id	16915333747559207375
@@ -1308,8 +1235,6 @@ Algebra.UnitalRingSig.toUnitalSemiringSig
 Algebra.UnitalSemiring
 Algebra.UnitalSemiring.casesOn
 Algebra.UnitalSemiring.infer
-Algebra.UnitalSemiring.instOpLeftIdMulOne	15879129220970097055
-Algebra.UnitalSemiring.instOpRightIdMulOne	11090717878433188281
 Algebra.UnitalSemiring.mk
 Algebra.UnitalSemiring.mul_left_id	13884549674818873588
 Algebra.UnitalSemiring.mul_right_id	343726641089469586
