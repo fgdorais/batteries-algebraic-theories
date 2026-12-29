@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/batteries-algebraic-theories",
  "branch": "nightly-testing",
- "sha": "2bc6f705a7ff95f9bccdb1659856a011baaf2eb6",
- "run": "https://github.com/fgdorais/batteries-algebraic-theories/actions/runs/52591484576",
- "time": "2026-12-29T19:01:32+00:00",
+ "sha": "f67dbbf929020c3804bf7eeb9426e181658bc07e",
+ "run": "https://github.com/fgdorais/batteries-algebraic-theories/actions/runs/52637292388",
+ "time": "2026-12-29T23:32:22+00:00",
  "toolchain": "leanprover/lean4:nightly-2026-12-29",
  "packages": [
   {
@@ -44,6 +44,7 @@
   "BatteriesAlgebraicTheories.Theories.UnitalSemiring",
   "BatteriesAlgebraicTheoriesTest",
   "BatteriesAlgebraicTheoriesTest.Implications",
+  "BatteriesAlgebraicTheoriesTest.Morphisms",
   "BatteriesAlgebraicTheoriesTest.Reflection.CommGroup",
   "BatteriesAlgebraicTheoriesTest.Reflection.CommMonoid",
   "BatteriesAlgebraicTheoriesTest.Reflection.Group",
@@ -51,8 +52,8 @@
   "BatteriesAlgebraicTheoriesTest.Reflection.Semigroup"
  ],
  "declarations": {
-  "count": 1864,
-  "sha256": "0ee2e930c8e8f1cb8d035da872d7b307c6de8c3492c8dd47ded8859a54f52776",
+  "count": 1884,
+  "sha256": "2043c92362ab6eb7e00ce564805b2bcc0d31f6137cc82c5d2efca4939fded514",
   "file": "nightly-testing.decls.txt"
  }
 }
