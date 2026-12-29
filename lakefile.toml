@@ -1,8 +1,11 @@
-name = "batteries-cell-test"
-defaultTargets = ["BatteriesCell"]
+name = "batteries-algebraic-theories"
+defaultTargets = ["BatteriesAlgebraicTheories", "BatteriesAlgebraicTheoriesTest"]
 
 [[lean_lib]]
-name = "BatteriesCell"
+name = "BatteriesAlgebraicTheories"
+
+[[lean_lib]]
+name = "BatteriesAlgebraicTheoriesTest"
 
 [[require]]
 name = "batteries"
