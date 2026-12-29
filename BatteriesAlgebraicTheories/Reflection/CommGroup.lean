@@ -8,11 +8,9 @@ public import Batteries.Data.Nat.Basic
 public import BatteriesAlgebraicTheories.Theories.Group
 public import BatteriesAlgebraicTheories.Reflection.CommMonoid
 
-@[expose] public section
-
 namespace Algebra.CommGroup
 
-inductive Expr {α : Type _} : List α → Type _
+public inductive Expr {α : Type _} : List α → Type _
 | nil : Expr []
 | cons (n : Int) {x : α} {xs : List α} : Expr xs → Expr (x :: xs)
 
@@ -45,7 +43,7 @@ private theorem subNatNat_neg (m n) : -Int.subNatNat m n = Int.subNatNat n m := 
 
 end SubNatNat
 
-instance instDecidableEq {α} : {xs : List α} → DecidableEq (Expr xs)
+public instance instDecidableEq {α} : {xs : List α} → DecidableEq (Expr xs)
 | [], nil, nil => Decidable.isTrue rfl
 | _::_, cons m a, cons n b =>
   match instDecidableEq a b, (inferInstance : Decidable (m = n)) with
@@ -53,39 +51,39 @@ instance instDecidableEq {α} : {xs : List α} → DecidableEq (Expr xs)
   | isFalse h, _ => isFalse fun | rfl => h rfl
   | _, isFalse h => isFalse fun | rfl => h rfl
 
-abbrev lift {α} (x : α) {xs : List α} : Expr xs → Expr (x :: xs) := cons 0
+public abbrev lift {α} (x : α) {xs : List α} : Expr xs → Expr (x :: xs) := cons 0
 
-protected def id {α} : {xs : List α} → Expr xs
+@[expose] public protected def id {α} : {xs : List α} → Expr xs
 | [] => nil
 | _::_ => cons 0 Expr.id
 
-protected def inv {α} : {xs : List α} → Expr xs → Expr xs
+@[expose] public protected def inv {α} : {xs : List α} → Expr xs → Expr xs
 | [], _ => nil
 | _::_, cons n a => cons (-n) (Expr.inv a)
 
-protected def op {α} : {xs : List α} → Expr xs → Expr xs → Expr xs
+@[expose] public protected def op {α} : {xs : List α} → Expr xs → Expr xs → Expr xs
 | [], _, _ => nil
 | _::_, cons m a, cons n b => cons (m + n) (Expr.op a b)
 
-def mk {α} : {xs : List α} → CommMonoid.Expr xs → CommMonoid.Expr xs → Expr xs
+private def mk {α} : {xs : List α} → CommMonoid.Expr xs → CommMonoid.Expr xs → Expr xs
 | [], .nil, .nil => nil
 | _::_, .cons m a, .cons n b => cons (Int.subNatNat m n) (mk a b)
 
-def split {α} : {xs : List α} → Expr xs → CommMonoid.Expr xs × CommMonoid.Expr xs
+private def split {α} : {xs : List α} → Expr xs → CommMonoid.Expr xs × CommMonoid.Expr xs
 | [], _ => (.nil,.nil)
 | _::_, cons m a =>
   match m, split a with
   | .ofNat m, (ap, an) => (.cons m ap, .cons 0 an)
   | .negSucc m, (ap, an) => (.cons 0 ap, .cons (m+1) an)
 
-@[simp] theorem split_nil : (Expr.nil : Expr (α:=α) []).split = (.nil, .nil) := rfl
+@[simp] private theorem split_nil : (Expr.nil : Expr (α:=α) []).split = (.nil, .nil) := by rfl
 
-theorem split_cons {x : α} {xs : List α} (a : Expr xs) (m) : (Expr.cons m a : Expr (x :: xs)).split =
+private theorem split_cons {x : α} {xs : List α} (a : Expr xs) (m) : (Expr.cons m a : Expr (x :: xs)).split =
   match m, split a with
   | .ofNat m, (ap, an) => (.cons m ap, .cons 0 an)
   | .negSucc m, (ap, an) => (.cons 0 ap, .cons (m+1) an) := rfl
 
-theorem inv_mk {α} {xs : List α} (a b : CommMonoid.Expr xs) : .inv (mk a b) = mk b a := by
+private theorem inv_mk {α} {xs : List α} (a b : CommMonoid.Expr xs) : .inv (mk a b) = mk b a := by
   induction xs with
   | nil =>
     match a, b with
@@ -99,7 +97,7 @@ theorem inv_mk {α} {xs : List α} (a b : CommMonoid.Expr xs) : .inv (mk a b) = 
       rw [subNatNat_neg]
       rw [ih]
 
-theorem mk_op_mk {α} {xs : List α} (a₁ b₁ a₂ b₂ : CommMonoid.Expr xs) : .op (mk a₁ b₁) (mk a₂ b₂) = mk (.op a₁ a₂) (.op b₁ b₂) := by
+private theorem mk_op_mk {α} {xs : List α} (a₁ b₁ a₂ b₂ : CommMonoid.Expr xs) : .op (mk a₁ b₁) (mk a₂ b₂) = mk (.op a₁ a₂) (.op b₁ b₂) := by
   induction xs with
   | nil =>
     match a₁, a₂, b₁, b₂ with
@@ -116,7 +114,7 @@ theorem mk_op_mk {α} {xs : List α} (a₁ b₁ a₂ b₂ : CommMonoid.Expr xs) 
       rw [subNatNat_add]
       rw [ih]
 
-theorem mk_split {α} {xs : List α} (a : Expr xs) : mk a.split.fst a.split.snd = a := by
+private theorem mk_split {α} {xs : List α} (a : Expr xs) : mk a.split.fst a.split.snd = a := by
   induction xs with
   | nil =>
     match a with
@@ -137,18 +135,18 @@ theorem mk_split {α} {xs : List α} (a : Expr xs) : mk a.split.fst a.split.snd 
 section Eval
 variable {α} (s : GroupSig α)
 
-def eval {xs : List α} (a : Expr xs) : α :=
+public def eval {xs : List α} (a : Expr xs) : α :=
   match a.split with
   | (ap, an) => s.op (ap.eval s.toMonoidSig) (s.inv (an.eval s.toMonoidSig))
 
-@[simp] theorem eval_cons_zero {x : α} {xs : List α} (a : Expr xs) : eval s (Expr.cons (x:=x) 0 a) = eval s a := by
+@[simp] public theorem eval_cons_zero {x : α} {xs : List α} (a : Expr xs) : eval s (Expr.cons (x:=x) 0 a) = eval s a := by
   simp only [eval, split_cons]
   match a.split with
   | (ap, an) =>
     rw [CommMonoid.Expr.eval_cons_zero]
     rw [CommMonoid.Expr.eval_cons_zero]
 
-@[simp] theorem eval_cons_one [CommGroup s] {x : α} {xs : List α} (a : Expr xs) : eval s (Expr.cons (x:=x) 1 a) = s.op x (eval s a) := by
+@[simp] public theorem eval_cons_one [CommGroup s] {x : α} {xs : List α} (a : Expr xs) : eval s (Expr.cons (x:=x) 1 a) = s.op x (eval s a) := by
   simp only [eval, split_cons]
   match a.split with
   | (ap, an) =>
@@ -157,14 +155,14 @@ def eval {xs : List α} (a : Expr xs) : α :=
     rw [CommMonoid.Expr.eval_cons_zero]
     rw [Algebra.op_assoc s.op]
 
-@[simp] theorem eval_cons_pos_succ [CommGroup s] {x : α} {xs : List α} (a : Expr xs) (n : Nat) : eval s (Expr.cons (x:=x) (Int.ofNat (n+1)) a) = s.op x (eval s (cons (x:=x) (Int.ofNat n) a)) := by
+@[simp] public theorem eval_cons_pos_succ [CommGroup s] {x : α} {xs : List α} (a : Expr xs) (n : Nat) : eval s (Expr.cons (x:=x) (Int.ofNat (n+1)) a) = s.op x (eval s (cons (x:=x) (Int.ofNat n) a)) := by
   simp only [eval, split_cons]
   match a.split with
   | (ap, an) =>
     rw [CommMonoid.Expr.eval_cons_succ]
     rw [Algebra.op_assoc s.op]
 
-@[simp] theorem eval_cons_neg_succ [CommGroup s] {x : α} {xs : List α} (a : Expr xs) (n : Nat) : eval s (Expr.cons (x:=x) (Int.negSucc n) a) = s.op (s.inv x) (eval s (cons (x:=x) (Int.negOfNat n) a)) := by
+@[simp] public theorem eval_cons_neg_succ [CommGroup s] {x : α} {xs : List α} (a : Expr xs) (n : Nat) : eval s (Expr.cons (x:=x) (Int.negSucc n) a) = s.op (s.inv x) (eval s (cons (x:=x) (Int.negOfNat n) a)) := by
   simp only [eval, split_cons, Int.negOfNat]
   match a.split, n with
   | (ap, an), 0 =>
@@ -176,7 +174,7 @@ def eval {xs : List α} (a : Expr xs) : α :=
     rw [Algebra.inv_hom s.inv]
     rw [Algebra.op_left_comm s.op]
 
-theorem eval_mk [CommGroup s] {xs : List α} (a b : CommMonoid.Expr xs) : eval s (mk a b) = s.op (a.eval s.toMonoidSig) (s.inv (b.eval s.toMonoidSig)) := by
+private theorem eval_mk [CommGroup s] {xs : List α} (a b : CommMonoid.Expr xs) : eval s (mk a b) = s.op (a.eval s.toMonoidSig) (s.inv (b.eval s.toMonoidSig)) := by
   induction xs with
   | nil =>
     match a, b with
@@ -214,10 +212,10 @@ theorem eval_mk [CommGroup s] {xs : List α} (a b : CommMonoid.Expr xs) : eval s
         rw [Algebra.op_right_inv s.op]
         rw [Algebra.op_left_id s.op]
 
-theorem eval_lift {x : α} {xs : List α} (a : Expr xs) : eval s (Expr.lift x a) = eval s a := by
+public theorem eval_lift {x : α} {xs : List α} (a : Expr xs) : eval s (Expr.lift x a) = eval s a := by
   rw [eval_cons_zero]
 
-theorem eval_id [CommGroup s] : ∀ {xs : List α}, eval s (Expr.id (xs:=xs)) = s.id
+public theorem eval_id [CommGroup s] : ∀ {xs : List α}, eval s (Expr.id (xs:=xs)) = s.id
 | [] => by
   simp only [Expr.id, eval, split_nil]
   rw [Algebra.op_right_inv s.op]
@@ -226,7 +224,7 @@ theorem eval_id [CommGroup s] : ∀ {xs : List α}, eval s (Expr.id (xs:=xs)) = 
   rw [eval_cons_zero]
   rw [eval_id]
 
-theorem eval_inv [CommGroup s] {xs : List α}  (a : Expr xs) : eval s (Expr.inv a) = s.inv (eval s a) := by
+public theorem eval_inv [CommGroup s] {xs : List α}  (a : Expr xs) : eval s (Expr.inv a) = s.inv (eval s a) := by
   rw [←mk_split a]
   rw [inv_mk]
   rw [eval_mk]
@@ -234,7 +232,7 @@ theorem eval_inv [CommGroup s] {xs : List α}  (a : Expr xs) : eval s (Expr.inv 
   rw [Algebra.inv_op s.inv]
   rw [Algebra.inv_invol s.inv]
 
-@[simp] theorem eval_op [CommGroup s] {xs : List α} (a b : Expr xs) : eval s (Expr.op a b) = s.op (eval s a) (eval s b) := by
+@[simp] public theorem eval_op [CommGroup s] {xs : List α} (a b : Expr xs) : eval s (Expr.op a b) = s.op (eval s a) (eval s b) := by
   rw [←mk_split a, ←mk_split b]
   rw [mk_op_mk]
   rw [eval_mk]
@@ -249,28 +247,28 @@ end Eval
 
 section Completeness
 
-theorem op_assoc {α} : ∀ {xs : List α} (a b c : Expr xs), Expr.op (Expr.op a b) c = Expr.op a (Expr.op b c)
+public theorem op_assoc {α} : ∀ {xs : List α} (a b c : Expr xs), Expr.op (Expr.op a b) c = Expr.op a (Expr.op b c)
 | [], _, _, _ => by simp only [Expr.op]
 | _::_, cons l a, cons m b, cons n c => by simp only [Expr.op, Int.add_assoc l m n, op_assoc a b c]
 
-theorem op_comm {α} : ∀ {xs : List α} (a b : Expr xs), Expr.op a b = Expr.op b a
+public theorem op_comm {α} : ∀ {xs : List α} (a b : Expr xs), Expr.op a b = Expr.op b a
 | [], _, _ => by simp only [Expr.op]
 | _::_, cons m a, cons n b => by simp only [Expr.op, Int.add_comm m n, op_comm a b]
 
-theorem op_right_id {α} : ∀ {xs : List α} (a : Expr xs), Expr.op a Expr.id = a
+public theorem op_right_id {α} : ∀ {xs : List α} (a : Expr xs), Expr.op a Expr.id = a
 | [], nil => by simp only [Expr.op]
 | _::_, cons n a => by simp only [Expr.id, Expr.op, Int.add_zero n, op_right_id a]
 
-theorem op_right_inv {α} : ∀ {xs : List α} (a : Expr xs), Expr.op a (Expr.inv a) = Expr.id
+public theorem op_right_inv {α} : ∀ {xs : List α} (a : Expr xs), Expr.op a (Expr.inv a) = Expr.id
 | [], nil => by simp only [Expr.id, Expr.op]
 | _::_, cons n a => by simp only [Expr.id, Expr.op, Expr.inv, Int.add_right_neg, op_right_inv a]
 
-def sig {α} (xs : List α) : GroupSig (Expr xs) where
+@[expose] public def sig {α} (xs : List α) : GroupSig (Expr xs) where
   op := Expr.op
   id := Expr.id
   inv := Expr.inv
 
-instance {α} (xs : List α) : CommGroup (sig xs) where
+public instance {α} (xs : List α) : CommGroup (sig xs) where
   op_assoc := op_assoc
   op_comm := op_comm
   op_right_id := op_right_id
@@ -280,40 +278,40 @@ end Completeness
 
 end Expr
 
-class Reflect {α} (s : GroupSig α) (x : α) (xs : List α) where
+public class Reflect {α} (s : GroupSig α) (x : α) (xs : List α) where
   expr : Expr xs
   eval_eq : expr.eval s = x
 
-protected theorem Reflect.eq {α} (s : GroupSig α) (x xs) [inst : Reflect s x xs] : inst.expr.eval s = x := inst.eval_eq
+public protected theorem Reflect.eq {α} (s : GroupSig α) (x xs) [inst : Reflect s x xs] : inst.expr.eval s = x := inst.eval_eq
 
 namespace Reflect
 variable {α} (s : GroupSig α) [CommGroup s]
 
-class Var (x : α) (xs : List α) extends Reflect s x xs
+public class Var (x : α) (xs : List α) extends Reflect s x xs
 
-instance (priority:=low) instVarLift (x y : α) (xs : List α) [Var s y xs] : Var s y (x :: xs) where
+public instance (priority:=low) instVarLift (x y : α) (xs : List α) [Var s y xs] : Var s y (x :: xs) where
   expr := Expr.lift x (expr s y)
   eval_eq := by simp [eval_eq]
 
-instance instVarSelf (x : α) (xs : List α) : Var s x (x :: xs) where
+public instance instVarSelf (x : α) (xs : List α) : Var s x (x :: xs) where
   expr := Expr.cons 1 Expr.id
   eval_eq := by rw [Expr.eval_cons_one, Expr.eval_id, Algebra.op_right_id s.op]
 
-instance instOp (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y xs] : Reflect s (no_index (s.op x y)) xs where
+public instance instOp (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y xs] : Reflect s (no_index (s.op x y)) xs where
   expr := Expr.op (expr s x) (expr s y)
   eval_eq := by simp [eval_eq]
 
-instance instInv (x : α) {xs : List α} [Reflect s x xs] : Reflect s (no_index (s.inv x)) xs where
+public instance instInv (x : α) {xs : List α} [Reflect s x xs] : Reflect s (no_index (s.inv x)) xs where
   expr := Expr.inv (expr s x)
   eval_eq := by rw [Expr.eval_inv, eval_eq]
 
-instance instId {xs : List α} : Reflect s (no_index s.id) xs where
+public instance instId {xs : List α} : Reflect s (no_index s.id) xs where
   expr := Expr.id
   eval_eq := by rw [Expr.eval_id]
 
 end Reflect
 
-theorem reflect {α} (s : GroupSig α) [CommGroup s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
+public theorem reflect {α} (s : GroupSig α) [CommGroup s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
   intro h
   rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
 
