@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import BatteriesAlgebraicTheories.Categories
 public import BatteriesAlgebraicTheories.Reflection.Index
 public import BatteriesAlgebraicTheories.Theories.Semigroup
 
@@ -33,9 +34,12 @@ instance instDecidableEq : DecidableEq (Expr xs)
   | _, isFalse h => isFalse fun | rfl => h rfl
   | isFalse h, _ => isFalse fun | rfl => h rfl
 
-def lift (x : α) : Expr xs → Expr (x :: xs)
-| var i => var (Index.tail i)
-| app a i => app (lift x a) (Index.tail i)
+/-- Replace each position by its image. -/
+def map {β : Type _} {ys : List β} (f : Index xs → Index ys) : Expr xs → Expr ys
+| var i => var (f i)
+| app a i => app (map f a) (f i)
+
+def lift (x : α) : Expr xs → Expr (x :: xs) := map Index.tail
 
 def op : Expr xs → Expr xs → Expr xs
 | a, var i => app a i
@@ -48,10 +52,13 @@ def eval {xs : List α} : Expr xs → α
 | var i => i.val
 | app a i => s.op (eval a) i.val
 
+/-- Evaluation is natural: a map that keeps the values does not change the result. -/
+theorem eval_map {xs ys : List α} (f : Index.Over xs ys) : ∀ (a : Expr xs), eval s (map f.val a) = eval s a
+| var i => f.property i
+| app a i => by simp only [map, eval, eval_map f a, f.property i]
 
-@[simp] theorem eval_lift (x) {xs} : ∀ (a : Expr xs), eval s (lift x a) = eval s a
-| var i => by simp [lift, eval]
-| app a i => by simp [lift, eval, eval_lift x a]
+@[simp] theorem eval_lift (x) {xs} (a : Expr xs) : eval s (lift x a) = eval s a :=
+  eval_map s (Index.Over.tail x xs) a
 
 @[simp] theorem eval_app {xs} (a : Expr xs) (i : Index xs) : eval s (app a i) = s.op (eval s a) i.val := rfl
 
@@ -77,6 +84,31 @@ instance : Semigroup (Expr.sig xs) where
   op_assoc := Expr.op_assoc xs
 
 end Completeness
+
+section Functor
+variable {β γ : Type _} {ys : List β} {zs : List γ}
+
+theorem map_id : ∀ (a : Expr xs), map id a = a
+| var _ => rfl
+| app a i => by simp only [map, map_id a, id]
+
+theorem map_map (g : Index ys → Index zs) (f : Index xs → Index ys) : ∀ (a : Expr xs), map g (map f a) = map (g ∘ f) a
+| var _ => rfl
+| app a i => by simp only [map, map_map g f a, Function.comp]
+
+theorem map_op (f : Index xs → Index ys) : ∀ (a b : Expr xs), map f (op a b) = op (map f a) (map f b)
+| _, var _ => rfl
+| a, app b i => by simp only [map, op, map_op f a b]
+
+instance (f : Index xs → Index ys) : SemigroupHom (sig xs) (sig ys) (map f) where
+  op_hom := map_op f
+
+/-- The free semigroup is a functor on lists. -/
+instance : CategoryHom (listSig α) typeSig (fun xs => Expr xs) fun _ _ => map where
+  dop_hom _ _ _ g f := funext fun a => (map_map g f a).symm
+  did_hom _ := funext map_id
+
+end Functor
 
 end Expr
 
