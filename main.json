@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/batteries-algebraic-theories",
  "branch": "main",
- "sha": "0476c94ad82a165c6964341354fc8d319bcb58cc",
- "run": "https://github.com/fgdorais/batteries-algebraic-theories/actions/runs/52637159778",
- "time": "2026-12-29T23:31:09+00:00",
+ "sha": "117aa6dcb76c5b930130c6b6730dd924c0f89eef",
+ "run": "https://github.com/fgdorais/batteries-algebraic-theories/actions/runs/52640226392",
+ "time": "2026-12-29T23:51:27+00:00",
  "toolchain": "leanprover/lean4:v4.38.0-rc2",
  "packages": [
   {
@@ -52,8 +52,8 @@
   "BatteriesAlgebraicTheoriesTest.Reflection.Semigroup"
  ],
  "declarations": {
-  "count": 1884,
-  "sha256": "2043c92362ab6eb7e00ce564805b2bcc0d31f6137cc82c5d2efca4939fded514",
+  "count": 1744,
+  "sha256": "6d082afda6dc1c89d778b92678e811f6910f64c5bbc760158e3799ee3ed5dcf1",
   "file": "main.decls.txt"
  }
 }
