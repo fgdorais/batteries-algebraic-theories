@@ -7,3 +7,4 @@ import BatteriesAlgebraicTheoriesTest.Reflection.CommMonoid
 import BatteriesAlgebraicTheoriesTest.Reflection.Group
 import BatteriesAlgebraicTheoriesTest.Reflection.Monoid
 import BatteriesAlgebraicTheoriesTest.Reflection.Semigroup
+import BatteriesAlgebraicTheoriesTest.Reflection.Tactic

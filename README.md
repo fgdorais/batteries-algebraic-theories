@@ -24,6 +24,7 @@ parts of a ring are covered by the same theorems.
 - `BatteriesAlgebraicTheories.Reflection` decides equations in semigroups, monoids, commutative
   monoids, groups and commutative groups. Both sides are interpreted as normal forms over a list of
   atoms, which are themselves a model of the theory, and the normal forms are compared by `rfl`.
+  The `reflect` tactic does the same for any of these theories, and it finds the atoms.
 
 Declarations are in the `Algebra` namespace.
 
@@ -39,6 +40,9 @@ example {α : Type _} (s : GroupSig α) [Group s] (a b : α) :
 open Notation in
 example (x y z : Int) : x + (-y + z) + z = z + (x - y) + z :=
   CommGroup.reflect Int.sig.toAddGroupSig [x, y, z] rfl
+
+example (x y z : Int) : x + (-y + z) + z = z + (x - y) + z := by
+  reflect Int.sig.toAddGroupSig
 ```
 
 ## Usage

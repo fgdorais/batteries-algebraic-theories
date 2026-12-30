@@ -19,7 +19,7 @@ variable {α} {xs : List α}
 public instance instDecidableEq : DecidableEq (Expr xs)
 | ofSemigroup a, ofSemigroup b =>
   match (inferInstance : Decidable (a = b)) with
-  | isTrue rfl => isTrue rfl
+  | isTrue h => isTrue (by rw [h])
   | isFalse h => isFalse fun | rfl => h rfl
 | ofSemigroup _, id => Decidable.isFalse (by grind only)
 | id, ofSemigroup _ => Decidable.isFalse (by grind only)

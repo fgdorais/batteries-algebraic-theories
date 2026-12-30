@@ -21,13 +21,13 @@ variable {α} {xs : List α}
 public instance instDecidableEq : DecidableEq (Expr xs)
 | var i, var j =>
   match (inferInstance : Decidable (i = j)) with
-  | isTrue rfl => isTrue rfl
+  | isTrue h => isTrue (by rw [h])
   | isFalse h => isFalse fun | rfl => h rfl
 | var _, app _ _ => isFalse (by grind only)
 | app _ _, var _ => isFalse (by grind only)
 | app a i, app b j =>
   match instDecidableEq a b, (inferInstance : Decidable (i = j)) with
-  | isTrue rfl, isTrue rfl => isTrue rfl
+  | isTrue h, isTrue k => isTrue (by rw [h, k])
   | _, isFalse h => isFalse fun | rfl => h rfl
   | isFalse h, _ => isFalse fun | rfl => h rfl
 

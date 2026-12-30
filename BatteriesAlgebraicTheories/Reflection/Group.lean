@@ -26,7 +26,7 @@ public instance instDecidableEq (xs : List α) : DecidableEq (Word xs)
 | pos _ _, id => isFalse (by grind only)
 | pos i a, pos j b =>
   match (inferInstance : Decidable (i = j)), instDecidableEq xs a b with
-  | isTrue rfl, isTrue rfl => isTrue rfl
+  | isTrue h, isTrue k => isTrue (by rw [h, k])
   | isFalse h, _ => isFalse fun | rfl => h rfl
   | _, isFalse h => isFalse fun | rfl => h rfl
 | pos _ _, neg _ _ => isFalse (by grind only)
@@ -34,7 +34,7 @@ public instance instDecidableEq (xs : List α) : DecidableEq (Word xs)
 | neg _ _, pos _ _ => isFalse (by grind only)
 | neg i a, neg j b =>
   match (inferInstance : Decidable (i = j)), instDecidableEq xs a b with
-  | isTrue rfl, isTrue rfl => isTrue rfl
+  | isTrue h, isTrue k => isTrue (by rw [h, k])
   | isFalse h, _ => isFalse fun | rfl => h rfl
   | _, isFalse h => isFalse fun | rfl => h rfl
 

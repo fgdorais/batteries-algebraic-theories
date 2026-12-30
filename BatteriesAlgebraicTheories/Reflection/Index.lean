@@ -16,13 +16,15 @@ public inductive Index.{u} {α : Type u} : List α → Type u where
 namespace Index
 variable {α : Type _}
 
+/- Here and for the normal forms, the proofs of equality are not matched with `rfl`: the kernel would
+then compare the two sides again to reduce the match, which is slow. -/
 public instance instDecidableEq : {xs : List α} → DecidableEq (Index xs)
   | _::_, head, head => isTrue rfl
   | _::_, head, tail _ => isFalse (by intro; contradiction)
   | _::_, tail _, head => isFalse (by intro; contradiction)
   | _::_, tail i, tail j =>
     match instDecidableEq i j with
-    | isTrue rfl => isTrue rfl
+    | isTrue h => isTrue (by rw [h])
     | isFalse h => isFalse fun | rfl => h rfl
 
 /-- The element at a position. -/

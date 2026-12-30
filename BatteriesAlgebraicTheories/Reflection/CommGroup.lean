@@ -47,7 +47,7 @@ public instance instDecidableEq {α} : {xs : List α} → DecidableEq (Expr xs)
 | [], nil, nil => Decidable.isTrue rfl
 | _::_, cons m a, cons n b =>
   match instDecidableEq a b, (inferInstance : Decidable (m = n)) with
-  | isTrue rfl, isTrue rfl => isTrue rfl
+  | isTrue h, isTrue k => isTrue (by rw [h, k])
   | isFalse h, _ => isFalse fun | rfl => h rfl
   | _, isFalse h => isFalse fun | rfl => h rfl
 
