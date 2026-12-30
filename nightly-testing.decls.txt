@@ -655,6 +655,11 @@ Equational.HomOp.mk
 Equational.HomOp.rec
 Equational.HomOp.recOn
 Equational.Index
+Equational.Index.Map
+Equational.Index.Map.sig
+Equational.Index.Over
+Equational.Index.Over.sig
+Equational.Index.Over.tail
 Equational.Index.below
 Equational.Index.brecOn
 Equational.Index.brecOn.eq	17351517471575639056
@@ -1043,11 +1048,18 @@ Equational.Semigroup.Expr.ctorIdx
 Equational.Semigroup.Expr.eval	313375677146306718
 Equational.Semigroup.Expr.eval_app	3601072797529856787
 Equational.Semigroup.Expr.eval_lift	16959727328513220518
+Equational.Semigroup.Expr.eval_map	4179673056515364733
 Equational.Semigroup.Expr.eval_op	16643015724381021453
 Equational.Semigroup.Expr.eval_var	10630538607434197261
+Equational.Semigroup.Expr.instCategoryHomListMapForallSigSigMap	4298248666571643789
 Equational.Semigroup.Expr.instDecidableEq
+Equational.Semigroup.Expr.instSemigroupHomSigMap	9346644292328736379
 Equational.Semigroup.Expr.instSig	9044361005430183807
 Equational.Semigroup.Expr.lift
+Equational.Semigroup.Expr.map
+Equational.Semigroup.Expr.map_id	14682765011881827274
+Equational.Semigroup.Expr.map_map	9121307941041415782
+Equational.Semigroup.Expr.map_op	17886595617150279948
 Equational.Semigroup.Expr.noConfusion
 Equational.Semigroup.Expr.noConfusionType
 Equational.Semigroup.Expr.op
@@ -1320,6 +1332,9 @@ Equational.fn_right_inv
 Equational.hom_ct
 Equational.hom_fn
 Equational.hom_op
+Equational.instCategoryHomListOverMapSigSigIdValForallEqVal	2504356748950733166
+Equational.instCategoryListMapSig	12712050502465174751
+Equational.instCategoryListOverSig	2411054966019578060
 Equational.inv_hom
 Equational.inv_id
 Equational.inv_inv
@@ -1359,9 +1374,11 @@ Equational.op_right_id
 Equational.op_right_inv
 Equational.op_right_nil
 Equational.reflectTac	2580921258152825194
+Function.sig
 Int.instUnitalCommRing	2208888493486710388
 Int.sig
 Nat.instUnitalCommRig	10346861222967591946
 Nat.sig
 Rat.instUnitalCommRing	9171252076952077653
 Rat.sig
+instCategoryForallSig	296863794498085695

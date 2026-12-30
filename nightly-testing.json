@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/batteries-algebraic-theories",
  "branch": "nightly-testing",
- "sha": "78c7b3557d5f24e0b7bb3be32fc7b1947d9ee21c",
- "run": "https://github.com/fgdorais/batteries-algebraic-theories/actions/runs/52664284070",
- "time": "2026-12-30T02:38:49+00:00",
+ "sha": "6d0b02bcb4d489088478530fa8eb21c53c2ba3bd",
+ "run": "https://github.com/fgdorais/batteries-algebraic-theories/actions/runs/52665043634",
+ "time": "2026-12-30T02:44:20+00:00",
  "toolchain": "leanprover/lean4:nightly-2026-12-29",
  "packages": [
   {
@@ -17,6 +17,7 @@
  ],
  "modules": [
   "BatteriesAlgebraicTheories",
+  "BatteriesAlgebraicTheories.Categories",
   "BatteriesAlgebraicTheories.Identities",
   "BatteriesAlgebraicTheories.Instances",
   "BatteriesAlgebraicTheories.Morphisms",
@@ -56,8 +57,8 @@
   "BatteriesAlgebraicTheoriesTest.Reflection.Tactic"
  ],
  "declarations": {
-  "count": 1785,
-  "sha256": "fee48a598933d6474309edd2f450631dc480dadd988aafbc85929d713f675143",
+  "count": 1812,
+  "sha256": "a6db021e2bcbb27d2afd3ca10aad3602cc48894e5a657f3492c98bbc6aadd0ca",
   "file": "nightly-testing.decls.txt"
  }
 }
