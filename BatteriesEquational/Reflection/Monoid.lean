@@ -27,9 +27,12 @@ public instance instDecidableEq : DecidableEq (Expr xs)
 | id, ofSemigroup _ => Decidable.isFalse (by grind only)
 | id, id => Decidable.isTrue rfl
 
-@[expose] public def lift (x : α) {xs : List α} : Expr xs → Expr (x :: xs)
-| ofSemigroup e => ofSemigroup (e.lift x)
+/-- Replace each position by its image. -/
+@[expose] public def map {β : Type _} {ys : List β} (f : Index.Map xs ys) : Expr xs → Expr ys
+| ofSemigroup a => ofSemigroup (a.map f)
 | id => id
+
+@[expose] public def lift (x : α) {xs : List α} : Expr xs → Expr (x :: xs) := map Index.tail
 
 @[expose] public def op : Expr xs → Expr xs → Expr xs
 | ofSemigroup a, ofSemigroup b => ofSemigroup (Semigroup.Expr.op a b)
@@ -43,9 +46,13 @@ public def eval {xs : List α} : Expr xs → α
 | ofSemigroup e => e.eval s.toSemigroupSig
 | id => s.id
 
-@[simp] public theorem eval_lift (x) {xs} : ∀ (a : Expr xs), (Expr.lift x a).eval s = a.eval s
-| ofSemigroup _ => Semigroup.Expr.eval_lift _ _ _
+/-- Evaluation is natural: a map that keeps the values does not change the result. -/
+public theorem eval_map {xs ys : List α} (f : Index.Over xs ys) : ∀ (a : Expr xs), (map f.val a).eval s = a.eval s
+| ofSemigroup a => Semigroup.Expr.eval_map s.toSemigroupSig f a
 | id => rfl
+
+@[simp] public theorem eval_lift (x) {xs} (a : Expr xs) : (Expr.lift x a).eval s = a.eval s :=
+  eval_map s (Index.Over.tail x xs) a
 
 @[simp] public theorem eval_ofSemigroup {xs} (a : Semigroup.Expr xs) : (ofSemigroup a).eval s = a.eval s.toSemigroupSig := by rfl
 
@@ -86,6 +93,52 @@ public instance : Monoid (Expr.sig xs) where
   | Expr.id => rfl
 
 end Completeness
+
+section Functor
+variable {β γ : Type _} {ys : List β} {zs : List γ}
+
+public theorem map_id : ∀ (a : Expr xs), map _root_.id a = a
+| ofSemigroup a => by rw [map, Semigroup.Expr.map_id]
+| id => rfl
+
+public theorem map_map (g : Index.Map ys zs) (f : Index.Map xs ys) : ∀ (a : Expr xs), map g (map f a) = map (g ∘ f) a
+| ofSemigroup a => by simp only [map, Semigroup.Expr.map_map]
+| id => rfl
+
+public theorem map_op (f : Index.Map xs ys) : ∀ (a b : Expr xs), map f (op a b) = op (map f a) (map f b)
+| ofSemigroup a, ofSemigroup b => by simp only [map, op, Semigroup.Expr.map_op]
+| id, ofSemigroup _ => rfl
+| ofSemigroup _, id => rfl
+| id, id => rfl
+
+public instance (f : Index.Map xs ys) : MonoidHom (sig xs) (sig ys) (map f) where
+  op_hom := map_op f
+  id_hom := rfl
+
+/-- The free monoid is a functor on lists. -/
+public instance : CategoryHom (Index.Map.sig α) Function.sig (fun xs => Expr xs) fun _ _ => map where
+  dop_hom _ _ _ g f := funext fun a => (map_map g f a).symm
+  did_hom _ := funext map_id
+
+/-- A bijection between the generators extends to the free monoids. -/
+@[expose] public def mapEquiv (e : Index xs ≃ Index ys) : Expr xs ≃ Expr ys where
+  toFun := map e.toFun
+  invFun := map e.invFun
+  left_inv a := by rw [map_map, e.invFun_comp_toFun, map_id]
+  right_inv a := by rw [map_map, e.toFun_comp_invFun, map_id]
+
+public instance (e : Index xs ≃ Index ys) : MonoidHom (sig xs) (sig ys) (mapEquiv e).toFun where
+  op_hom := map_op e.toFun
+  id_hom := rfl
+
+public instance (e : Index xs ≃ Index ys) : MonoidHom (sig ys) (sig xs) (mapEquiv e).invFun where
+  op_hom := map_op e.invFun
+  id_hom := rfl
+
+/-- Free monoids with the same number of generators are isomorphic. -/
+public abbrev equiv (h : xs.length = ys.length) : Expr xs ≃ Expr ys := mapEquiv (Index.equiv h)
+
+end Functor
 
 end Expr
 
