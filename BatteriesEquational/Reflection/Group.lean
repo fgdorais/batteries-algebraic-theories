@@ -1,0 +1,510 @@
+/-
+Copyright © 2025 François G. Dorais. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+module
+
+import Batteries.Linter.Misc
+public meta import BatteriesEquational.Reflection.Tactic
+public import BatteriesEquational.Reflection.Index
+public import BatteriesEquational.Theories.Group
+
+namespace Equational
+
+namespace Group
+
+public inductive Word {α} (xs : List α)
+| id : Word xs
+| pos : Index xs → Word xs → Word xs
+| neg : Index xs → Word xs → Word xs
+
+namespace Word
+variable {α} {xs : List α} {u v w : Word xs}
+
+public instance instDecidableEq (xs : List α) : DecidableEq (Word xs)
+| id, id => isTrue rfl
+| id, pos _ _ => isFalse (by grind only)
+| id, neg _ _ => isFalse (by grind only)
+| pos _ _, id => isFalse (by grind only)
+| pos i a, pos j b =>
+  match (inferInstance : Decidable (i = j)), instDecidableEq xs a b with
+  | isTrue h, isTrue k => isTrue (by rw [h, k])
+  | isFalse h, _ => isFalse fun | rfl => h rfl
+  | _, isFalse h => isFalse fun | rfl => h rfl
+| pos _ _, neg _ _ => isFalse (by grind only)
+| neg _ _, id => isFalse (by grind only)
+| neg _ _, pos _ _ => isFalse (by grind only)
+| neg i a, neg j b =>
+  match (inferInstance : Decidable (i = j)), instDecidableEq xs a b with
+  | isTrue h, isTrue k => isTrue (by rw [h, k])
+  | isFalse h, _ => isFalse fun | rfl => h rfl
+  | _, isFalse h => isFalse fun | rfl => h rfl
+
+@[expose] public def lift (x : α) : Word xs → Word (x :: xs)
+| id => id
+| pos i a => pos (Index.tail i) (lift x a)
+| neg i a => neg (Index.tail i) (lift x a)
+
+@[expose] public def rpos : Index xs → Word xs → Word xs
+| i, neg j w => if i = j then w else pos i (neg j w)
+| i, w => pos i w
+
+@[expose] public def rneg : Index xs → Word xs → Word xs
+| i, pos j w => if i = j then w else neg i (pos j w)
+| i, w => neg i w
+
+private def rapp : Word xs → Word xs → Word xs
+| id, w => w
+| pos i v, w => rpos i (rapp v w)
+| neg i v, w => rneg i (rapp v w)
+
+@[expose] public def raux : Word xs → Word xs → Word xs
+| id, w => w
+| pos i v, w => raux v (rneg i w)
+| neg i v, w => raux v (rpos i w)
+
+public abbrev rinv : Word xs → Word xs := (raux . id)
+
+public def isReduced : Word xs → Bool
+| pos _ (pos j w) => isReduced (pos j w)
+| pos i (neg j w) => i ≠ j && isReduced (neg j w)
+| neg i (pos j w) => i ≠ j && isReduced (pos j w)
+| neg _ (neg j w) => isReduced (neg j w)
+| _ => true
+
+public theorem isReduced_id : (id (xs:=xs)).isReduced := by rfl
+
+private theorem isReduced_pos_tail {i : Index xs} : (pos i w).isReduced → w.isReduced := by
+  intro h
+  match w with
+  | id => rfl
+  | pos _ _ => exact h
+  | neg _ _ => rw [isReduced, Bool.and_eq_true_iff] at h; exact h.2
+
+private theorem isReduced_neg_tail {i : Index xs} : (neg i w).isReduced → w.isReduced := by
+  intro h
+  match w with
+  | id => rfl
+  | pos _ _ => rw [isReduced, Bool.and_eq_true_iff] at h; exact h.2
+  | neg _ _ => exact h
+
+public theorem isReduced_lift {x : α} (h : w.isReduced) : (w.lift x).isReduced := by
+  induction w with
+  | id => rfl
+  | pos i w ih =>
+    match w with
+    | id => rfl
+    | pos _ _ => rw [lift, lift, isReduced]; exact ih (isReduced_pos_tail h)
+    | neg j _ =>
+      match (inferInstance : Decidable (i = j)) with
+      | isTrue rfl => simp [isReduced] at h
+      | isFalse hne =>
+        rw [lift, lift, isReduced, Bool.and_eq_true]
+        constructor
+        · apply decide_eq_true; intro | rfl => contradiction
+        · exact ih (isReduced_pos_tail h)
+  | neg i w ih =>
+    match w with
+    | id => rfl
+    | pos j _ =>
+      match (inferInstance : Decidable (i = j)) with
+      | isTrue rfl => simp [isReduced] at h
+      | isFalse hne =>
+        rw [lift, lift, isReduced, Bool.and_eq_true]
+        constructor
+        · apply decide_eq_true; intro | rfl => contradiction
+        · exact ih (isReduced_neg_tail h)
+    | neg _ _ => rw [lift, lift, isReduced]; exact ih (isReduced_neg_tail h)
+
+public theorem isReduced_rpos (h : w.isReduced) : (w.rpos i).isReduced := by
+  match w with
+  | id => exact h
+  | pos _ _ => exact h
+  | neg j _ =>
+    match (inferInstance : Decidable (i = j)) with
+    | isTrue hij => simp only [rpos]; rw [ite_eq_left hij, isReduced_neg_tail h]
+    | isFalse hij => simp only [rpos]; rw [ite_eq_right hij, isReduced, decide_eq_true hij, h]; rfl
+
+public theorem isReduced_rneg (h : w.isReduced) : (w.rneg i).isReduced := by
+  match w with
+  | id => exact h
+  | pos j _ =>
+    match (inferInstance : Decidable (i = j)) with
+    | isTrue hij => simp only [rneg]; rw [ite_eq_left hij, isReduced_pos_tail h]
+    | isFalse hij => simp only [rneg]; rw [ite_eq_right hij, isReduced, decide_eq_true hij, h]; rfl
+  | neg _ _ => exact h
+
+private theorem isReduced_rapp (h : w.isReduced) : (rapp v w).isReduced := by
+  induction v with
+  | id => exact h
+  | pos _ _ ih => unfold rapp; apply isReduced_rpos; exact ih
+  | neg _ _ ih => unfold rapp; apply isReduced_rneg; exact ih
+
+public theorem isReduced_raux (h : w.isReduced) : (raux v w).isReduced := by
+  induction v generalizing w with
+  | id => exact h
+  | pos _ _ ih => unfold raux; apply ih; apply isReduced_rneg h
+  | neg _ _ ih => unfold raux; apply ih; apply isReduced_rpos h
+
+public theorem isReduced_rinv : w.rinv.isReduced := isReduced_raux isReduced_id
+
+private theorem rinv_eq : rinv w = raux w id := rfl
+
+private theorem rpos_rneg_cancel (h : w.isReduced) : rpos i (rneg i w) = w := by
+  match w with
+  | id => simp [rneg, rpos]
+  | pos k w =>
+    unfold rneg rpos
+    match (inferInstance : Decidable (i = k)), w with
+    | isTrue rfl, id => simp
+    | isTrue rfl, pos k w => simp
+    | isTrue rfl, neg k w =>
+      match (inferInstance : Decidable (i = k)) with
+      | isTrue rfl => simp [isReduced] at h
+      | isFalse hne => simp [hne]
+    | isFalse hne, _ => simp [hne]
+  | neg k w => simp [rneg, rpos]
+
+private theorem rneg_rpos_cancel (h : w.isReduced) : rneg i (rpos i w) = w := by
+  match w with
+  | id => simp [rneg, rpos]
+  | pos k w => simp [rneg, rpos]
+  | neg k w =>
+    unfold rneg rpos
+    match (inferInstance : Decidable (i = k)), w with
+    | isTrue rfl, id => simp
+    | isTrue rfl, pos k w =>
+      match (inferInstance : Decidable (i = k)) with
+      | isTrue rfl => simp [isReduced] at h
+      | isFalse hne => simp [hne]
+    | isTrue rfl, neg k w => simp
+    | isFalse hne, _ => simp [hne]
+
+private theorem rapp_rpos_left (h : w.isReduced) : rapp (rpos i v) w = rpos i (rapp v w) := by
+  match v with
+  | id => rfl
+  | pos j v => rfl
+  | neg j v =>
+    rw [rapp]
+    match (inferInstance : Decidable (i = j)) with
+    | isTrue rfl =>
+      rw [rpos_rneg_cancel]
+      simp only [rpos]
+      rw [ite_eq_left trivial]
+      exact isReduced_rapp h
+    | isFalse hne =>
+      simp only [rpos]
+      rw [ite_eq_right hne, rapp, rapp]
+      rfl
+
+private theorem rapp_rneg_left (h : w.isReduced) : rapp (rneg i v) w = rneg i (rapp v w) := by
+  match v with
+  | id => rfl
+  | pos j v =>
+    rw [rapp]
+    match (inferInstance : Decidable (i = j)) with
+    | isTrue rfl =>
+      rw [rneg_rpos_cancel (isReduced_rapp h)]
+      simp only [rneg]
+      rw [ite_eq_left trivial]
+    | isFalse hne =>
+      simp only [rneg]
+      rw [ite_eq_right hne, rapp, rapp]
+      rfl
+  | neg j v => rfl
+
+private theorem raux_rpos_left (h : w.isReduced) : raux (rpos i v) w = raux v (rneg i w) := by
+  match v with
+  | id => rfl
+  | pos j v => rfl
+  | neg j v =>
+    rw [raux]
+    match (inferInstance : Decidable (i = j)) with
+    | isTrue rfl =>
+      rw [rpos_rneg_cancel h]
+      simp only [rpos]
+      rw [ite_eq_left trivial]
+    | isFalse hne =>
+      simp only [rpos]
+      rw [ite_eq_right hne, raux, raux]
+      rfl
+
+private theorem raux_rneg_left (h : w.isReduced) : raux (rneg i v) w = raux v (rpos i w) := by
+  match v with
+  | id => rfl
+  | pos j v =>
+    rw [raux]
+    match (inferInstance : Decidable (i = j)) with
+    | isTrue rfl =>
+      rw [rneg_rpos_cancel h]
+      simp only [rneg]
+      rw [ite_eq_left trivial]
+    | isFalse hne =>
+      simp only [rneg]
+      rw [ite_eq_right hne, raux, raux]
+      rfl
+  | neg j v => rfl
+
+private theorem rapp_id (h : w.isReduced) : rapp w id = w := by
+  induction w with
+  | id => rfl
+  | pos i w ih =>
+    rw [rapp, ih (isReduced_pos_tail h)]
+    match w with
+    | id => rfl
+    | pos j w => rfl
+    | neg j w =>
+      match (inferInstance : Decidable (i = j)) with
+      | isTrue rfl => simp [isReduced] at h
+      | isFalse hne => simp only [rpos]; rw [ite_eq_right hne]
+  | neg i w ih =>
+    rw [rapp, ih (isReduced_neg_tail h)]
+    match w with
+    | id => rfl
+    | pos j w =>
+      match (inferInstance : Decidable (i = j)) with
+      | isTrue rfl => simp [isReduced] at h
+      | isFalse hne => simp only [rneg]; rw [ite_eq_right hne]
+    | neg j w => rfl
+
+private theorem raux_id : raux w id = rinv w := rfl
+
+private theorem rapp_assoc (h : w.isReduced) : rapp (rapp u v) w = rapp u (rapp v w) := by
+  induction u with
+  | id => rfl
+  | pos i u ih => rw [rapp, rapp, rapp_rpos_left h, ih]
+  | neg i u ih => rw [rapp, rapp, rapp_rneg_left h, ih]
+
+private theorem raux_raux_compat (h : w.isReduced) : raux (raux u v) w = raux v (rapp u w) := by
+  induction u generalizing v w with
+  | id => rfl
+  | pos i u ih => rw [raux, rapp, ih h, raux_rneg_left (isReduced_rapp h)]; done
+  | neg i u ih => rw [raux, rapp, ih h, raux_rpos_left (isReduced_rapp h)]
+
+private theorem rapp_raux_compat (h : w.isReduced) : rapp (raux u v) w = raux u (rapp v w) := by
+  induction u generalizing v w with
+  | id => rfl
+  | pos i u ih => rw [raux, raux, ih h, rapp_rneg_left h]
+  | neg i u ih => rw [raux, raux, ih h, rapp_rpos_left h]
+
+private theorem raux_rapp_compat (h : w.isReduced) : raux (rapp v u) w = raux u (raux v w) := by
+  induction v generalizing u w with
+  | id => rfl
+  | pos j v ih => rw [raux, rapp, ←ih (isReduced_rneg h), raux_rpos_left h]
+  | neg j v ih => rw [raux, rapp, ←ih (isReduced_rpos h), raux_rneg_left h]
+
+private theorem rinv_raux (h : w.isReduced) : rinv (raux w v) = raux v w := by
+  rw [rinv, raux_raux_compat isReduced_id, rapp_id h]
+
+private theorem rinv_rinv (h : w.isReduced) : rinv (rinv w) = w := rinv_raux (v:=id) h
+
+private theorem rapp_eq (hv : v.isReduced) (hw : w.isReduced) : rapp v w  = raux (rinv v) w :=
+  show rapp v w = raux (rinv v) (rapp id w) by rw [←rapp_raux_compat hw, ←rinv_eq, rinv_rinv hv]
+
+private theorem raux_eq (h : w.isReduced) : raux v w = rapp (rinv v) w := (rapp_raux_compat (v:=id) h).symm
+
+private theorem raux_self : raux w w = id := by
+  induction w with
+  | id => rfl
+  | pos i w ih => simp only [raux, rneg]; rw [ite_eq_left trivial, ih]
+  | neg i w ih => simp only [raux, rpos]; rw [ite_eq_left trivial, ih]
+
+section Eval
+variable (s : GroupSig α)
+
+public def eval : Word xs → α
+| id => s.id
+| pos i a => s.op i.val (eval a)
+| neg i a => s.op (s.inv i.val) (eval a)
+
+public theorem eval_id : eval s (id (xs:=xs)) = s.id := by rfl
+
+public theorem eval_pos (i : Index xs) (a : Word xs) : eval s (pos i a) = s.op i.val (eval s a) := by rfl
+
+public theorem eval_neg (i : Index xs) (a : Word xs) : eval s (neg i a) = s.op (s.inv i.val) (eval s a) := by rfl
+
+public theorem eval_lift (a : Word xs) (x : α) : eval s (lift x a) = eval s a := by
+  induction a with
+  | id => rfl
+  | pos i a ih => rw [lift, eval_pos, eval_pos, Index.val_tail, ih]
+  | neg i a ih => rw [lift, eval_neg, eval_neg, Index.val_tail, ih]
+
+public theorem eval_rpos [Group s] (i : Index xs) (a : Word xs) : eval s (rpos i a) = s.op i.val (eval s a) := by
+  match a with
+  | id => rfl
+  | pos j a => rfl
+  | neg j a =>
+    match (inferInstance : Decidable (i = j)) with
+    | isTrue rfl =>
+      simp only [rpos]
+      rw [ite_eq_left trivial, eval_neg, ←op_assoc s.op, op_right_inv s.op, op_left_id s.op]
+    | isFalse hne =>
+      simp only [rpos]
+      rw [ite_eq_right hne, eval_pos]
+
+public theorem eval_rneg [Group s] (i : Index xs) (a : Word xs) : eval s (rneg i a) = s.op (s.inv i.val) (eval s a) := by
+  match a with
+  | id => rfl
+  | pos j a =>
+    match (inferInstance : Decidable (i = j)) with
+    | isTrue rfl =>
+      simp only [rneg]
+      rw [ite_eq_left trivial, eval_pos, ←op_assoc s.op, op_left_inv s.op, op_left_id s.op]
+    | isFalse hne =>
+      simp only [rneg]
+      rw [ite_eq_right hne, eval_neg]
+  | neg j a => rfl
+
+private theorem eval_rapp [Group s] (a b : Word xs) : eval s (rapp a b) = s.op (eval s a) (eval s b) := by
+  induction a with
+  | id => rw [rapp, eval_id, op_left_id s.op]
+  | pos i a ih => rw [rapp, eval_pos, eval_rpos, ih, op_assoc s.op]
+  | neg i a ih => rw [rapp, eval_neg, eval_rneg, ih, op_assoc s.op]
+
+public theorem eval_raux [Group s] (a b : Word xs) : eval s (raux a b) = s.op (s.inv (eval s a)) (eval s b) := by
+  induction a generalizing b with
+  | id => rw [raux, eval_id, inv_id s.inv, op_left_id s.op]
+  | pos i a ih => rw [raux, eval_pos, ih, eval_rneg, inv_op s.inv, op_assoc s.op]
+  | neg i a ih => rw [raux, eval_neg, ih, eval_rpos, inv_op s.inv, op_assoc s.op, inv_invol s.inv]
+
+public theorem eval_rinv [Group s] (a : Word xs) : eval s (rinv a) = s.inv (eval s a) := by
+  rw [rinv, eval_raux, eval_id, op_right_id s.op]
+
+end Eval
+
+end Word
+
+public structure Expr (xs : List α) where
+  word : Word xs
+  isReduced : word.isReduced
+
+namespace Expr
+variable {α} {xs : List α}
+
+public protected theorem eq : {a b : Expr xs} → a.word = b.word → a = b
+| ⟨_,_⟩, ⟨_,_⟩, rfl => rfl
+
+public instance (xs : List α) : DecidableEq (Expr xs)
+| ⟨a,_⟩, ⟨b,_⟩ =>
+  match (inferInstance : Decidable (a = b)) with
+  | isTrue h => isTrue (Expr.eq h)
+  | isFalse h => isFalse fun | rfl => h rfl
+
+@[expose] public protected def lift (x : α) (a : Expr xs) : Expr (x :: xs) where
+  word := a.word.lift x
+  isReduced := Word.isReduced_lift a.isReduced
+
+@[expose] public protected def id : Expr xs where
+  word := Word.id
+  isReduced := Word.isReduced_id
+
+@[expose] public protected def pos (i : Index xs) (a : Expr xs) : Expr xs where
+  word := a.word.rpos i
+  isReduced := Word.isReduced_rpos a.isReduced
+
+@[expose] public protected def neg (i : Index xs) (a : Expr xs) : Expr xs where
+  word := a.word.rneg i
+  isReduced := Word.isReduced_rneg a.isReduced
+
+public protected abbrev var (i : Index xs) : Expr xs := Expr.pos i Expr.id
+
+@[expose] public protected def inv (a : Expr xs) : Expr xs where
+  word := a.word.rinv
+  isReduced := Word.isReduced_rinv
+
+@[expose] public protected def op (a b : Expr xs) : Expr xs where
+  word := a.word.rinv.raux b.word
+  isReduced := Word.isReduced_raux b.isReduced
+
+private theorem op_word_eq_rapp (a b : Expr xs) : (Expr.op a b).word = Word.rapp a.word b.word := by
+  rw [Expr.op, Word.rapp_eq a.isReduced b.isReduced]
+
+section Completeness
+variable (xs : List α)
+
+@[reducible, expose] public def sig : GroupSig (Expr xs) where
+  op := Expr.op
+  inv := Expr.inv
+  id := Expr.id
+
+public instance : Group (sig xs) where
+  op_assoc (a b c) := by apply Expr.eq; simp only [op_word_eq_rapp]; exact Word.rapp_assoc c.isReduced
+  op_right_id (a) := by apply Expr.eq; exact Word.rinv_rinv a.isReduced
+  op_right_inv (a) := by apply Expr.eq; exact Word.raux_self
+
+end Completeness
+
+section Eval
+variable (s : GroupSig α) [Group s]
+
+public def eval : Expr xs → α | ⟨a,_⟩ => Word.eval s a
+
+omit [Group s] in
+@[simp] public theorem eval_lift (a : Expr xs) : eval s (Expr.lift x a) = eval s a := by
+  simp only [Expr.lift, eval]; rw [Word.eval_lift]
+
+@[simp] public theorem eval_var (i : Index xs) : eval s (Expr.var i) = i.val := by
+  simp only [Expr.pos, Expr.id, eval]; rw [Word.eval_rpos, Word.eval_id, op_right_id s.op]
+
+omit [Group s] in
+@[simp] public theorem eval_id : eval s (Expr.id (xs:=xs)) = s.id := by
+  simp only [Expr.id, eval]; rw [Word.eval_id]
+
+@[simp] public theorem eval_inv (a : Expr xs) : eval s (Expr.inv a) = s.inv (eval s a) := by
+  simp only [Expr.inv, eval]; rw [Word.eval_rinv]
+
+@[simp] public theorem eval_op (a b : Expr xs) : eval s (Expr.op a b) = s.op (eval s a) (eval s b) := by
+  simp only [Expr.op, eval]; rw [Word.eval_raux, Word.eval_rinv, inv_invol s.inv]
+
+end Eval
+
+end Expr
+
+public class Reflect (s : GroupSig α) (x : α) (xs : List α) where
+  expr : Expr xs
+  eval_eq : expr.eval s = x
+
+public protected theorem Reflect.eq (s : GroupSig α) (x xs) [inst : Reflect s x xs] : inst.expr.eval s = x := inst.eval_eq
+
+namespace Reflect
+variable (s : GroupSig α) [Group s]
+
+public class Var (x : α) (xs : List α) extends Reflect s x xs
+
+@[simp] public instance (priority:=low) instVarLift (x y : α) (xs : List α) [Var s y xs] : Var s y (x :: xs) where
+  expr := Expr.lift x (expr s y)
+  eval_eq := by simp [eval_eq]
+
+@[simp] public instance instVarSelf (x : α) (xs : List α) : Var s x (x :: xs) where
+  expr := Expr.var Index.head
+  eval_eq := by simp
+
+@[simp] public instance instId {xs : List α} : Reflect s (no_index s.id) xs where
+  expr := Expr.id
+  eval_eq := by simp
+
+@[simp] public instance instInv (x : α) {xs : List α} [Reflect s x xs] : Reflect s (no_index (s.inv x)) xs where
+  expr := Expr.inv (expr s x)
+  eval_eq := by simp [eval_eq]
+
+@[simp] public instance instOp (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y xs] : Reflect s (no_index (s.op x y)) xs where
+  expr := Expr.op (expr s x) (expr s y)
+  eval_eq := by simp [eval_eq]
+
+end Reflect
+
+@[reflect, nolint unusedArguments] public theorem reflect {α} (s : GroupSig α) [Group s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
+  intro h
+  rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
+
+public meta section
+
+/-- `group s` proves an equation that holds in all groups, where `s` is the signature.
+It is `reflect s using Group`, and it is available after `open Group`. -/
+scoped macro "group " s:term : tactic => `(tactic| reflect $s using Group)
+
+end
+
+end Group
+
+end Equational

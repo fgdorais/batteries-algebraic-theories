@@ -1,0 +1,11 @@
+module
+
+import BatteriesEquationalTest.Implications
+import BatteriesEquationalTest.Morphisms
+import BatteriesEquationalTest.Reflection.CommGroup
+import BatteriesEquationalTest.Reflection.CommMonoid
+import BatteriesEquationalTest.Reflection.Group
+import BatteriesEquationalTest.Reflection.Monoid
+import BatteriesEquationalTest.Reflection.NewTheories
+import BatteriesEquationalTest.Reflection.Semigroup
+import BatteriesEquationalTest.Reflection.Tactic
