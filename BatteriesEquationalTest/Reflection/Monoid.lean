@@ -29,7 +29,7 @@ example (x y z : Nat) : x + (y + z) + 1 = (x + (0 + y)) + z + 1 :=
 section Functor
 open Monoid
 
-example : CategoryHom (Index.Map.sig α) Function.sig (fun xs => Expr xs) fun _ _ => Expr.map := inferInstance
+example : CategoryHom (Index.Map.sig α) Function.sig Expr fun _ _ => Expr.map := inferInstance
 
 example (xs ys : List α) (f : Index.Map xs ys) :
     MonoidHom (Expr.sig xs) (Expr.sig ys) (Expr.map f) := inferInstance

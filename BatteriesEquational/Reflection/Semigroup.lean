@@ -104,7 +104,7 @@ public instance (f : Index.Map xs ys) : SemigroupHom (sig xs) (sig ys) (map f) w
   op_hom := map_op f
 
 /-- The free semigroup is a functor on lists. -/
-public instance : CategoryHom (Index.Map.sig α) Function.sig (fun xs => Expr xs) fun _ _ => map where
+public instance : CategoryHom (Index.Map.sig α) Function.sig Expr fun _ _ => map where
   dop_hom _ _ _ g f := funext fun a => (map_map g f a).symm
   did_hom _ := funext map_id
 
