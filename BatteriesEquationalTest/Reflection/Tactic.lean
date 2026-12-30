@@ -119,10 +119,10 @@ example (s : MonoidSig α) [CommMonoid s] : s.op a a = a := by
 
 /--
 error: `reflect` knows no theory for signatures of type
-  UnitalRingSig α
+  RingSig α
 -/
 #guard_msgs in
-example (s : UnitalRingSig α) [UnitalCommRing s] : s.add a b = s.add b a := by
+example (s : RingSig α) [CommRing s] : s.add a b = s.add b a := by
   reflect s
 
 /-! A theory can be chosen. -/

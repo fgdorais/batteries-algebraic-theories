@@ -12,3 +12,4 @@ import BatteriesEquationalTest.Reflection.Polynomial
 import BatteriesEquationalTest.Reflection.Semigroup
 import BatteriesEquationalTest.Reflection.Tactic
 import BatteriesEquationalTest.Reflection.UnitalCommRig
+import BatteriesEquationalTest.Reflection.UnitalCommRing
