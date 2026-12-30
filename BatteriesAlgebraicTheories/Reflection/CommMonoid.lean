@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+import Batteries.Linter.Misc
 public meta import BatteriesAlgebraicTheories.Reflection.Tactic
 public import Batteries.Data.Nat.Basic
 public import BatteriesAlgebraicTheories.Theories.Monoid
@@ -45,7 +46,7 @@ public def eval : {xs : List α} → Expr xs → α
 @[simp] public theorem eval_lift {x : α} {xs : List α} (a : Expr xs) : eval s (Expr.lift x a) = eval s a := by
   simp only [eval]
 
-@[simp] public theorem eval_cons_zero {x : α} {xs : List α} (a : Expr xs) : eval s (Expr.cons (x:=x) 0 a) = eval s a := by
+public theorem eval_cons_zero {x : α} {xs : List α} (a : Expr xs) : eval s (Expr.cons (x:=x) 0 a) = eval s a := by
   simp only [eval]
 
 @[simp] public theorem eval_cons_succ {x : α} {xs : List α} (a : Expr xs) : eval s (Expr.cons (x:=x) (n+1) a) = s.op x (eval s (cons (x:=x) n a)) := by
@@ -162,7 +163,7 @@ public instance instOp (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y x
 
 end Reflect
 
-@[reflect] public theorem reflect {α} (s : MonoidSig α) [CommMonoid s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
+@[reflect, nolint unusedArguments] public theorem reflect {α} (s : MonoidSig α) [CommMonoid s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
   intro h
   rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
 
