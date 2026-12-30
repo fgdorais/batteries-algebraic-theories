@@ -11,15 +11,15 @@ import BatteriesAlgebraicTheories.Theories
 
 open Algebra
 
-section
+section Semigroup
 variable {α : Type _} (s : SemigroupSig α)
 example [CancelSemigroup s] : Semigroup s := inferInstance
 example [CommSemigroup s] : Semigroup s := inferInstance
 example [CancelCommSemigroup s] : CommSemigroup s := inferInstance
 example [CancelCommSemigroup s] : CancelSemigroup s := inferInstance
-end
+end Semigroup
 
-section
+section Monoid
 variable {α : Type _} (s : MonoidSig α)
 example [Monoid s] : Semigroup s.toSemigroupSig := inferInstance
 example [CommMonoid s] : Monoid s := inferInstance
@@ -29,33 +29,33 @@ example [CancelMonoid s] : CancelSemigroup s.toSemigroupSig := inferInstance
 example [CancelCommMonoid s] : CommMonoid s := inferInstance
 example [CancelCommMonoid s] : CancelMonoid s := inferInstance
 example [CancelCommMonoid s] : CancelCommSemigroup s.toSemigroupSig := inferInstance
-end
+end Monoid
 
-section
+section Group
 variable {α : Type _} (s : GroupSig α)
 example [Group s] : CancelMonoid s.toMonoidSig := inferInstance
 example [CommGroup s] : Group s := inferInstance
 example [CommGroup s] : CancelCommMonoid s.toMonoidSig := inferInstance
-end
+end Group
 
-section
+section Semiring
 variable {α : Type _} (s : SemiringSig α)
 example [Semiring s] : CommSemigroup s.toAddSemigroupSig := inferInstance
 example [Semiring s] : Semigroup s.toMulSemigroupSig := inferInstance
 example [CommSemiring s] : Semiring s := inferInstance
 example [CommSemiring s] : CommSemigroup s.toMulSemigroupSig := inferInstance
-end
+end Semiring
 
-section
+section UnitalSemiring
 variable {α : Type _} (s : UnitalSemiringSig α)
 example [UnitalSemiring s] : Semiring s.toSemiringSig := inferInstance
 example [UnitalSemiring s] : Monoid s.toMulMonoidSig := inferInstance
 example [UnitalCommSemiring s] : UnitalSemiring s := inferInstance
 example [UnitalCommSemiring s] : CommSemiring s.toSemiringSig := inferInstance
 example [UnitalCommSemiring s] : CommMonoid s.toMulMonoidSig := inferInstance
-end
+end UnitalSemiring
 
-section
+section Rig
 variable {α : Type _} (s : RigSig α)
 example [Rig s] : Semiring s.toSemiringSig := inferInstance
 example [Rig s] : CommMonoid s.toAddMonoidSig := inferInstance
@@ -65,9 +65,9 @@ example [CancelRig s] : Rig s := inferInstance
 example [CancelRig s] : CancelCommMonoid s.toAddMonoidSig := inferInstance
 example [CancelCommRig s] : CommRig s := inferInstance
 example [CancelCommRig s] : CancelRig s := inferInstance
-end
+end Rig
 
-section
+section UnitalRig
 variable {α : Type _} (s : UnitalRigSig α)
 example [UnitalRig s] : Rig s.toRigSig := inferInstance
 example [UnitalRig s] : UnitalSemiring s.toUnitalSemiringSig := inferInstance
@@ -79,33 +79,33 @@ example [CancelUnitalRig s] : CancelRig s.toRigSig := inferInstance
 example [CancelUnitalCommRig s] : UnitalCommRig s := inferInstance
 example [CancelUnitalCommRig s] : CancelUnitalRig s := inferInstance
 example [CancelUnitalCommRig s] : CancelCommRig s.toRigSig := inferInstance
-end
+end UnitalRig
 
-section
+section Ring
 variable {α : Type _} (s : RingSig α)
 example [Ring s] : CancelRig s.toRigSig := inferInstance
 example [Ring s] : CommGroup s.toAddGroupSig := inferInstance
 example [CommRing s] : Ring s := inferInstance
 example [CommRing s] : CancelCommRig s.toRigSig := inferInstance
-end
+end Ring
 
-section
+section UnitalRing
 variable {α : Type _} (s : UnitalRingSig α)
 example [UnitalRing s] : Ring s.toRingSig := inferInstance
 example [UnitalRing s] : CancelUnitalRig s.toUnitalRigSig := inferInstance
 example [UnitalCommRing s] : UnitalRing s := inferInstance
 example [UnitalCommRing s] : CommRing s.toRingSig := inferInstance
 example [UnitalCommRing s] : CancelUnitalCommRig s.toUnitalRigSig := inferInstance
-end
+end UnitalRing
 
-section
+section Category
 variable {α : Type _} {β : α → α → Type _}
 example (s : SemicategorySig β) [CancelSemicategory s] : Semicategory s := inferInstance
 example (s : CategorySig β) [Category s] : Semicategory s.toSemicategorySig := inferInstance
 example (s : CategorySig β) [CancelCategory s] : Category s := inferInstance
 example (s : CategorySig β) [CancelCategory s] : CancelSemicategory s.toSemicategorySig := inferInstance
 example (s : GroupoidSig β) [Groupoid s] : CancelCategory s.toCategorySig := inferInstance
-end
+end Category
 
 example : UnitalRig Nat.sig := inferInstance
 example : UnitalRig Int.sig.toUnitalRigSig := inferInstance
