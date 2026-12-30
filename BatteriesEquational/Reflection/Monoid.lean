@@ -39,30 +39,56 @@ public instance instDecidableEq : DecidableEq (Expr xs)
 | id, b => b
 | a, id => a
 
+/-- The generator at a position. -/
+@[expose] public def var (i : Index xs) : Expr xs := ofSemigroup (.var i)
+
+section EvalAt
+variable {β : Type _} (s : MonoidSig β)
+
+/-- Evaluation with any values for the generators. -/
+public def evalAt (f : Index xs → β) : Expr xs → β
+| ofSemigroup a => a.evalAt s.toSemigroupSig f
+| id => s.id
+
+@[simp] public theorem evalAt_ofSemigroup (f : Index xs → β) (a : Semigroup.Expr xs) : evalAt s f (ofSemigroup a) = a.evalAt s.toSemigroupSig f := by rfl
+
+@[simp] public theorem evalAt_id (f : Index xs → β) : evalAt s f id = s.id := by rfl
+
+@[simp] public theorem evalAt_var (f : Index xs → β) (i : Index xs) : evalAt s f (var i) = f i :=
+  Semigroup.Expr.evalAt_var s.toSemigroupSig f i
+
+@[simp] public theorem evalAt_op [Monoid s] (f : Index xs → β) : ∀ (a b : Expr xs), evalAt s f (op a b) = s.op (evalAt s f a) (evalAt s f b)
+| ofSemigroup a, ofSemigroup b => Semigroup.Expr.evalAt_op s.toSemigroupSig f a b
+| id, b => by rw [op, evalAt_id, Equational.op_left_id s.op]
+| ofSemigroup a, id => by rw [op, evalAt_id, Equational.op_right_id s.op]; nofun
+
+end EvalAt
+
 section Eval
 variable (s : MonoidSig α)
 
-public def eval {xs : List α} : Expr xs → α
-| ofSemigroup e => e.eval s.toSemigroupSig
-| id => s.id
+public def eval {xs : List α} : Expr xs → α := evalAt s Index.val
+
+public theorem eval_eq_evalAt {xs : List α} (a : Expr xs) : eval s a = evalAt s Index.val a := by rfl
+
+@[simp] public theorem eval_ofSemigroup {xs} (a : Semigroup.Expr xs) : (ofSemigroup a).eval s = a.eval s.toSemigroupSig :=
+  (Semigroup.Expr.eval_eq_evalAt s.toSemigroupSig a).symm
 
 /-- Evaluation is natural: a map that keeps the values does not change the result. -/
 public theorem eval_map {xs ys : List α} (f : Index.Over xs ys) : ∀ (a : Expr xs), (map f.val a).eval s = a.eval s
-| ofSemigroup a => Semigroup.Expr.eval_map s.toSemigroupSig f a
+| ofSemigroup a => by rw [map, eval_ofSemigroup, eval_ofSemigroup, Semigroup.Expr.eval_map]
 | id => rfl
 
 @[simp] public theorem eval_lift (x) {xs} (a : Expr xs) : (Expr.lift x a).eval s = a.eval s :=
   eval_map s (Index.Over.tail x xs) a
 
-@[simp] public theorem eval_ofSemigroup {xs} (a : Semigroup.Expr xs) : (ofSemigroup a).eval s = a.eval s.toSemigroupSig := by rfl
-
 @[simp] public theorem eval_id {xs} : (Expr.id : Expr xs).eval s = s.id := by rfl
 
-@[simp] public theorem eval_op [Monoid s] {xs} : ∀ (a b : Expr xs), (Expr.op a b).eval s = s.op (a.eval s) (b.eval s)
-| ofSemigroup a, ofSemigroup b => by simp [eval, op]
-| id, ofSemigroup b => by simp [eval, op, Equational.op_left_id s.op]
-| ofSemigroup a, id => by simp [eval, op, Equational.op_right_id s.op]
-| id, id => by simp [eval, op, Equational.op_right_id s.op s.id]
+@[simp] public theorem eval_var {xs : List α} (i : Index xs) : (var i).eval s = i.val :=
+  evalAt_var s Index.val i
+
+@[simp] public theorem eval_op [Monoid s] {xs} (a b : Expr xs) : (Expr.op a b).eval s = s.op (a.eval s) (b.eval s) :=
+  evalAt_op s Index.val a b
 
 end Eval
 
@@ -94,8 +120,44 @@ public instance : Monoid (Expr.sig xs) where
 
 end Completeness
 
+section Universal
+variable {β γ : Type _} (s : MonoidSig β) (t : MonoidSig γ)
+
+public instance [Monoid s] (f : Index xs → β) : MonoidHom (sig xs) s (evalAt s f) where
+  op_hom := evalAt_op s f
+  id_hom := evalAt_id s f
+
+/-- A homomorphism after evaluation is evaluation at the images of the values. -/
+public theorem hom_evalAt (h : β → γ) [MonoidHom s t h] (f : Index xs → β) : ∀ (a : Expr xs),
+    h (evalAt s f a) = evalAt t (fun i => h (f i)) a
+| ofSemigroup a => Semigroup.Expr.hom_evalAt s.toSemigroupSig t.toSemigroupSig h f a
+| id => id_hom (s:=s) (t:=t) (h:=h)
+
+/-- Evaluation at the generators changes nothing. -/
+@[simp] public theorem evalAt_sig_var : ∀ (a : Expr xs), evalAt (sig xs) var a = a
+| ofSemigroup a => by
+  have : SemigroupHom (Semigroup.Expr.sig xs) (sig xs).toSemigroupSig ofSemigroup := ⟨fun _ _ => rfl⟩
+  exact (Semigroup.Expr.hom_eq_evalAt (sig xs).toSemigroupSig ofSemigroup a).symm
+| id => rfl
+
+/-- The universal property: a homomorphism is evaluation at its values on the generators. -/
+public theorem hom_eq_evalAt (h : Expr xs → β) [MonoidHom (sig xs) s h] (a : Expr xs) : h a = evalAt s (fun i => h (var i)) a := by
+  rw [← hom_evalAt (sig xs) s h var a, evalAt_sig_var]
+
+end Universal
+
 section Functor
 variable {β γ : Type _} {ys : List β} {zs : List γ}
+
+@[simp] public theorem map_var (f : Index.Map xs ys) (i : Index xs) : map f (var i) = var (f i) := rfl
+
+public theorem evalAt_map (s : MonoidSig γ) (g : Index ys → γ) (f : Index.Map xs ys) : ∀ (a : Expr xs),
+    evalAt s g (map f a) = evalAt s (fun i => g (f i)) a
+| ofSemigroup a => Semigroup.Expr.evalAt_map s.toSemigroupSig g f a
+| id => rfl
+
+public theorem map_eq_evalAt (f : Index.Map xs ys) (a : Expr xs) : map f a = evalAt (sig ys) (fun i => var (f i)) a := by
+  rw [← evalAt_map, evalAt_sig_var]
 
 public theorem map_id : ∀ (a : Expr xs), map _root_.id a = a
 | ofSemigroup a => by rw [map, Semigroup.Expr.map_id]
