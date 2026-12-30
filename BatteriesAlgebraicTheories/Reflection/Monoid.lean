@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public meta import BatteriesAlgebraicTheories.Reflection.Tactic
 public import BatteriesAlgebraicTheories.Theories.Monoid
 public import BatteriesAlgebraicTheories.Reflection.Semigroup
 
@@ -19,7 +20,7 @@ variable {α} {xs : List α}
 public instance instDecidableEq : DecidableEq (Expr xs)
 | ofSemigroup a, ofSemigroup b =>
   match (inferInstance : Decidable (a = b)) with
-  | isTrue rfl => isTrue rfl
+  | isTrue h => isTrue (by rw [h])
   | isFalse h => isFalse fun | rfl => h rfl
 | ofSemigroup _, id => Decidable.isFalse (by grind only)
 | id, ofSemigroup _ => Decidable.isFalse (by grind only)
@@ -116,8 +117,16 @@ public instance instOp (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y x
 
 end Reflect
 
-public theorem reflect {α} (s : MonoidSig α) [Monoid s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
+@[reflect] public theorem reflect {α} (s : MonoidSig α) [Monoid s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
   intro h
   rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
+
+public meta section
+
+/-- `monoid s` proves an equation that holds in all monoids, where `s` is the signature.
+It is `reflect s using Monoid`, and it is available after `open Monoid`. -/
+scoped macro "monoid " s:term : tactic => `(tactic| reflect $s using Monoid)
+
+end
 
 end Algebra.Monoid

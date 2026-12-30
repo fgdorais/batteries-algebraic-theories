@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public meta import BatteriesAlgebraicTheories.Reflection.Tactic
 public import BatteriesAlgebraicTheories.Reflection.Index
 public import BatteriesAlgebraicTheories.Theories.Group
 
@@ -26,7 +27,7 @@ public instance instDecidableEq (xs : List α) : DecidableEq (Word xs)
 | pos _ _, id => isFalse (by grind only)
 | pos i a, pos j b =>
   match (inferInstance : Decidable (i = j)), instDecidableEq xs a b with
-  | isTrue rfl, isTrue rfl => isTrue rfl
+  | isTrue h, isTrue k => isTrue (by rw [h, k])
   | isFalse h, _ => isFalse fun | rfl => h rfl
   | _, isFalse h => isFalse fun | rfl => h rfl
 | pos _ _, neg _ _ => isFalse (by grind only)
@@ -34,7 +35,7 @@ public instance instDecidableEq (xs : List α) : DecidableEq (Word xs)
 | neg _ _, pos _ _ => isFalse (by grind only)
 | neg i a, neg j b =>
   match (inferInstance : Decidable (i = j)), instDecidableEq xs a b with
-  | isTrue rfl, isTrue rfl => isTrue rfl
+  | isTrue h, isTrue k => isTrue (by rw [h, k])
   | isFalse h, _ => isFalse fun | rfl => h rfl
   | _, isFalse h => isFalse fun | rfl => h rfl
 
@@ -490,9 +491,17 @@ public class Var (x : α) (xs : List α) extends Reflect s x xs
 
 end Reflect
 
-public theorem reflect {α} (s : GroupSig α) [Group s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
+@[reflect] public theorem reflect {α} (s : GroupSig α) [Group s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
   intro h
   rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
+
+public meta section
+
+/-- `group s` proves an equation that holds in all groups, where `s` is the signature.
+It is `reflect s using Group`, and it is available after `open Group`. -/
+scoped macro "group " s:term : tactic => `(tactic| reflect $s using Group)
+
+end
 
 end Group
 
