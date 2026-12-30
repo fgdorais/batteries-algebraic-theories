@@ -387,6 +387,85 @@ Equational.CommRing.toCancelCommRig	17330489107157977467
 Equational.CommRing.toCommSemiring	1088022144243912361
 Equational.CommRing.toRing	10478425294117715710
 Equational.CommSemigroup
+Equational.CommSemigroup.Expr
+Equational.CommSemigroup.Expr.casesOn
+Equational.CommSemigroup.Expr.ctorIdx
+Equational.CommSemigroup.Expr.eq	16878133124794386175
+Equational.CommSemigroup.Expr.equiv
+Equational.CommSemigroup.Expr.eval	9561323118233454074
+Equational.CommSemigroup.Expr.evalAt	17263098588194143552
+Equational.CommSemigroup.Expr.evalAt_lift	3277697483842998264
+Equational.CommSemigroup.Expr.evalAt_map	10106874928348813303
+Equational.CommSemigroup.Expr.evalAt_op	7532125164007376781
+Equational.CommSemigroup.Expr.evalAt_sig_var	9773612946682922400
+Equational.CommSemigroup.Expr.evalAt_var	6380342401320915783
+Equational.CommSemigroup.Expr.eval_eq_evalAt	15022818793115312418
+Equational.CommSemigroup.Expr.eval_lift	13227882252974137052
+Equational.CommSemigroup.Expr.eval_map	12196033600967682280
+Equational.CommSemigroup.Expr.eval_op	2684229538468718274
+Equational.CommSemigroup.Expr.eval_var	10944806723313728878
+Equational.CommSemigroup.Expr.hom_eq_evalAt	5165250074475195724
+Equational.CommSemigroup.Expr.hom_evalAt	12334292696252729596
+Equational.CommSemigroup.Expr.instCategoryHomListMapForallSigSigMap	17629723791367287980
+Equational.CommSemigroup.Expr.instDecidableEq
+Equational.CommSemigroup.Expr.instSemigroupHomConsSigLift	7566559954562263881
+Equational.CommSemigroup.Expr.instSemigroupHomExprSigSigVal	1753793826068024652
+Equational.CommSemigroup.Expr.instSemigroupHomSigEvalAt	5174446172548956910
+Equational.CommSemigroup.Expr.instSemigroupHomSigInvFunMapEquiv	1207371010886079173
+Equational.CommSemigroup.Expr.instSemigroupHomSigMap	6575904375866507929
+Equational.CommSemigroup.Expr.instSemigroupHomSigToFunMapEquiv	14161980947104647747
+Equational.CommSemigroup.Expr.instSig	9924848600865932361
+Equational.CommSemigroup.Expr.lift
+Equational.CommSemigroup.Expr.lift_eq_map	7513801735481080312
+Equational.CommSemigroup.Expr.lift_ne_id	2287593778693536212
+Equational.CommSemigroup.Expr.map
+Equational.CommSemigroup.Expr.mapEquiv
+Equational.CommSemigroup.Expr.map_id	8551564711203598751
+Equational.CommSemigroup.Expr.map_map	16433764267209857212
+Equational.CommSemigroup.Expr.map_op	6315755306119379535
+Equational.CommSemigroup.Expr.map_var	15913626741483644847
+Equational.CommSemigroup.Expr.mk
+Equational.CommSemigroup.Expr.mk.inj	4472530744229046215
+Equational.CommSemigroup.Expr.mk.injEq	250126681653030644
+Equational.CommSemigroup.Expr.mk.noConfusion
+Equational.CommSemigroup.Expr.mk.sizeOf_spec	2969138325362125227
+Equational.CommSemigroup.Expr.ne_id	5248354639102774864
+Equational.CommSemigroup.Expr.noConfusion
+Equational.CommSemigroup.Expr.noConfusionType
+Equational.CommSemigroup.Expr.op
+Equational.CommSemigroup.Expr.op_ne_id	8355417153713812910
+Equational.CommSemigroup.Expr.rec
+Equational.CommSemigroup.Expr.recOn
+Equational.CommSemigroup.Expr.sig
+Equational.CommSemigroup.Expr.val
+Equational.CommSemigroup.Expr.val_map	17803644056016326859
+Equational.CommSemigroup.Expr.var
+Equational.CommSemigroup.Expr.var_ne_id	178017633485557363
+Equational.CommSemigroup.Reflect
+Equational.CommSemigroup.Reflect.Var
+Equational.CommSemigroup.Reflect.Var.casesOn
+Equational.CommSemigroup.Reflect.Var.ctorIdx
+Equational.CommSemigroup.Reflect.Var.mk
+Equational.CommSemigroup.Reflect.Var.mk.noConfusion
+Equational.CommSemigroup.Reflect.Var.noConfusion
+Equational.CommSemigroup.Reflect.Var.noConfusionType
+Equational.CommSemigroup.Reflect.Var.rec
+Equational.CommSemigroup.Reflect.Var.recOn
+Equational.CommSemigroup.Reflect.Var.toReflect
+Equational.CommSemigroup.Reflect.casesOn
+Equational.CommSemigroup.Reflect.ctorIdx
+Equational.CommSemigroup.Reflect.eq	1114089575092884229
+Equational.CommSemigroup.Reflect.eval_eq	1114089575092884229
+Equational.CommSemigroup.Reflect.expr
+Equational.CommSemigroup.Reflect.instOp
+Equational.CommSemigroup.Reflect.instVarLift
+Equational.CommSemigroup.Reflect.instVarSelf
+Equational.CommSemigroup.Reflect.mk
+Equational.CommSemigroup.Reflect.mk.noConfusion
+Equational.CommSemigroup.Reflect.noConfusion
+Equational.CommSemigroup.Reflect.noConfusionType
+Equational.CommSemigroup.Reflect.rec
+Equational.CommSemigroup.Reflect.recOn
 Equational.CommSemigroup.casesOn
 Equational.CommSemigroup.infer
 Equational.CommSemigroup.instOpCommOp	15894325506556119505
@@ -400,6 +479,8 @@ Equational.CommSemigroup.op_left_comm	11033342268828905110
 Equational.CommSemigroup.op_right_comm	13982504831220983577
 Equational.CommSemigroup.rec
 Equational.CommSemigroup.recOn
+Equational.CommSemigroup.reflect	5907825947405799421
+Equational.CommSemigroup.tacticComm_semigroup_	2580921258152825194
 Equational.CommSemigroup.toSemigroup	16938817301336196749
 Equational.CommSemiring
 Equational.CommSemiring.add_assoc	14532253556862181998
