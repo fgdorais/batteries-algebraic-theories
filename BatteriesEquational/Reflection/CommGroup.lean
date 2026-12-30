@@ -7,6 +7,7 @@ module
 import Batteries.Linter.Misc
 public meta import BatteriesEquational.Reflection.Tactic
 public import Batteries.Data.Nat.Basic
+public import BatteriesEquational.Categories
 public import BatteriesEquational.Theories.Group
 public import BatteriesEquational.Reflection.CommMonoid
 
@@ -58,6 +59,11 @@ public abbrev lift {α} (x : α) {xs : List α} : Expr xs → Expr (x :: xs) := 
 @[expose] public protected def id {α} : {xs : List α} → Expr xs
 | [] => nil
 | _::_ => cons 0 Expr.id
+
+/-- The generator at a position. -/
+@[expose] public def var {α} : {xs : List α} → Index xs → Expr xs
+| _::_, .head => cons 1 Expr.id
+| _::_, .tail i => cons 0 (var i)
 
 @[expose] public protected def inv {α} : {xs : List α} → Expr xs → Expr xs
 | [], _ => nil
@@ -116,6 +122,14 @@ private theorem mk_op_mk {α} {xs : List α} (a₁ b₁ a₂ b₂ : CommMonoid.E
       rw [subNatNat_add]
       rw [ih]
 
+private theorem mk_id_id {α} : ∀ {xs : List α}, mk (.id : CommMonoid.Expr xs) .id = .id
+| [] => rfl
+| _::_ => congrArg (cons 0) mk_id_id
+
+private theorem mk_var_id {α} : ∀ {xs : List α} (i : Index xs), mk (.var i) .id = var i
+| _::_, .head => congrArg (cons 1) mk_id_id
+| _::_, .tail i => congrArg (cons 0) (mk_var_id i)
+
 private theorem mk_split {α} {xs : List α} (a : Expr xs) : mk a.split.fst a.split.snd = a := by
   induction xs with
   | nil =>
@@ -134,50 +148,42 @@ private theorem mk_split {α} {xs : List α} (a : Expr xs) : mk a.split.fst a.sp
       rw [subNatNat_zero_succ]
       rw [ih]
 
-section Eval
-variable {α} (s : GroupSig α)
+section EvalAt
+variable {α} {β : Type _} (s : GroupSig β)
 
-public def eval {xs : List α} (a : Expr xs) : α :=
+/-- Evaluation with any values for the generators. -/
+public def evalAt {xs : List α} (f : Index xs → β) (a : Expr xs) : β :=
   match a.split with
-  | (ap, an) => s.op (ap.eval s.toMonoidSig) (s.inv (an.eval s.toMonoidSig))
+  | (ap, an) => s.op (ap.evalAt s.toMonoidSig f) (s.inv (an.evalAt s.toMonoidSig f))
 
-@[simp] public theorem eval_cons_zero {x : α} {xs : List α} (a : Expr xs) : eval s (Expr.cons (x:=x) 0 a) = eval s a := by
-  simp only [eval, split_cons]
-  match a.split with
-  | (ap, an) =>
-    rw [CommMonoid.Expr.eval_cons_zero]
-    rw [CommMonoid.Expr.eval_cons_zero]
-
-@[simp] public theorem eval_cons_one [CommGroup s] {x : α} {xs : List α} (a : Expr xs) : eval s (Expr.cons (x:=x) 1 a) = s.op x (eval s a) := by
-  simp only [eval, split_cons]
+@[simp] public theorem evalAt_cons_zero {x : α} {xs : List α} (f : Index (x :: xs) → β) (a : Expr xs) : evalAt s f (cons 0 a) = evalAt s (fun i => f i.tail) a := by
+  simp only [evalAt, split_cons]
   match a.split with
   | (ap, an) =>
-    rw [CommMonoid.Expr.eval_cons_zero]
-    rw [CommMonoid.Expr.eval_cons_succ]
-    rw [CommMonoid.Expr.eval_cons_zero]
+    rw [CommMonoid.Expr.evalAt_cons_zero]
+    rw [CommMonoid.Expr.evalAt_cons_zero]
+
+@[simp] public theorem evalAt_cons_pos_succ [CommGroup s] {x : α} {xs : List α} (f : Index (x :: xs) → β) (a : Expr xs) (n : Nat) : evalAt s f (Expr.cons (x:=x) (n+1) a) = s.op (f .head) (evalAt s f (cons (x:=x) n a)) := by
+  change evalAt s f (cons (Int.ofNat (n+1)) a) = s.op (f .head) (evalAt s f (cons (Int.ofNat n) a))
+  simp only [evalAt, split_cons]
+  match a.split with
+  | (ap, an) =>
+    rw [CommMonoid.Expr.evalAt_cons_succ]
     rw [Equational.op_assoc s.op]
 
-@[simp] public theorem eval_cons_pos_succ [CommGroup s] {x : α} {xs : List α} (a : Expr xs) (n : Nat) : eval s (Expr.cons (x:=x) (n+1) a) = s.op x (eval s (cons (x:=x) n a)) := by
-  change eval s (cons (Int.ofNat (n+1)) a) = s.op x (eval s (cons (Int.ofNat n) a))
-  simp only [eval, split_cons]
-  match a.split with
-  | (ap, an) =>
-    rw [CommMonoid.Expr.eval_cons_succ]
-    rw [Equational.op_assoc s.op]
-
-@[simp] public theorem eval_cons_neg_succ [CommGroup s] {x : α} {xs : List α} (a : Expr xs) (n : Nat) : eval s (Expr.cons (x:=x) (Int.negSucc n) a) = s.op (s.inv x) (eval s (cons (x:=x) (Int.negOfNat n) a)) := by
-  simp only [eval, split_cons, Int.negOfNat]
+@[simp] public theorem evalAt_cons_neg_succ [CommGroup s] {x : α} {xs : List α} (f : Index (x :: xs) → β) (a : Expr xs) (n : Nat) : evalAt s f (Expr.cons (x:=x) (Int.negSucc n) a) = s.op (s.inv (f .head)) (evalAt s f (cons (x:=x) (Int.negOfNat n) a)) := by
+  simp only [evalAt, split_cons, Int.negOfNat]
   match a.split, n with
   | (ap, an), 0 =>
-    rw [CommMonoid.Expr.eval_cons_succ]
+    rw [CommMonoid.Expr.evalAt_cons_succ]
     rw [Equational.inv_hom s.inv]
     rw [Equational.op_left_comm s.op]
   | (ap, an), Nat.succ n =>
-    rw [CommMonoid.Expr.eval_cons_succ]
+    rw [CommMonoid.Expr.evalAt_cons_succ]
     rw [Equational.inv_hom s.inv]
     rw [Equational.op_left_comm s.op]
 
-private theorem eval_mk [CommGroup s] {xs : List α} (a b : CommMonoid.Expr xs) : eval s (mk a b) = s.op (a.eval s.toMonoidSig) (s.inv (b.eval s.toMonoidSig)) := by
+private theorem evalAt_mk [CommGroup s] {xs : List α} (f : Index xs → β) (a b : CommMonoid.Expr xs) : evalAt s f (mk a b) = s.op (a.evalAt s.toMonoidSig f) (s.inv (b.evalAt s.toMonoidSig f)) := by
   induction xs with
   | nil =>
     match a, b with
@@ -187,64 +193,101 @@ private theorem eval_mk [CommGroup s] {xs : List α} (a b : CommMonoid.Expr xs) 
     | .cons m a, .cons n b =>
       induction m, n using Nat.recDiagOn with simp_all only [Expr.mk]
       | zero_zero =>
-        rw [CommMonoid.Expr.eval_cons_zero]
-        rw [subNatNat_zero_zero, eval_cons_zero]
+        rw [CommMonoid.Expr.evalAt_cons_zero]
+        rw [subNatNat_zero_zero, evalAt_cons_zero]
         rw [ih]
-        rw [CommMonoid.Expr.eval_cons_zero]
+        rw [CommMonoid.Expr.evalAt_cons_zero]
       | zero_succ n ih' =>
-        rw [CommMonoid.Expr.eval_cons_succ]
-        rw [CommMonoid.Expr.eval_cons_zero]
-        rw [subNatNat_zero_succ, eval_cons_neg_succ]
+        rw [CommMonoid.Expr.evalAt_cons_succ]
+        rw [CommMonoid.Expr.evalAt_cons_zero]
+        rw [subNatNat_zero_succ, evalAt_cons_neg_succ]
         rw [←subNatNat_zero_left n, ih']
-        rw [CommMonoid.Expr.eval_cons_zero]
+        rw [CommMonoid.Expr.evalAt_cons_zero]
         rw [Equational.inv_hom s.inv]
         rw [Equational.op_left_comm s.op]
       | succ_zero m ih' =>
-        rw [CommMonoid.Expr.eval_cons_succ]
-        rw [CommMonoid.Expr.eval_cons_zero]
-        rw [subNatNat_succ_zero, Int.ofNat_eq_natCast, Int.natCast_succ, eval_cons_pos_succ]
+        rw [CommMonoid.Expr.evalAt_cons_succ]
+        rw [CommMonoid.Expr.evalAt_cons_zero]
+        rw [subNatNat_succ_zero, Int.ofNat_eq_natCast, Int.natCast_succ, evalAt_cons_pos_succ]
         rw [←Int.ofNat_eq_natCast, ←subNatNat_zero_right m, ih']
-        rw [CommMonoid.Expr.eval_cons_zero]
+        rw [CommMonoid.Expr.evalAt_cons_zero]
         rw [Equational.op_assoc s.op]
       | succ_succ m n ih' =>
-        rw [CommMonoid.Expr.eval_cons_succ]
-        rw [CommMonoid.Expr.eval_cons_succ]
+        rw [CommMonoid.Expr.evalAt_cons_succ]
+        rw [CommMonoid.Expr.evalAt_cons_succ]
         rw [subNatNat_succ_succ, ih']
         rw [Equational.inv_hom s.inv]
         rw [Equational.op_cross_comm s.op]
         rw [Equational.op_right_inv s.op]
         rw [Equational.op_left_id s.op]
 
-public theorem eval_lift {x : α} {xs : List α} (a : Expr xs) : eval s (Expr.lift x a) = eval s a := by
-  rw [eval_cons_zero]
-
-public theorem eval_id [CommGroup s] : ∀ {xs : List α}, eval s (Expr.id (xs:=xs)) = s.id
-| [] => by
-  simp only [Expr.id, eval, split_nil]
+@[simp] public theorem evalAt_id [CommGroup s] : ∀ {xs : List α} (f : Index xs → β), evalAt s f Expr.id = s.id
+| [], _ => by
+  simp only [Expr.id, evalAt, split_nil, CommMonoid.Expr.evalAt_nil]
   rw [Equational.op_right_inv s.op]
-| _::_ => by
-  unfold Expr.id
-  rw [eval_cons_zero]
-  rw [eval_id]
+| _::_, _ => by rw [Expr.id, evalAt_cons_zero, evalAt_id]
 
-public theorem eval_inv [CommGroup s] {xs : List α}  (a : Expr xs) : eval s (Expr.inv a) = s.inv (eval s a) := by
+@[simp] public theorem evalAt_var [CommGroup s] : ∀ {xs : List α} (f : Index xs → β) (i : Index xs), evalAt s f (var i) = f i
+| _::_, f, .head => by
+  rw [var]
+  refine (evalAt_cons_pos_succ s f Expr.id 0).trans ?_
+  exact (congrArg (s.op (f .head)) ((evalAt_cons_zero s f Expr.id).trans (evalAt_id s _))).trans (Equational.op_right_id s.op _)
+| _::_, f, .tail i => by rw [var, evalAt_cons_zero, evalAt_var]
+
+@[simp] public theorem evalAt_inv [CommGroup s] {xs : List α} (f : Index xs → β) (a : Expr xs) : evalAt s f (Expr.inv a) = s.inv (evalAt s f a) := by
   rw [←mk_split a]
   rw [inv_mk]
-  rw [eval_mk]
-  rw [eval_mk]
+  rw [evalAt_mk]
+  rw [evalAt_mk]
   rw [Equational.inv_op s.inv]
   rw [Equational.inv_invol s.inv]
 
-@[simp] public theorem eval_op [CommGroup s] {xs : List α} (a b : Expr xs) : eval s (Expr.op a b) = s.op (eval s a) (eval s b) := by
+@[simp] public theorem evalAt_op [CommGroup s] {xs : List α} (f : Index xs → β) (a b : Expr xs) : evalAt s f (Expr.op a b) = s.op (evalAt s f a) (evalAt s f b) := by
   rw [←mk_split a, ←mk_split b]
   rw [mk_op_mk]
-  rw [eval_mk]
-  rw [eval_mk]
-  rw [eval_mk]
-  rw [CommMonoid.Expr.eval_op]
-  rw [CommMonoid.Expr.eval_op]
+  rw [evalAt_mk]
+  rw [evalAt_mk]
+  rw [evalAt_mk]
+  rw [CommMonoid.Expr.evalAt_op]
+  rw [CommMonoid.Expr.evalAt_op]
   rw [Equational.op_cross_comm s.op]
   rw [Equational.inv_hom s.inv]
+
+end EvalAt
+
+section Eval
+variable {α} (s : GroupSig α)
+
+public def eval {xs : List α} : Expr xs → α := evalAt s Index.val
+
+public theorem eval_eq_evalAt {xs : List α} (a : Expr xs) : eval s a = evalAt s Index.val a := by rfl
+
+@[simp] public theorem eval_cons_zero {x : α} {xs : List α} (a : Expr xs) : eval s (Expr.cons (x:=x) 0 a) = eval s a := by
+  simp only [eval, evalAt_cons_zero, Index.val_tail]
+
+@[simp] public theorem eval_cons_pos_succ [CommGroup s] {x : α} {xs : List α} (a : Expr xs) (n : Nat) : eval s (Expr.cons (x:=x) (n+1) a) = s.op x (eval s (cons (x:=x) n a)) :=
+  evalAt_cons_pos_succ s Index.val a n
+
+@[simp] public theorem eval_cons_one [CommGroup s] {x : α} {xs : List α} (a : Expr xs) : eval s (Expr.cons (x:=x) 1 a) = s.op x (eval s a) :=
+  (eval_cons_pos_succ s a 0).trans (congrArg (s.op x) (eval_cons_zero s a))
+
+@[simp] public theorem eval_cons_neg_succ [CommGroup s] {x : α} {xs : List α} (a : Expr xs) (n : Nat) : eval s (Expr.cons (x:=x) (Int.negSucc n) a) = s.op (s.inv x) (eval s (cons (x:=x) (Int.negOfNat n) a)) :=
+  evalAt_cons_neg_succ s Index.val a n
+
+public theorem eval_lift {x : α} {xs : List α} (a : Expr xs) : eval s (Expr.lift x a) = eval s a := by
+  rw [eval_cons_zero]
+
+public theorem eval_id [CommGroup s] {xs : List α} : eval s (Expr.id (xs:=xs)) = s.id :=
+  evalAt_id s Index.val
+
+@[simp] public theorem eval_var [CommGroup s] {xs : List α} (i : Index xs) : eval s (var i) = i.val :=
+  evalAt_var s Index.val i
+
+public theorem eval_inv [CommGroup s] {xs : List α} (a : Expr xs) : eval s (Expr.inv a) = s.inv (eval s a) :=
+  evalAt_inv s Index.val a
+
+@[simp] public theorem eval_op [CommGroup s] {xs : List α} (a b : Expr xs) : eval s (Expr.op a b) = s.op (eval s a) (eval s b) :=
+  evalAt_op s Index.val a b
 
 end Eval
 
@@ -278,6 +321,103 @@ public instance {α} (xs : List α) : CommGroup (sig xs) where
   op_right_inv := op_right_inv
 
 end Completeness
+
+section Universal
+variable {α} {β γ : Type _} {xs : List α} (s : GroupSig β) (t : GroupSig γ)
+
+public instance [CommGroup s] (f : Index xs → β) : GroupHom (sig xs) s (evalAt s f) where
+  op_hom := evalAt_op s f
+  id_hom := evalAt_id s f
+  inv_hom := evalAt_inv s f
+
+/-- A homomorphism after evaluation is evaluation at the images of the values. -/
+public theorem hom_evalAt (h : β → γ) [GroupHom s t h] (f : Index xs → β) (a : Expr xs) :
+    h (evalAt s f a) = evalAt t (fun i => h (f i)) a := by
+  simp only [evalAt]
+  rw [op_hom (s:=s.toSemigroupSig) (t:=t.toSemigroupSig) (h:=h), GroupHom.inv_hom (s:=s) (t:=t) (h:=h),
+    CommMonoid.Expr.hom_evalAt s.toMonoidSig t.toMonoidSig h, CommMonoid.Expr.hom_evalAt s.toMonoidSig t.toMonoidSig h]
+
+public instance (x : α) : GroupHom (sig xs) (sig (x :: xs)) (lift x) where
+  op_hom _ _ := rfl
+  id_hom := rfl
+  inv_hom _ := rfl
+
+private theorem evalAt_sig_var_monoid (a : CommMonoid.Expr xs) : a.evalAt (sig xs).toMonoidSig var = mk a .id := by
+  have : MonoidHom (CommMonoid.Expr.sig xs) (sig xs).toMonoidSig (mk · .id) := {
+    op_hom a b := ((mk_op_mk a .id b .id).trans (congrArg (mk _) (CommMonoid.Expr.op_right_id _))).symm
+    id_hom := mk_id_id }
+  rw [CommMonoid.Expr.hom_eq_evalAt (sig xs).toMonoidSig (mk · .id) a]
+  simp only [mk_var_id]
+
+/-- Evaluation at the generators changes nothing. -/
+@[simp] public theorem evalAt_sig_var (a : Expr xs) : evalAt (sig xs) var a = a := by
+  simp only [evalAt, evalAt_sig_var_monoid]
+  show Expr.op (mk a.split.fst .id) (Expr.inv (mk a.split.snd .id)) = a
+  rw [inv_mk, mk_op_mk, CommMonoid.Expr.op_right_id, CommMonoid.Expr.op_comm, CommMonoid.Expr.op_right_id, mk_split]
+
+/-- The universal property: a homomorphism is evaluation at its values on the generators. -/
+public theorem hom_eq_evalAt (h : Expr xs → β) [GroupHom (sig xs) s h] (a : Expr xs) : h a = evalAt s (fun i => h (var i)) a := by
+  rw [← hom_evalAt (sig xs) s h var a, evalAt_sig_var]
+
+end Universal
+
+section Functor
+variable {α} {β γ : Type _} {xs : List α} {ys : List β} {zs : List γ}
+
+/-- Send each generator to its image. The exponents of generators with the same image are added. -/
+@[expose] public def map (f : Index.Map xs ys) : Expr xs → Expr ys := evalAt (sig ys) fun i => var (f i)
+
+@[simp] public theorem map_var (f : Index.Map xs ys) (i : Index xs) : map f (var i) = var (f i) :=
+  evalAt_var (sig ys) ..
+
+public instance (f : Index.Map xs ys) : GroupHom (sig xs) (sig ys) (map f) :=
+  inferInstanceAs (GroupHom (sig xs) (sig ys) (evalAt (sig ys) fun i => var (f i)))
+
+public theorem map_op (f : Index.Map xs ys) (a b : Expr xs) : map f (Expr.op a b) = Expr.op (map f a) (map f b) :=
+  evalAt_op (sig ys) ..
+
+public theorem map_inv (f : Index.Map xs ys) (a : Expr xs) : map f (Expr.inv a) = Expr.inv (map f a) :=
+  evalAt_inv (sig ys) ..
+
+public theorem evalAt_map (s : GroupSig γ) [CommGroup s] (g : Index ys → γ) (f : Index.Map xs ys) (a : Expr xs) :
+    evalAt s g (map f a) = evalAt s (fun i => g (f i)) a := by
+  simp only [map, hom_evalAt (sig ys) s (evalAt s g), evalAt_var]
+
+/-- Evaluation is natural: a map that keeps the values does not change the result. -/
+public theorem eval_map (s : GroupSig α) [CommGroup s] {xs ys : List α} (f : Index.Over xs ys) (a : Expr xs) :
+    eval s (map f.val a) = eval s a := by
+  simp only [eval_eq_evalAt, evalAt_map, f.property]
+
+public theorem lift_eq_map (x : α) (a : Expr xs) : lift x a = map Index.tail a :=
+  hom_eq_evalAt (sig (x :: xs)) (lift x) a
+
+public theorem map_id (a : Expr xs) : map id a = a := evalAt_sig_var a
+
+public theorem map_map (g : Index.Map ys zs) (f : Index.Map xs ys) (a : Expr xs) : map g (map f a) = map (g ∘ f) a :=
+  evalAt_map (sig zs) ..
+
+/-- The free commutative group is a functor on lists. -/
+public instance : CategoryHom (Index.Map.sig α) Function.sig Expr fun _ _ => map where
+  dop_hom _ _ _ g f := funext fun a => (map_map g f a).symm
+  did_hom _ := funext map_id
+
+/-- A bijection between the generators extends to the free commutative groups. -/
+@[expose] public def mapEquiv (e : Index xs ≃ Index ys) : Expr xs ≃ Expr ys where
+  toFun := map e.toFun
+  invFun := map e.invFun
+  left_inv a := by rw [map_map, e.invFun_comp_toFun, map_id]
+  right_inv a := by rw [map_map, e.toFun_comp_invFun, map_id]
+
+public instance (e : Index xs ≃ Index ys) : GroupHom (sig xs) (sig ys) (mapEquiv e).toFun :=
+  inferInstanceAs (GroupHom (sig xs) (sig ys) (map e.toFun))
+
+public instance (e : Index xs ≃ Index ys) : GroupHom (sig ys) (sig xs) (mapEquiv e).invFun :=
+  inferInstanceAs (GroupHom (sig ys) (sig xs) (map e.invFun))
+
+/-- Free commutative groups with the same number of generators are isomorphic. -/
+public abbrev equiv (h : xs.length = ys.length) : Expr xs ≃ Expr ys := mapEquiv (Index.equiv h)
+
+end Functor
 
 end Expr
 
