@@ -19,6 +19,7 @@ import BatteriesEquational.Reflection.Polynomial
 public import BatteriesEquational.Reflection.Rig
 public import BatteriesEquational.Reflection.Ring
 public import BatteriesEquational.Reflection.Semigroup
+public import BatteriesEquational.Reflection.Semiring
 public import BatteriesEquational.Reflection.Tactic
 public import BatteriesEquational.Reflection.UnitalCommRig
 public import BatteriesEquational.Reflection.UnitalCommRing
