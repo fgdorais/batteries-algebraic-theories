@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/batteries-algebraic-theories",
  "branch": "nightly-testing",
- "sha": "70a98287c2025d268d67c848d64d45f13b8f2415",
- "run": "https://github.com/fgdorais/batteries-algebraic-theories/actions/runs/52661064942",
- "time": "2026-12-30T02:15:40+00:00",
+ "sha": "78c7b3557d5f24e0b7bb3be32fc7b1947d9ee21c",
+ "run": "https://github.com/fgdorais/batteries-algebraic-theories/actions/runs/52664284070",
+ "time": "2026-12-30T02:38:49+00:00",
  "toolchain": "leanprover/lean4:nightly-2026-12-29",
  "packages": [
   {
@@ -57,7 +57,7 @@
  ],
  "declarations": {
   "count": 1785,
-  "sha256": "781712b8b1283d36b36d4f4903c782c4428295afd33fe1c01037b6699d9138a2",
+  "sha256": "fee48a598933d6474309edd2f450631dc480dadd988aafbc85929d713f675143",
   "file": "nightly-testing.decls.txt"
  }
 }
