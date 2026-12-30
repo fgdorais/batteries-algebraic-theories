@@ -15,10 +15,12 @@ local infixr:70 " ⋆ " => s.op
 local postfix:max "⁻¹" => s.inv
 local notation "e" => s.id
 
+/-- Groups. A right identity and right inverses are enough, since the left laws follow. -/
 public class Group : Prop extends Semigroup (no_index s.toSemigroupSig) where
   protected op_right_id (x) : x ⋆ e = x
   protected op_right_inv (x) : x ⋆ x⁻¹ = e
 
+/-- Derive `Group s` from instances of its axioms. -/
 public protected abbrev Group.infer [OpAssoc s.op] [OpRightInv s.op s.inv s.id] [OpRightId s.op s.id] : Group s where
   op_assoc := op_assoc _
   op_right_id := op_right_id _
@@ -53,8 +55,10 @@ public instance toCancelMonoid : CancelMonoid (no_index s.toMonoidSig) := Cancel
 
 end Group
 
+/-- Commutative groups. -/
 public class CommGroup : Prop extends Group s, CommMonoid (no_index s.toMonoidSig)
 
+/-- Derive `CommGroup s` from instances of its axioms. -/
 public protected abbrev CommGroup.infer [OpAssoc s.op] [OpComm s.op] [OpRightId s.op s.id] [OpRightInv s.op s.inv s.id] : CommGroup s where
   op_assoc := op_assoc _
   op_comm := op_comm _
