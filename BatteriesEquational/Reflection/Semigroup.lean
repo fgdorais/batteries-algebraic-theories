@@ -108,6 +108,22 @@ public instance : CategoryHom (Index.Map.sig α) Function.sig (fun xs => Expr xs
   dop_hom _ _ _ g f := funext fun a => (map_map g f a).symm
   did_hom _ := funext map_id
 
+/-- A bijection between the generators extends to the free semigroups. -/
+@[expose] public def mapEquiv (e : Index xs ≃ Index ys) : Expr xs ≃ Expr ys where
+  toFun := map e.toFun
+  invFun := map e.invFun
+  left_inv a := by rw [map_map, e.invFun_comp_toFun, map_id]
+  right_inv a := by rw [map_map, e.toFun_comp_invFun, map_id]
+
+public instance (e : Index xs ≃ Index ys) : SemigroupHom (sig xs) (sig ys) (mapEquiv e).toFun where
+  op_hom := map_op e.toFun
+
+public instance (e : Index xs ≃ Index ys) : SemigroupHom (sig ys) (sig xs) (mapEquiv e).invFun where
+  op_hom := map_op e.invFun
+
+/-- Free semigroups with the same number of generators are isomorphic. -/
+public abbrev equiv (h : xs.length = ys.length) : Expr xs ≃ Expr ys := mapEquiv (Index.equiv h)
+
 end Functor
 
 end Expr
