@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+import Batteries.Linter.Misc
 public meta import BatteriesAlgebraicTheories.Reflection.Tactic
 public import BatteriesAlgebraicTheories.Reflection.Index
 public import BatteriesAlgebraicTheories.Theories.Group
@@ -322,7 +323,7 @@ public theorem eval_pos (i : Index xs) (a : Word xs) : eval s (pos i a) = s.op i
 
 public theorem eval_neg (i : Index xs) (a : Word xs) : eval s (neg i a) = s.op (s.inv i.val) (eval s a) := by rfl
 
-public theorem eval_lift [Group s] (a : Word xs) (x : α) : eval s (lift x a) = eval s a := by
+public theorem eval_lift (a : Word xs) (x : α) : eval s (lift x a) = eval s a := by
   induction a with
   | id => rfl
   | pos i a ih => rw [lift, eval_pos, eval_pos, Index.val_tail, ih]
@@ -438,6 +439,7 @@ variable (s : GroupSig α) [Group s]
 
 public def eval : Expr xs → α | ⟨a,_⟩ => Word.eval s a
 
+omit [Group s] in
 @[simp] public theorem eval_lift (a : Expr xs) : eval s (Expr.lift x a) = eval s a := by
   simp only [Expr.lift, eval]; rw [Word.eval_lift]
 
@@ -491,7 +493,7 @@ public class Var (x : α) (xs : List α) extends Reflect s x xs
 
 end Reflect
 
-@[reflect] public theorem reflect {α} (s : GroupSig α) [Group s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
+@[reflect, nolint unusedArguments] public theorem reflect {α} (s : GroupSig α) [Group s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
   intro h
   rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
 

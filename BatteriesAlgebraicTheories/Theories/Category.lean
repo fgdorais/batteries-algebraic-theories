@@ -10,10 +10,12 @@ public import BatteriesAlgebraicTheories.Theories.Semicategory
 namespace Equational
 variable {α} {β : α → α → Sort _}
 
+/-- Categories: semicategories with identity arrows. -/
 public class Category (s : CategorySig β) : Prop extends Semicategory (no_index s.toSemicategorySig) where
   protected dop_left_id {{a b}} (x : β a b) : s.op s.id x = x
   protected dop_right_id {{a b}} (x : β a b) : s.op x s.id = x
 
+/-- Derive `Category s` from instances of its axioms. -/
 public protected abbrev Category.infer (s : CategorySig β) [DOpAssoc s.op] [DOpLeftId s.op s.id] [DOpRightId s.op s.id] : Category s where
   dop_assoc := dop_assoc _
   dop_left_id := dop_left_id _
@@ -29,8 +31,10 @@ public instance : Semicategory (no_index s.toSemicategorySig) := Semicategory.in
 
 end Category
 
+/-- Cancellative categories: every arrow can be cancelled on both sides of a composition. -/
 public class CancelCategory (s : CategorySig β) : Prop extends Category (no_index s), CancelSemicategory (no_index s.toSemicategorySig)
 
+/-- Derive `CancelCategory s` from instances of its axioms. -/
 public protected abbrev CancelCategory.infer (s : CategorySig β) [DOpAssoc s.op] [DOpLeftId s.op s.id] [DOpRightId s.op s.id] [DOpLeftCancel s.op] [DOpRightCancel s.op] : CancelCategory s where
   dop_assoc := dop_assoc _
   dop_left_id := dop_left_id _
