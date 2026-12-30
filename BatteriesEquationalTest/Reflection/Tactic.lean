@@ -117,12 +117,17 @@ it is not a law of CommMonoid for the atoms
 example (s : MonoidSig α) [CommMonoid s] : s.op a a = a := by
   reflect s
 
+/-- A signature without a theory. -/
+structure PointedSig (α : Type _) where
+  /-- The point. -/
+  point : α
+
 /--
 error: `reflect` knows no theory for signatures of type
-  RingSig α
+  PointedSig α
 -/
 #guard_msgs in
-example (s : RingSig α) [CommRing s] : s.add a b = s.add b a := by
+example (s : PointedSig α) : s.point = a := by
   reflect s
 
 /-! A theory can be chosen. -/
