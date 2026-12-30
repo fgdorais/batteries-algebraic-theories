@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public meta import BatteriesAlgebraicTheories.Reflection.Tactic
 public import Batteries.Data.Nat.Basic
 public import BatteriesAlgebraicTheories.Theories.Monoid
 
@@ -19,7 +20,7 @@ public instance instDecidableEq {α} : {xs : List α} → DecidableEq (Expr xs)
 | [], nil, nil => Decidable.isTrue rfl
 | _::_, cons m a, cons n b =>
   match instDecidableEq a b, (inferInstance : Decidable (m = n)) with
-  | isTrue rfl, isTrue rfl => isTrue rfl
+  | isTrue h, isTrue k => isTrue (by rw [h, k])
   | isFalse h, _ => isFalse fun | rfl => h rfl
   | _, isFalse h => isFalse fun | rfl => h rfl
 
@@ -161,8 +162,16 @@ public instance instOp (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y x
 
 end Reflect
 
-public theorem reflect {α} (s : MonoidSig α) [CommMonoid s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
+@[reflect] public theorem reflect {α} (s : MonoidSig α) [CommMonoid s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
   intro h
   rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
+
+public meta section
+
+/-- `comm_monoid s` proves an equation that holds in all commutative monoids, where `s` is the signature.
+It is `reflect s using CommMonoid`, and it is available after `open CommMonoid`. -/
+scoped macro "comm_monoid " s:term : tactic => `(tactic| reflect $s using CommMonoid)
+
+end
 
 end Algebra.CommMonoid
