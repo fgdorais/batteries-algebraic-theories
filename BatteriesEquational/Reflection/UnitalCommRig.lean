@@ -10,40 +10,13 @@ public import BatteriesEquational.Categories
 public import BatteriesEquational.Instances
 public import BatteriesEquational.Theories.UnitalRig
 public import BatteriesEquational.Reflection.Polynomial
+import all BatteriesEquational.Reflection.AdjoinOne
 import all BatteriesEquational.Reflection.Polynomial
 
 /-! The free unital commutative rig consists of the polynomials with natural number coefficients. The
 natural numbers have exactly one homomorphism to every unital commutative rig. -/
 
 namespace Equational.UnitalCommRig
-
-section NatHom
-variable {β : Type _} (s : UnitalRigSig β)
-
-/-- The natural numbers in a unital rig, as multiples of one. -/
-private def natHom : Nat → β
-| 0 => s.zero
-| n+1 => s.add (natHom n) s.one
-
-private theorem natHom_add [UnitalCommRig s] (m : Nat) : ∀ n, natHom s (m + n) = s.add (natHom s m) (natHom s n)
-| 0 => (op_right_id s.add _).symm
-| n+1 => by rw [← Nat.add_assoc, natHom, natHom, natHom_add m n, op_assoc s.add]
-
-private theorem natHom_mul [UnitalCommRig s] (m : Nat) : ∀ n, natHom s (m * n) = s.mul (natHom s m) (natHom s n)
-| 0 => (op_right_nil s.mul _).symm
-| n+1 => by rw [Nat.mul_succ, natHom_add, natHom, natHom_mul m n, op_left_distrib s.mul, op_right_id s.mul]
-
-private instance [UnitalCommRig s] : UnitalRigHom Nat.sig s (natHom s) where
-  add_hom := natHom_add s
-  mul_hom := natHom_mul s
-  zero_hom := rfl
-  one_hom := op_left_id s.add _
-
-private theorem hom_eq_natHom (h : Nat → β) [UnitalRigHom Nat.sig s h] : ∀ n, h n = natHom s n
-| 0 => UnitalRigHom.zero Nat.sig s h
-| n+1 => (UnitalRigHom.add Nat.sig s h n 1).trans (congr (congrArg s.add (hom_eq_natHom h n)) (UnitalRigHom.one Nat.sig s h))
-
-end NatHom
 
 /-- The free unital commutative rig: polynomials with natural number coefficients and one variable for
 each position of the list. -/
@@ -100,10 +73,10 @@ section EvalAt
 variable {α} {β : Type _} {xs : List α} (s : UnitalRigSig β)
 
 /-- Evaluation with any values for the generators. -/
-public def evalAt : (Index xs → β) → Expr xs → β := Internal.MPoly.evalAt s (natHom s)
+public def evalAt : (Index xs → β) → Expr xs → β := Internal.MPoly.evalAt s (Internal.natMul s.toRigSig · s.one)
 
 public instance [UnitalCommRig s] (f : Index xs → β) : UnitalRigHom (sig xs) s (evalAt s f) :=
-  Internal.MPoly.instHom s (natHom s) f
+  Internal.MPoly.instHom s (Internal.natMul s.toRigSig · s.one) f
 
 @[simp] public theorem evalAt_lift [UnitalCommRig s] {x : α} (f : Index (x :: xs) → β) (a : Expr xs) :
     evalAt s f (lift x a) = evalAt s (fun i => f i.tail) a := Internal.MPoly.evalAt_lift ..
@@ -156,7 +129,7 @@ public theorem hom_eq_evalAt [UnitalCommRig s] (h : Expr xs → β) [hh : Unital
     h a = evalAt s (fun i => h (var i)) a :=
   have : UnitalRigHom (Internal.MPoly.sig Nat.sig xs) s h := hh
   have := UnitalRigHom.comp Nat.sig (Internal.MPoly.sig Nat.sig xs) s h (Internal.MPoly.const Nat.sig)
-  Internal.MPoly.hom_eq_evalAt s (natHom s) h (hom_eq_natHom s _) a
+  Internal.MPoly.hom_eq_evalAt s (Internal.natMul s.toRigSig · s.one) h (Internal.hom_eq_natMul_one s _) a
 
 /-- A homomorphism after evaluation is evaluation at the images of the values. -/
 public theorem hom_evalAt [UnitalCommRig s] [UnitalCommRig t] (h : β → γ) [UnitalRigHom s t h] (f : Index xs → β) (a : Expr xs) :
