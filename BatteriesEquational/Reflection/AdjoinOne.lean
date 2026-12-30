@@ -10,20 +10,21 @@ import BatteriesEquational.Reflection.CommGroup
 import BatteriesEquational.Reflection.CommMonoid
 import all BatteriesEquational.Reflection.Polynomial
 
-/-! Adjoining a one to a commutative rig.
+/-! Adjoining a one to a rig.
 
 This module is internal and has no public declarations. The rig needs an action by a unital
 commutative rig `κ`, which provides the multiples of the new one. In practice, `κ` is `Nat` or `Int`. -/
 
 namespace Equational.Internal
 
-/-- Multiplication of the elements of a commutative rig by those of a unital commutative rig. -/
+/-- Multiplication of the elements of a rig by those of a unital commutative rig, which commute with everything. -/
 structure Action {κ β : Type _} (k : UnitalRigSig κ) (s : RigSig β) (act : κ → β → β) : Prop where
   add_act (m n x) : act (k.add m n) x = s.add (act m x) (act n x)
   mul_act (m n x) : act (k.mul m n) x = act m (act n x)
   one_act (x) : act k.one x = x
   act_add (n x y) : act n (s.add x y) = s.add (act n x) (act n y)
   act_mul (n x y) : act n (s.mul x y) = s.mul (act n x) y
+  mul_act_right (n x y) : s.mul x (act n y) = act n (s.mul x y)
   zero_act (x) : act k.zero x = s.zero
   act_zero (n) : act n s.zero = s.zero
 
@@ -41,36 +42,49 @@ theorem adjoinOne_add (x y : β) :
     (adjoinOne k s act).add (k.zero, x) (k.zero, y) = (k.zero, s.add x y) :=
   congrArg (·, _) (op_right_id k.add _)
 
-theorem adjoinOne_mul (h : Action k s act) [CommRig s] (x y : β) :
+theorem adjoinOne_mul (h : Action k s act) [Rig s] (x y : β) :
     (adjoinOne k s act).mul (k.zero, x) (k.zero, y) = (k.zero, s.mul x y) := by
   simp only [adjoinOne, h.zero_act, op_left_nil k.mul, op_left_id s.add]
 
-theorem adjoinOne_unitalCommRig (h : Action k s act) [CommRig s] : UnitalCommRig (adjoinOne k s act) where
+theorem adjoinOne_unitalRig (h : Action k s act) [Rig s] : UnitalRig (adjoinOne k s act) where
   add_assoc _ _ _ := Prod.ext (op_assoc k.add ..) (op_assoc s.add ..)
   add_comm _ _ := Prod.ext (op_comm k.add ..) (op_comm s.add ..)
   add_right_id _ := Prod.ext (op_right_id k.add _) (op_right_id s.add _)
   mul_assoc a b c := by
     apply Prod.ext (op_assoc k.mul ..)
-    have act_mul' (n x y) : s.mul x (act n y) = act n (s.mul x y) := by
-      rw [op_comm s.mul, ← h.act_mul, op_comm s.mul]
-    simp only [adjoinOne, h.act_add, h.mul_act, ← h.act_mul, act_mul', op_left_distrib s.mul, op_right_distrib s.mul, op_assoc s.mul]
+    simp only [adjoinOne, h.act_add, h.mul_act, ← h.act_mul, h.mul_act_right, op_left_distrib s.mul, op_right_distrib s.mul, op_assoc s.mul]
     rw [← h.mul_act c.1 a.1, ← h.mul_act c.1 b.1, op_comm k.mul c.1 a.1, op_comm k.mul c.1 b.1, h.mul_act, h.mul_act]
     reflect s.toAddMonoidSig
-  mul_comm a b := by
-    apply Prod.ext (op_comm k.mul ..)
-    simp only [adjoinOne, op_comm s.mul b.2]
-    rw [op_comm s.add (act a.1 b.2)]
+  mul_left_distrib a b c := by
+    apply Prod.ext (op_left_distrib k.mul ..)
+    simp only [adjoinOne, h.add_act, h.act_add, op_left_distrib s.mul]
+    reflect s.toAddMonoidSig
   mul_right_distrib a b c := by
     apply Prod.ext (op_right_distrib k.mul ..)
     simp only [adjoinOne, h.add_act, h.act_add, op_right_distrib s.mul]
     reflect s.toAddMonoidSig
+  mul_left_id a := by
+    apply Prod.ext (op_left_id k.mul _)
+    show s.add (s.add (act k.one a.2) (act a.1 s.zero)) (s.mul s.zero a.2) = a.2
+    rw [h.act_zero, h.one_act, op_left_nil s.mul, op_right_id s.add, op_right_id s.add]
   mul_right_id a := by
     apply Prod.ext (op_right_id k.mul _)
     show s.add (s.add (act a.1 s.zero) (act k.one a.2)) (s.mul a.2 s.zero) = a.2
     rw [h.act_zero, h.one_act, op_right_nil s.mul, op_left_id s.add, op_right_id s.add]
+  mul_left_zero a := by
+    apply Prod.ext (op_left_nil k.mul _)
+    simp only [adjoinOne, h.act_zero, h.zero_act, op_left_nil s.mul, op_left_id s.add]
   mul_right_zero a := by
     apply Prod.ext (op_right_nil k.mul _)
     simp only [adjoinOne, h.act_zero, h.zero_act, op_right_nil s.mul, op_left_id s.add]
+
+theorem adjoinOne_unitalCommRig (h : Action k s act) [CommRig s] : UnitalCommRig (adjoinOne k s act) :=
+  have := adjoinOne_unitalRig h
+  have : OpComm (adjoinOne k s act).mul := ⟨fun a b => by
+    apply Prod.ext (op_comm k.mul ..)
+    simp only [adjoinOne, op_comm s.mul b.2]
+    rw [op_comm s.add (act a.1 b.2)]⟩
+  UnitalCommRig.infer _
 
 end Laws
 
@@ -93,8 +107,9 @@ theorem adjoinOne_map (h : β → γ) [hh : RigHom s t h]
   zero_hom := Prod.ext rfl hh.zero_hom
   one_hom := Prod.ext rfl hh.zero_hom
 
-/-- A homomorphism to a unital commutative rig extends when the multiples are products there. -/
-theorem adjoinOne_extend (u : UnitalRigSig γ) [UnitalCommRig u] (c : κ → γ) [hc : UnitalRigHom k u c]
+/-- A homomorphism to a unital rig extends when the multiples are products there, and commute with everything. -/
+theorem adjoinOne_extend (u : UnitalRigSig γ) [UnitalRig u] (c : κ → γ) [hc : UnitalRigHom k u c]
+    (central : ∀ n x, u.mul (c n) x = u.mul x (c n))
     (h : β → γ) [hh : RigHom s u.toRigSig h] (w : ∀ n x, h (act n x) = u.mul (c n) (h x)) :
     UnitalRigHom (adjoinOne k s act) u (fun a => u.add (c a.1) (h a.2)) where
   add_hom a b := by
@@ -102,7 +117,7 @@ theorem adjoinOne_extend (u : UnitalRigSig γ) [UnitalCommRig u] (c : κ → γ)
     exact op_cross_comm u.add ..
   mul_hom a b := by
     simp only [adjoinOne, hc.mul_hom, hh.add_hom, hh.mul_hom, w, op_left_distrib u.mul, op_right_distrib u.mul]
-    rw [op_comm u.mul (h a.2) (c b.1)]
+    rw [← central b.1 (h a.2)]
     reflect u.toAddMonoidSig
   zero_hom := (congr (congrArg u.add hc.zero_hom) hh.zero_hom).trans (op_right_id u.add _)
   one_hom := (congr (congrArg u.add hc.one_hom) hh.zero_hom).trans (op_right_id u.add _)
@@ -145,6 +160,7 @@ theorem natMul_action [Rig s] : Action Nat.sig s (natMul s) where
     | zero => exact (op_right_id s.add _).symm
     | succ n ih => rw [natMul, natMul, natMul, ih]; exact op_cross_comm s.add ..
   act_mul := natMul_mul s
+  mul_act_right := mul_natMul s
   zero_act _ := rfl
   act_zero n := by
     induction n with
@@ -268,6 +284,7 @@ theorem intMul_action [Ring s] : Action Int.sig.toUnitalRigSig s.toRigSig (intMu
         show s.add (s.neg _) (s.neg _) = s.neg (s.add _ _)
         reflect s.toAddGroupSig }
   act_mul := intMul_mul s
+  mul_act_right := mul_intMul s
   zero_act x := (intMul_hom s x).id_hom
   act_zero n := by
     refine .symm (addHom_eq_intMul s (fun _ => s.zero) ?_ n)

@@ -13,6 +13,7 @@ import BatteriesEquationalTest.Reflection.Monoid
 import BatteriesEquationalTest.Reflection.NCPolynomial
 import BatteriesEquationalTest.Reflection.NewTheories
 import BatteriesEquationalTest.Reflection.Polynomial
+import BatteriesEquationalTest.Reflection.Rig
 import BatteriesEquationalTest.Reflection.Semigroup
 import BatteriesEquationalTest.Reflection.Tactic
 import BatteriesEquationalTest.Reflection.UnitalCommRig
