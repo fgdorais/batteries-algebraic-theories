@@ -6,14 +6,17 @@ module
 
 public import BatteriesEquational.Morphisms
 public import BatteriesEquational.Reflection.UnitalCommRig
+public import BatteriesEquational.Reflection.UnitalRig
 import all BatteriesEquational.Reflection.AdjoinOne
+import all BatteriesEquational.Reflection.NCPolynomial
 import all BatteriesEquational.Reflection.Polynomial
 import all BatteriesEquational.Reflection.UnitalCommRig
+import all BatteriesEquational.Reflection.UnitalRig
 
-/-! Adjoining a zero to a commutative semiring.
+/-! Adjoining a zero to a semiring.
 
 This module is internal and has no public declarations. Whether an element is zero is a homomorphism
-to the booleans, for the rig with a zero and for the free unital commutative rig. -/
+to the booleans, for the rig with a zero and for the free unital rigs, commutative or not. -/
 
 namespace Equational.Internal
 
@@ -31,7 +34,7 @@ def adjoinZero : RigSig (Option β) where
   | _, _ => none
   zero := none
 
-instance adjoinZero_commRig [CommSemiring s] : CommRig (adjoinZero s) where
+instance adjoinZero_rig [Semiring s] : Rig (adjoinZero s) where
   add_assoc
   | none, _, _ => rfl
   | some _, none, _ => rfl
@@ -50,11 +53,12 @@ instance adjoinZero_commRig [CommSemiring s] : CommRig (adjoinZero s) where
   | some _, none, _ => rfl
   | some _, some _, none => rfl
   | some x, some y, some z => congrArg some (op_assoc s.mul x y z)
-  mul_comm
-  | none, none => rfl
-  | none, some _ => rfl
-  | some _, none => rfl
-  | some x, some y => congrArg some (op_comm s.mul x y)
+  mul_left_distrib
+  | none, _, _ => rfl
+  | some _, none, none => rfl
+  | some _, none, some _ => rfl
+  | some _, some _, none => rfl
+  | some x, some y, some z => congrArg some (op_left_distrib s.mul x y z)
   mul_right_distrib
   | none, none, none => rfl
   | none, none, some _ => rfl
@@ -64,9 +68,18 @@ instance adjoinZero_commRig [CommSemiring s] : CommRig (adjoinZero s) where
   | some _, none, some _ => rfl
   | some _, some _, none => rfl
   | some x, some y, some z => congrArg some (op_right_distrib s.mul x y z)
+  mul_left_zero _ := rfl
   mul_right_zero
   | none => rfl
   | some _ => rfl
+
+instance adjoinZero_commRig [CommSemiring s] : CommRig (adjoinZero s) :=
+  have : OpComm (adjoinZero s).mul := ⟨fun
+    | none, none => rfl
+    | none, some _ => rfl
+    | some _, none => rfl
+    | some x, some y => congrArg some (op_comm s.mul x y)⟩
+  CommRig.infer _
 
 /-- A homomorphism of semirings extends to the rigs with a zero. -/
 theorem adjoinZero_map (h : β → γ) [hh : SemiringHom s t h] : RigHom (adjoinZero s) (adjoinZero t) (Option.map h) where
@@ -80,8 +93,8 @@ theorem adjoinZero_map (h : β → γ) [hh : SemiringHom s t h] : RigHom (adjoin
   | some x, some y => congrArg some (hh.mul_hom x y)
   zero_hom := rfl
 
-/-- A homomorphism to a commutative rig extends to the rig with a zero. -/
-theorem adjoinZero_extend (u : RigSig γ) [CommRig u] (h : β → γ) [hh : SemiringHom s u.toSemiringSig h] :
+/-- A homomorphism to a rig extends to the rig with a zero. -/
+theorem adjoinZero_extend (u : RigSig γ) [Rig u] (h : β → γ) [hh : SemiringHom s u.toSemiringSig h] :
     RigHom (adjoinZero s) u (Option.elim · u.zero h) where
   add_hom
   | none, _ => (op_left_id u.add _).symm
@@ -103,6 +116,15 @@ def adjoinZeroUnital : UnitalRigSig (Option β) where
   toRigSig := adjoinZero s.toSemiringSig
   one := some s.one
 
+instance adjoinZeroUnital_unitalRig [UnitalSemiring s] : UnitalRig (adjoinZeroUnital s) where
+  toRig := adjoinZero_rig s.toSemiringSig
+  mul_left_id
+  | none => rfl
+  | some x => congrArg some (op_left_id s.mul x)
+  mul_right_id
+  | none => rfl
+  | some x => congrArg some (op_right_id s.mul x)
+
 instance adjoinZeroUnital_unitalCommRig [UnitalCommSemiring s] : UnitalCommRig (adjoinZeroUnital s) where
   toCommRig := adjoinZero_commRig s.toSemiringSig
   mul_right_id
@@ -115,8 +137,8 @@ theorem adjoinZeroUnital_map (h : β → γ) [hh : UnitalSemiringHom s t h] :
   toRigHom := adjoinZero_map s.toSemiringSig t.toSemiringSig h
   one_hom := congrArg some hh.one_hom
 
-/-- A homomorphism to a unital commutative rig extends to the rig with a zero. -/
-theorem adjoinZeroUnital_extend (u : UnitalRigSig γ) [UnitalCommRig u] (h : β → γ) [hh : UnitalSemiringHom s u.toUnitalSemiringSig h] :
+/-- A homomorphism to a unital rig extends to the rig with a zero. -/
+theorem adjoinZeroUnital_extend (u : UnitalRigSig γ) [UnitalRig u] (h : β → γ) [hh : UnitalSemiringHom s u.toUnitalSemiringSig h] :
     UnitalRigHom (adjoinZeroUnital s) u (Option.elim · u.zero h) where
   toRigHom := adjoinZero_extend s.toSemiringSig u.toRigSig h
   one_hom := hh.one_hom
@@ -189,6 +211,29 @@ theorem neZero_eq_true {α : Type _} {xs : List α} {a : UnitalCommRig.Expr xs} 
 theorem ne_zero {α : Type _} {xs : List α} {a : UnitalCommRig.Expr xs} (h : neZero a = true) : a ≠ .zero := by
   rintro rfl
   rw [neZero, UnitalCommRig.Expr.evalAt_zero] at h
+  exact absurd h (by decide)
+
+theorem NCPoly.Raw.eval_bool {α ι : Type _} {s : UnitalRigSig α} {xs : List ι} (c : α → Bool)
+    (hc : ∀ a, c a = false → a = s.zero) : {p : Raw α xs} → {n : Nat} → NF s p n → eval boolSig c (fun _ => true) p = false → p = const s.zero
+| .const a, _, _, h => congrArg _ (hc a h)
+| .cons _ p _, _, ⟨_, hp, hn, _⟩, h =>
+  have h : ((eval boolSig c (fun _ => true) p && true) || _) = false := h
+  absurd (eval_bool c hc hn ((Bool.and_true _).symm.trans (Bool.or_eq_false_iff.1 h).1)) hp
+
+/-- Whether an element of the free unital rig is not zero. -/
+def ncNeZero {α : Type _} {xs : List α} : UnitalRig.Expr xs → Bool := UnitalRig.Expr.evalAt boolSig fun _ => true
+
+theorem ncNeZero_eq_true {α : Type _} {xs : List α} {a : UnitalRig.Expr xs} (h : a ≠ .zero) : ncNeZero a = true := by
+  rw [← Bool.not_eq_false]
+  refine fun h' => h (NCPoly.eq (NCPoly.Raw.eval_bool _ ?_ a.nf h'))
+  intro n hn
+  cases n with
+  | zero => rfl
+  | succ n => exact absurd (hn.symm.trans (Bool.or_true _)) (by decide)
+
+theorem nc_ne_zero {α : Type _} {xs : List α} {a : UnitalRig.Expr xs} (h : ncNeZero a = true) : a ≠ .zero := by
+  rintro rfl
+  rw [ncNeZero, UnitalRig.Expr.evalAt_zero] at h
   exact absurd h (by decide)
 
 end NeZero
