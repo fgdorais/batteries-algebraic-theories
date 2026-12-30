@@ -19,6 +19,8 @@ parts of a ring are covered by the same theorems.
   laws. The `infer` function of a theory builds an instance from the laws that are already known.
 - `BatteriesAlgebraicTheories.Morphisms` defines the homomorphisms between models, including functors
   between categories.
+- `BatteriesAlgebraicTheories.Categories` defines the categories of types and of lists. A map between
+  lists is a function between their positions.
 - `BatteriesAlgebraicTheories.Instances` provides the usual structures on `Nat`, `Int` and `Rat`,
   as `Nat.sig`, `Int.sig` and `Rat.sig`.
 - `BatteriesAlgebraicTheories.Reflection` decides equations in semigroups, monoids, commutative
