@@ -1935,6 +1935,91 @@ Equational.SemigroupSig.rec
 Equational.SemigroupSig.recOn
 Equational.SemigroupSig.toSemicategorySig
 Equational.Semiring
+Equational.Semiring.Expr
+Equational.Semiring.Expr.add
+Equational.Semiring.Expr.add_ne_zero	18427252143659065191
+Equational.Semiring.Expr.casesOn
+Equational.Semiring.Expr.ctorIdx
+Equational.Semiring.Expr.eq	6298152676232506246
+Equational.Semiring.Expr.equiv
+Equational.Semiring.Expr.eval	10309754612369546676
+Equational.Semiring.Expr.evalAt	6433061430064616343
+Equational.Semiring.Expr.evalAt_add	9562823884275259782
+Equational.Semiring.Expr.evalAt_lift	10914170882036847843
+Equational.Semiring.Expr.evalAt_map	15023860592644859158
+Equational.Semiring.Expr.evalAt_mul	2842129968283387542
+Equational.Semiring.Expr.evalAt_sig_var	15648093340960223080
+Equational.Semiring.Expr.evalAt_var	13444499475933859621
+Equational.Semiring.Expr.eval_add	3169400944433820073
+Equational.Semiring.Expr.eval_eq_evalAt	2299578235638155503
+Equational.Semiring.Expr.eval_lift	6440732887321158150
+Equational.Semiring.Expr.eval_map	10276100076145829223
+Equational.Semiring.Expr.eval_mul	1822233061455944247
+Equational.Semiring.Expr.eval_var	1242357555849712229
+Equational.Semiring.Expr.hom_eq_evalAt	3127285848956323455
+Equational.Semiring.Expr.hom_evalAt	3207427848625137779
+Equational.Semiring.Expr.instCategoryHomListMapForallSigSigMap	12975678880648982925
+Equational.Semiring.Expr.instDecidableEq
+Equational.Semiring.Expr.instSemiringHomConsSigLift	634437198225838264
+Equational.Semiring.Expr.instSemiringHomExprSigSigVal	14968050035272725066
+Equational.Semiring.Expr.instSemiringHomSigEvalAt	2706289421650337323
+Equational.Semiring.Expr.instSemiringHomSigInvFunMapEquiv	6928612390855266838
+Equational.Semiring.Expr.instSemiringHomSigMap	2572688793995798287
+Equational.Semiring.Expr.instSemiringHomSigToFunMapEquiv	8038771875861645087
+Equational.Semiring.Expr.instSig	9014092726995474575
+Equational.Semiring.Expr.lift
+Equational.Semiring.Expr.lift_eq_map	10883954654197541038
+Equational.Semiring.Expr.lift_ne_zero	6464650701821777089
+Equational.Semiring.Expr.map
+Equational.Semiring.Expr.mapEquiv
+Equational.Semiring.Expr.map_add	13350048559944909036
+Equational.Semiring.Expr.map_id	10335890535254282431
+Equational.Semiring.Expr.map_map	1949256665140641139
+Equational.Semiring.Expr.map_mul	2211715402961645224
+Equational.Semiring.Expr.map_var	11389638092029624501
+Equational.Semiring.Expr.mk
+Equational.Semiring.Expr.mk.inj	1690787114151408662
+Equational.Semiring.Expr.mk.injEq	7500600186151021248
+Equational.Semiring.Expr.mk.noConfusion
+Equational.Semiring.Expr.mk.sizeOf_spec	12534982826625964826
+Equational.Semiring.Expr.mul
+Equational.Semiring.Expr.mul_ne_zero	3377032956354527092
+Equational.Semiring.Expr.ne_zero	5207952735294208637
+Equational.Semiring.Expr.noConfusion
+Equational.Semiring.Expr.noConfusionType
+Equational.Semiring.Expr.rec
+Equational.Semiring.Expr.recOn
+Equational.Semiring.Expr.sig
+Equational.Semiring.Expr.val
+Equational.Semiring.Expr.val_map	14210915230486387258
+Equational.Semiring.Expr.var
+Equational.Semiring.Expr.var_ne_zero	9573122990688428924
+Equational.Semiring.Reflect
+Equational.Semiring.Reflect.Var
+Equational.Semiring.Reflect.Var.casesOn
+Equational.Semiring.Reflect.Var.ctorIdx
+Equational.Semiring.Reflect.Var.mk
+Equational.Semiring.Reflect.Var.mk.noConfusion
+Equational.Semiring.Reflect.Var.noConfusion
+Equational.Semiring.Reflect.Var.noConfusionType
+Equational.Semiring.Reflect.Var.rec
+Equational.Semiring.Reflect.Var.recOn
+Equational.Semiring.Reflect.Var.toReflect
+Equational.Semiring.Reflect.casesOn
+Equational.Semiring.Reflect.ctorIdx
+Equational.Semiring.Reflect.eq	7210829574969292834
+Equational.Semiring.Reflect.eval_eq	7210829574969292834
+Equational.Semiring.Reflect.expr
+Equational.Semiring.Reflect.instAdd
+Equational.Semiring.Reflect.instMul
+Equational.Semiring.Reflect.instVarLift
+Equational.Semiring.Reflect.instVarSelf
+Equational.Semiring.Reflect.mk
+Equational.Semiring.Reflect.mk.noConfusion
+Equational.Semiring.Reflect.noConfusion
+Equational.Semiring.Reflect.noConfusionType
+Equational.Semiring.Reflect.rec
+Equational.Semiring.Reflect.recOn
 Equational.Semiring.add_assoc	14051591888148816672
 Equational.Semiring.add_comm	7918635172224821681
 Equational.Semiring.casesOn
@@ -1947,6 +2032,8 @@ Equational.Semiring.mul_left_distrib	6399625322433161940
 Equational.Semiring.mul_right_distrib	1602711552067088625
 Equational.Semiring.rec
 Equational.Semiring.recOn
+Equational.Semiring.reflect	8440574635271408234
+Equational.Semiring.tacticSemiring_	2580921258152825194
 Equational.Semiring.toAddCommSemigroup	8759020852735189235
 Equational.Semiring.toMulSemigroup	13614069502292046341
 Equational.SemiringHom
