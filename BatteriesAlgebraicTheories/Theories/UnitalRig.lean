@@ -18,8 +18,10 @@ local notation "𝟘" => s.zero
 local infixr:70 " ⋆ " => s.mul
 local notation "𝟙" => s.one
 
+/-- Unital rigs: rigs with an identity element for multiplication. -/
 public class UnitalRig : Prop extends Rig (no_index s.toRigSig), UnitalSemiring (no_index s.toUnitalSemiringSig)
 
+/-- Derive `UnitalRig s` from instances of its axioms. -/
 public protected abbrev UnitalRig.infer [OpAssoc s.add] [OpComm s.add] [OpRightId s.add s.zero] [OpAssoc s.mul] [OpLeftDistrib s.mul s.add] [OpRightDistrib s.mul s.add] [OpLeftId s.mul s.one] [OpRightId s.mul s.one] [OpLeftNil s.mul s.zero] [OpRightNil s.mul s.zero] : UnitalRig s where
   add_assoc := op_assoc _
   add_comm := op_comm _
@@ -37,8 +39,10 @@ variable {s} [self : UnitalRig s]
 
 end UnitalRig
 
+/-- Unital commutative rigs. -/
 public class UnitalCommRig : Prop extends CommRig (no_index s.toRigSig), UnitalCommSemiring (no_index s.toUnitalSemiringSig)
 
+/-- Derive `UnitalCommRig s` from instances of its axioms. -/
 public protected abbrev UnitalCommRig.infer [OpAssoc s.add] [OpComm s.add] [OpRightId s.add s.zero] [OpAssoc s.mul] [OpComm s.mul] [OpRightDistrib s.mul s.add] [OpRightId s.mul s.one] [OpRightNil s.mul s.zero] : UnitalCommRig s where
   add_assoc := op_assoc _
   add_comm := op_comm _
@@ -56,8 +60,10 @@ public instance toUnitalRig : UnitalRig s := UnitalRig.infer _
 
 end UnitalCommRig
 
+/-- Cancellative unital rigs: unital rigs where addition is cancellative. -/
 public class CancelUnitalRig : Prop extends CancelRig (no_index s.toRigSig), UnitalSemiring (no_index s.toUnitalSemiringSig)
 
+/-- Derive `CancelUnitalRig s` from instances of its axioms. -/
 public protected abbrev CancelUnitalRig.infer [OpAssoc s.add] [OpComm s.add] [OpRightId s.add s.zero] [OpRightCancel s.add] [OpAssoc s.mul] [OpLeftDistrib s.mul s.add] [OpRightDistrib s.mul s.add] [OpLeftId s.mul s.one] [OpRightId s.mul s.one] : CancelUnitalRig s where
   add_assoc := op_assoc _
   add_comm := op_comm _
@@ -76,8 +82,10 @@ public instance toUnitalRig : UnitalRig s := UnitalRig.infer _
 
 end CancelUnitalRig
 
+/-- Cancellative unital commutative rigs: unital commutative rigs where addition is cancellative. -/
 public class CancelUnitalCommRig : Prop extends CancelCommRig (no_index s.toRigSig), UnitalCommSemiring (no_index s.toUnitalSemiringSig)
 
+/-- Derive `CancelUnitalCommRig s` from instances of its axioms. -/
 public protected abbrev CancelUnitalCommRig.infer [OpAssoc s.add] [OpComm s.add] [OpRightId s.add s.zero] [OpRightCancel s.add] [OpAssoc s.mul] [OpComm s.mul] [OpRightDistrib s.mul s.add] [OpRightId s.mul s.one] : CancelUnitalCommRig s where
   add_assoc := op_assoc _
   add_comm := op_comm _

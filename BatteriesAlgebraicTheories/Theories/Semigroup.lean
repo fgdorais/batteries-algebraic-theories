@@ -12,9 +12,11 @@ variable {α} (s : SemigroupSig α)
 
 local infixr:70 " ⋆ " => s.op
 
+/-- Semigroups: the operation is associative. -/
 public class Semigroup : Prop where
   protected op_assoc (x y z) : (x ⋆ y) ⋆ z = x ⋆ (y ⋆ z)
 
+/-- Derive `Semigroup s` from instances of its axioms. -/
 public protected abbrev Semigroup.infer [OpAssoc s.op] : Semigroup s where
   op_assoc := op_assoc _
 
@@ -28,9 +30,11 @@ public instance : Semicategory (no_index s.toSemicategorySig) where
 
 end Semigroup
 
+/-- Commutative semigroups. -/
 public class CommSemigroup : Prop extends Semigroup s where
   protected op_comm (x y) : x ⋆ y = y ⋆ x
 
+/-- Derive `CommSemigroup s` from instances of its axioms. -/
 public protected abbrev CommSemigroup.infer [OpAssoc s.op] [OpComm s.op] : CommSemigroup s where
   op_assoc := op_assoc _
   op_comm := op_comm _
@@ -60,10 +64,12 @@ public instance : OpCrossComm (no_index s.op) := ⟨CommSemigroup.op_cross_comm�
 
 end CommSemigroup
 
+/-- Cancellative semigroups: the operation is cancellative on both sides. -/
 public class CancelSemigroup extends Semigroup s where
   protected op_left_cancel (x) {y z} : x ⋆ y = x ⋆ z → y = z
   protected op_right_cancel (x) {y z} : y ⋆ x = z ⋆ x → y = z
 
+/-- Derive `CancelSemigroup s` from instances of its axioms. -/
 public protected abbrev CancelSemigroup.infer [OpAssoc s.op] [OpLeftCancel s.op] [OpRightCancel s.op] : CancelSemigroup s where
   op_assoc := op_assoc _
   op_left_cancel := op_left_cancel _
@@ -82,9 +88,12 @@ public instance : CancelSemicategory (no_index s.toSemicategorySig) where
 
 end CancelSemigroup
 
+/-- Cancellative commutative semigroups. Right cancellation is enough, since left cancellation
+follows. -/
 public class CancelCommSemigroup extends CommSemigroup s where
   protected op_right_cancel (x) {y z} : y ⋆ x = z ⋆ x → y = z
 
+/-- Derive `CancelCommSemigroup s` from instances of its axioms. -/
 public protected abbrev CancelCommSemigroup.infer [OpAssoc s.op] [OpComm s.op] [OpRightCancel s.op] : CancelCommSemigroup s where
   op_assoc := op_assoc _
   op_comm := op_comm _
