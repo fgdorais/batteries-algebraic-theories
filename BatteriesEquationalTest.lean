@@ -14,6 +14,7 @@ import BatteriesEquationalTest.Reflection.NCPolynomial
 import BatteriesEquationalTest.Reflection.NewTheories
 import BatteriesEquationalTest.Reflection.Polynomial
 import BatteriesEquationalTest.Reflection.Rig
+import BatteriesEquationalTest.Reflection.Ring
 import BatteriesEquationalTest.Reflection.Semigroup
 import BatteriesEquationalTest.Reflection.Tactic
 import BatteriesEquationalTest.Reflection.UnitalCommRig
