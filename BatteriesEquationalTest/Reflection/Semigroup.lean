@@ -23,6 +23,31 @@ open Notation in
 example (x y z : Nat) : 1 + (x + y) + (z + y) = (1 + x + (y + z)) + y :=
   Semigroup.reflect Nat.sig.toAddSemigroupSig [1,x,y,z] rfl
 
+/-! The free semigroup has the universal property. -/
+
+section Universal
+variable {α β : Type _}
+open Semigroup
+
+/-- Values for the generators extend to a homomorphism. -/
+example (s : SemigroupSig β) [Semigroup s] (xs : List α) (f : Index xs → β) :
+    SemigroupHom (Expr.sig xs) s (Expr.evalAt s f) := inferInstance
+
+/-- Homomorphisms that agree on the generators are equal. -/
+example (s : SemigroupSig β) (xs : List α) (g h : Expr xs → β) [SemigroupHom (Expr.sig xs) s g] [SemigroupHom (Expr.sig xs) s h]
+    (w : ∀ i, g (.var i) = h (.var i)) : g = h := by
+  funext a
+  rw [Expr.hom_eq_evalAt s g a, Expr.hom_eq_evalAt s h a]
+  simp only [w]
+
+/-- Evaluation at two natural numbers, whatever the list is. -/
+example (a b : α) (m n : Nat) : Expr.evalAt (xs:=[a,b]) Nat.sig.toMulSemigroupSig (fun | .head => m | .tail .head => n)
+    (.app (.app (.var .head) (.tail .head)) .head) = m * n * m := by
+  simp only [Expr.evalAt_app, Expr.evalAt_var]
+  rfl
+
+end Universal
+
 /-! The free semigroup is a functor on lists. -/
 
 section

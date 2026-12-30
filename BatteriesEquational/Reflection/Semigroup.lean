@@ -45,17 +45,35 @@ public instance instDecidableEq : DecidableEq (Expr xs)
 | a, var i => app a i
 | a, app b i => app (op a b) i
 
+section EvalAt
+variable {β : Type _} (s : SemigroupSig β)
+
+/-- Evaluation with any values for the generators. -/
+public def evalAt (f : Index xs → β) : Expr xs → β
+| var i => f i
+| app a i => s.op (evalAt f a) (f i)
+
+@[simp] public theorem evalAt_var (f : Index xs → β) (i : Index xs) : evalAt s f (var i) = f i := by rfl
+
+@[simp] public theorem evalAt_app (f : Index xs → β) (a : Expr xs) (i : Index xs) : evalAt s f (app a i) = s.op (evalAt s f a) (f i) := by rfl
+
+@[simp] public theorem evalAt_op [Semigroup s] (f : Index xs → β) : ∀ (a b : Expr xs), evalAt s f (op a b) = s.op (evalAt s f a) (evalAt s f b)
+| _, var _ => rfl
+| a, app b i => by simp only [evalAt, op, evalAt_op f a b, op_assoc s.op]
+
+end EvalAt
+
 section Eval
 variable (s : SemigroupSig α)
 
-public def eval {xs : List α} : Expr xs → α
-| var i => i.val
-| app a i => s.op (eval a) i.val
+public def eval {xs : List α} : Expr xs → α := evalAt s Index.val
+
+public theorem eval_eq_evalAt {xs : List α} (a : Expr xs) : eval s a = evalAt s Index.val a := by rfl
 
 /-- Evaluation is natural: a map that keeps the values does not change the result. -/
 public theorem eval_map {xs ys : List α} (f : Index.Over xs ys) : ∀ (a : Expr xs), eval s (map f.val a) = eval s a
 | var i => f.property i
-| app a i => by simp only [map, eval, eval_map f a, f.property i]
+| app a i => congr (congrArg s.op (eval_map f a)) (f.property i)
 
 @[simp] public theorem eval_lift (x) {xs} (a : Expr xs) : eval s (lift x a) = eval s a :=
   eval_map s (Index.Over.tail x xs) a
@@ -64,9 +82,8 @@ public theorem eval_map {xs ys : List α} (f : Index.Over xs ys) : ∀ (a : Expr
 
 @[simp] public theorem eval_var {xs} (i : Index xs) : eval s (var i) = i.val := by rfl
 
-@[simp] public theorem eval_op [Semigroup s] {xs} : ∀ (a b : Expr xs), eval s (op a b) = s.op (eval s a) (eval s b)
-| a, var i => rfl
-| a, app b i => by simp only [eval, op, eval_op, op_assoc s.op]
+@[simp] public theorem eval_op [Semigroup s] {xs} (a b : Expr xs) : eval s (op a b) = s.op (eval s a) (eval s b) :=
+  evalAt_op s Index.val a b
 
 end Eval
 
@@ -85,8 +102,40 @@ public instance : Semigroup (Expr.sig xs) where
 
 end Completeness
 
+section Universal
+variable {β γ : Type _} (s : SemigroupSig β) (t : SemigroupSig γ)
+
+public instance [Semigroup s] (f : Index xs → β) : SemigroupHom (sig xs) s (evalAt s f) where
+  op_hom := evalAt_op s f
+
+/-- A homomorphism after evaluation is evaluation at the images of the values. -/
+public theorem hom_evalAt (h : β → γ) [SemigroupHom s t h] (f : Index xs → β) : ∀ (a : Expr xs),
+    h (evalAt s f a) = evalAt t (fun i => h (f i)) a
+| var _ => rfl
+| app a i => by rw [evalAt_app, evalAt_app, op_hom (s:=s) (t:=t) (h:=h), hom_evalAt h f a]
+
+/-- Evaluation at the generators changes nothing. -/
+@[simp] public theorem evalAt_sig_var : ∀ (a : Expr xs), evalAt (sig xs) var a = a
+| var _ => rfl
+| app a i => congrArg (app · i) (evalAt_sig_var a)
+
+/-- The universal property: a homomorphism is evaluation at its values on the generators. -/
+public theorem hom_eq_evalAt (h : Expr xs → β) [SemigroupHom (sig xs) s h] (a : Expr xs) : h a = evalAt s (fun i => h (var i)) a := by
+  rw [← hom_evalAt (sig xs) s h var a, evalAt_sig_var]
+
+end Universal
+
 section Functor
 variable {β γ : Type _} {ys : List β} {zs : List γ}
+
+public theorem map_eq_evalAt (f : Index.Map xs ys) : ∀ (a : Expr xs), map f a = evalAt (sig ys) (fun i => var (f i)) a
+| var _ => rfl
+| app a i => congrArg (app · (f i)) (map_eq_evalAt f a)
+
+public theorem evalAt_map (s : SemigroupSig γ) (g : Index ys → γ) (f : Index.Map xs ys) : ∀ (a : Expr xs),
+    evalAt s g (map f a) = evalAt s (fun i => g (f i)) a
+| var _ => rfl
+| app a i => congrArg (s.op · (g (f i))) (evalAt_map s g f a)
 
 public theorem map_id : ∀ (a : Expr xs), map id a = a
 | var _ => rfl

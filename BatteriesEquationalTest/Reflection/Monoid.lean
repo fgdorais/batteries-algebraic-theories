@@ -24,6 +24,31 @@ open Notation in
 example (x y z : Nat) : x + (y + z) + 1 = (x + (0 + y)) + z + 1 :=
   Monoid.reflect Nat.sig.toAddMonoidSig [1,x,y,z] rfl
 
+/-! The free monoid has the universal property. -/
+
+section Universal
+variable {α β : Type _}
+open Monoid
+
+/-- Values for the generators extend to a homomorphism. -/
+example (s : MonoidSig β) [Monoid s] (xs : List α) (f : Index xs → β) :
+    MonoidHom (Expr.sig xs) s (Expr.evalAt s f) := inferInstance
+
+/-- Homomorphisms that agree on the generators are equal. -/
+example (s : MonoidSig β) (xs : List α) (g h : Expr xs → β) [MonoidHom (Expr.sig xs) s g] [MonoidHom (Expr.sig xs) s h]
+    (w : ∀ i, g (.var i) = h (.var i)) : g = h := by
+  funext a
+  rw [Expr.hom_eq_evalAt s g a, Expr.hom_eq_evalAt s h a]
+  simp only [w]
+
+/-- Evaluation at two natural numbers, whatever the list is. -/
+example (a b : α) (m n : Nat) : Expr.evalAt (xs:=[a,b]) Nat.sig.toMulMonoidSig (fun | .head => m | .tail .head => n)
+    (.op (.var .head) (.op .id (.var (.tail .head)))) = m * (1 * n) := by
+  simp only [Expr.evalAt_op, Expr.evalAt_id, Expr.evalAt_var]
+  rfl
+
+end Universal
+
 /-! The free monoid is a functor on lists. -/
 
 section Functor
