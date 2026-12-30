@@ -133,6 +133,16 @@ public instance {α} (xs : List α) : CommMonoid (sig xs) where
   op_comm := op_comm
   op_right_id := op_right_id
 
+public theorem op_right_cancel {α} : ∀ {xs : List α} (a : Expr xs) {b c : Expr xs}, Expr.op b a = Expr.op c a → b = c
+| [], _, nil, nil, _ => rfl
+| _::_, cons _ a, cons _ _, cons _ _, h => by
+  simp only [Expr.op] at h
+  injection h with h _ _ h'
+  rw [Nat.add_right_cancel h, op_right_cancel a h']
+
+public instance {α} (xs : List α) : CancelCommMonoid (sig xs) where
+  op_right_cancel := op_right_cancel
+
 end Completeness
 
 section Universal

@@ -53,6 +53,24 @@ example (a b : α) (m n : Nat) : Expr.evalAt (xs:=[a,b]) Nat.sig.toMulSemigroupS
 
 end Universal
 
+/-! The free commutative semigroup is cancellative. -/
+
+section Cancel
+variable {α : Type _}
+open CommSemigroup
+
+example (xs : List α) : CancelCommSemigroup (Expr.sig xs) := inferInstance
+
+/-- An equation that holds in all cancellative commutative semigroups holds in all commutative semigroups. -/
+example (xs : List α) (a b : Expr xs)
+    (h : ∀ (s : SemigroupSig (Expr xs)) [CancelCommSemigroup s] (f : Index xs → Expr xs), a.evalAt s f = b.evalAt s f)
+    {β : Type _} (s : SemigroupSig β) (f : Index xs → β) : a.evalAt s f = b.evalAt s f := by
+  have h := h (Expr.sig xs) .var
+  rw [Expr.evalAt_sig_var, Expr.evalAt_sig_var] at h
+  rw [h]
+
+end Cancel
+
 /-! The free commutative semigroup is a functor on lists. -/
 
 section Functor
