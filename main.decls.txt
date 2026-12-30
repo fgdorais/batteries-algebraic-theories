@@ -466,6 +466,96 @@ Equational.CommRig.tacticComm_rig_	2580921258152825194
 Equational.CommRig.toCommSemiring	9090296691856353545
 Equational.CommRig.toRig	7559004817119615775
 Equational.CommRing
+Equational.CommRing.Expr
+Equational.CommRing.Expr.add
+Equational.CommRing.Expr.casesOn
+Equational.CommRing.Expr.const_eq_zero	2445916669970584985
+Equational.CommRing.Expr.ctorIdx
+Equational.CommRing.Expr.eq	15131344375830907461
+Equational.CommRing.Expr.equiv
+Equational.CommRing.Expr.eval	4619609788502587576
+Equational.CommRing.Expr.evalAt	17146092046209272184
+Equational.CommRing.Expr.evalAt_add	15290675553302534442
+Equational.CommRing.Expr.evalAt_lift	3203284620843094478
+Equational.CommRing.Expr.evalAt_map	2389589079777644801
+Equational.CommRing.Expr.evalAt_mul	4023691690717172864
+Equational.CommRing.Expr.evalAt_neg	2277185792021035080
+Equational.CommRing.Expr.evalAt_sig_var	679554114043945615
+Equational.CommRing.Expr.evalAt_var	2469977949771031289
+Equational.CommRing.Expr.evalAt_zero	570288759675983033
+Equational.CommRing.Expr.eval_add	2160235540111703519
+Equational.CommRing.Expr.eval_eq_evalAt	1871415284025436394
+Equational.CommRing.Expr.eval_lift	17242355009026109645
+Equational.CommRing.Expr.eval_map	13175065946774164854
+Equational.CommRing.Expr.eval_mul	11620222609153906018
+Equational.CommRing.Expr.eval_neg	7608972478915930595
+Equational.CommRing.Expr.eval_var	8870998273690649673
+Equational.CommRing.Expr.eval_zero	9339691352853149741
+Equational.CommRing.Expr.hom_eq_evalAt	2504949580971599191
+Equational.CommRing.Expr.hom_evalAt	2156260222118209968
+Equational.CommRing.Expr.instCategoryHomListMapForallSigSigMap	4232117915534004434
+Equational.CommRing.Expr.instDecidableEq
+Equational.CommRing.Expr.instRingHomConsSigLift	14957743436427457215
+Equational.CommRing.Expr.instRingHomExprSigSigVal	16139541507917472122
+Equational.CommRing.Expr.instRingHomSigEvalAt	7996138802961525452
+Equational.CommRing.Expr.instRingHomSigInvFunMapEquiv	9516982507047314566
+Equational.CommRing.Expr.instRingHomSigMap	17618103583409202121
+Equational.CommRing.Expr.instRingHomSigToFunMapEquiv	15762490215149419818
+Equational.CommRing.Expr.instSig	5171122236039335034
+Equational.CommRing.Expr.lift
+Equational.CommRing.Expr.lift_eq_map	6752712231705536755
+Equational.CommRing.Expr.map
+Equational.CommRing.Expr.mapEquiv
+Equational.CommRing.Expr.map_add	17335745365088912215
+Equational.CommRing.Expr.map_id	328279817198373569
+Equational.CommRing.Expr.map_map	12765939225116667933
+Equational.CommRing.Expr.map_mul	14900093597761857514
+Equational.CommRing.Expr.map_neg	12313593862195787601
+Equational.CommRing.Expr.map_var	13682609622561724054
+Equational.CommRing.Expr.mk
+Equational.CommRing.Expr.mk.inj	11388660078726850653
+Equational.CommRing.Expr.mk.injEq	1487703897815111819
+Equational.CommRing.Expr.mk.noConfusion
+Equational.CommRing.Expr.mk.sizeOf_spec	11563025051689885259
+Equational.CommRing.Expr.mul
+Equational.CommRing.Expr.neg
+Equational.CommRing.Expr.noConfusion
+Equational.CommRing.Expr.noConfusionType
+Equational.CommRing.Expr.rec
+Equational.CommRing.Expr.recOn
+Equational.CommRing.Expr.sig
+Equational.CommRing.Expr.val
+Equational.CommRing.Expr.val_map	4373411708797314768
+Equational.CommRing.Expr.var
+Equational.CommRing.Expr.zero
+Equational.CommRing.Reflect
+Equational.CommRing.Reflect.Var
+Equational.CommRing.Reflect.Var.casesOn
+Equational.CommRing.Reflect.Var.ctorIdx
+Equational.CommRing.Reflect.Var.mk
+Equational.CommRing.Reflect.Var.mk.noConfusion
+Equational.CommRing.Reflect.Var.noConfusion
+Equational.CommRing.Reflect.Var.noConfusionType
+Equational.CommRing.Reflect.Var.rec
+Equational.CommRing.Reflect.Var.recOn
+Equational.CommRing.Reflect.Var.toReflect
+Equational.CommRing.Reflect.casesOn
+Equational.CommRing.Reflect.ctorIdx
+Equational.CommRing.Reflect.eq	12981995505604270212
+Equational.CommRing.Reflect.eval_eq	12981995505604270212
+Equational.CommRing.Reflect.expr
+Equational.CommRing.Reflect.instAdd
+Equational.CommRing.Reflect.instMul
+Equational.CommRing.Reflect.instNeg
+Equational.CommRing.Reflect.instVarLift
+Equational.CommRing.Reflect.instVarSelf
+Equational.CommRing.Reflect.instZero
+Equational.CommRing.Reflect.mk
+Equational.CommRing.Reflect.mk.noConfusion
+Equational.CommRing.Reflect.noConfusion
+Equational.CommRing.Reflect.noConfusionType
+Equational.CommRing.Reflect.rec
+Equational.CommRing.Reflect.recOn
 Equational.CommRing.add_right_id	15304779310602069036
 Equational.CommRing.add_right_inv	9241745925979212543
 Equational.CommRing.casesOn
@@ -473,6 +563,8 @@ Equational.CommRing.infer
 Equational.CommRing.mk
 Equational.CommRing.rec
 Equational.CommRing.recOn
+Equational.CommRing.reflect	11584574400327318933
+Equational.CommRing.tacticComm_ring_	2580921258152825194
 Equational.CommRing.toCancelCommRig	17330489107157977467
 Equational.CommRing.toCommSemiring	1088022144243912361
 Equational.CommRing.toRing	10478425294117715710
