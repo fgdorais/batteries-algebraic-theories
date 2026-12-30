@@ -9,27 +9,27 @@ import all BatteriesEquational.Reflection.Polynomial
 
 open Equational Internal
 
-/-! `R[xs]` is the free unital commutative rig on the positions of `xs` with a homomorphism from `R`. -/
+/-! `α[xs]` is the free unital commutative rig on the positions of `xs` with a homomorphism from `α`. -/
 
 section Universal
-variable {R S α : Type _} [DecidableEq R] (r : UnitalRigSig R) [UnitalCommRig r] (s : UnitalRigSig S) (xs : List α)
+variable {α β ι : Type _} [DecidableEq α] (s : UnitalRigSig α) [UnitalCommRig s] (t : UnitalRigSig β) (xs : List ι)
 
 /-- It is a unital commutative rig. -/
-example : UnitalCommRig (MPoly.sig r xs) := inferInstance
+example : UnitalCommRig (MPoly.sig s xs) := inferInstance
 
 /-- Values for the constants and for the variables extend to a homomorphism. -/
-example [UnitalCommRig s] (c : R → S) [UnitalRigHom r s c] (f : Index xs → S) : UnitalRigHom (MPoly.sig r xs) s (MPoly.evalAt s c f) := inferInstance
+example [UnitalCommRig t] (c : α → β) [UnitalRigHom s t c] (f : Index xs → β) : UnitalRigHom (MPoly.sig s xs) t (MPoly.evalAt t c f) := inferInstance
 
 /-- Homomorphisms that agree on the constants and on the variables are equal. -/
-example [UnitalCommRig s] (g h : MPoly r xs → S) [UnitalRigHom (MPoly.sig r xs) s g] [UnitalRigHom (MPoly.sig r xs) s h]
-    (hc : ∀ a, g (.const r a) = h (.const r a)) (hv : ∀ i, g (.var r i) = h (.var r i)) : g = h := by
-  have := UnitalRigHom.comp r (MPoly.sig r xs) s h (MPoly.const r)
+example [UnitalCommRig t] (g h : MPoly s xs → β) [UnitalRigHom (MPoly.sig s xs) t g] [UnitalRigHom (MPoly.sig s xs) t h]
+    (hc : ∀ a, g (.const s a) = h (.const s a)) (hv : ∀ i, g (.var s i) = h (.var s i)) : g = h := by
+  have := UnitalRigHom.comp s (MPoly.sig s xs) t h (MPoly.const s)
   funext a
-  rw [MPoly.hom_eq_evalAt s (fun a => h (.const r a)) g hc a, MPoly.hom_eq_evalAt s (fun a => h (.const r a)) h (fun _ => rfl) a]
+  rw [MPoly.hom_eq_evalAt t (fun a => h (.const s a)) g hc a, MPoly.hom_eq_evalAt t (fun a => h (.const s a)) h (fun _ => rfl) a]
   simp only [hv]
 
 /-- Addition cancels when it does for the coefficients. -/
-example [OpRightCancel r.add] : OpRightCancel (MPoly.sig r xs).add := inferInstance
+example [OpRightCancel s.add] : OpRightCancel (MPoly.sig s xs).add := inferInstance
 
 end Universal
 
