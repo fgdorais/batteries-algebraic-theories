@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import BatteriesAlgebraicTheories.Categories
+public meta import BatteriesAlgebraicTheories.Reflection.Tactic
 public import BatteriesAlgebraicTheories.Reflection.Index
 public import BatteriesAlgebraicTheories.Theories.Semigroup
 
@@ -22,13 +23,13 @@ variable {α} {xs : List α}
 public instance instDecidableEq : DecidableEq (Expr xs)
 | var i, var j =>
   match (inferInstance : Decidable (i = j)) with
-  | isTrue rfl => isTrue rfl
+  | isTrue h => isTrue (by rw [h])
   | isFalse h => isFalse fun | rfl => h rfl
 | var _, app _ _ => isFalse (by grind only)
 | app _ _, var _ => isFalse (by grind only)
 | app a i, app b j =>
   match instDecidableEq a b, (inferInstance : Decidable (i = j)) with
-  | isTrue rfl, isTrue rfl => isTrue rfl
+  | isTrue h, isTrue k => isTrue (by rw [h, k])
   | _, isFalse h => isFalse fun | rfl => h rfl
   | isFalse h, _ => isFalse fun | rfl => h rfl
 
@@ -135,9 +136,17 @@ public instance instOp (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y x
 
 end Reflect
 
-public theorem reflect {α} (s : SemigroupSig α) [Semigroup s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
+@[reflect] public theorem reflect {α} (s : SemigroupSig α) [Semigroup s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
   intro h
   rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
+
+public meta section
+
+/-- `semigroup s` proves an equation that holds in all semigroups, where `s` is the signature.
+It is `reflect s using Semigroup`, and it is available after `open Semigroup`. -/
+scoped macro "semigroup " s:term : tactic => `(tactic| reflect $s using Semigroup)
+
+end
 
 end Semigroup
 

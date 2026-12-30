@@ -9,3 +9,4 @@ public import BatteriesAlgebraicTheories.Reflection.CommMonoid
 public import BatteriesAlgebraicTheories.Reflection.Group
 public import BatteriesAlgebraicTheories.Reflection.Monoid
 public import BatteriesAlgebraicTheories.Reflection.Semigroup
+public import BatteriesAlgebraicTheories.Reflection.Tactic
