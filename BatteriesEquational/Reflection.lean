@@ -14,6 +14,7 @@ public import BatteriesEquational.Reflection.CommSemigroup
 public import BatteriesEquational.Reflection.CommSemiring
 public import BatteriesEquational.Reflection.Group
 public import BatteriesEquational.Reflection.Monoid
+import BatteriesEquational.Reflection.NCPolynomial
 import BatteriesEquational.Reflection.Polynomial
 public import BatteriesEquational.Reflection.Semigroup
 public import BatteriesEquational.Reflection.Tactic
