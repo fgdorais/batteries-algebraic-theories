@@ -58,6 +58,10 @@ example (xs : List α) (ys : List β) (h : xs.length = ys.length) :
 example (xs : List α) (ys : List β) (h : xs.length = ys.length) :
     SemigroupHom (Expr.sig ys) (Expr.sig xs) (Expr.equiv h).invFun := inferInstance
 
+/-- With more generators on the right, there is still a homomorphism. -/
+example (xs : List α) (ys : List β) (h : xs.length ≤ ys.length) :
+    SemigroupHom (Expr.sig xs) (Expr.sig ys) (Expr.map (Index.cast h)) := inferInstance
+
 /-- The product of two integers, evaluated at two natural numbers instead. -/
 example : ((Expr.equiv (xs:=[(1 : Int), 2]) (ys:=[(3 : Nat), 5]) rfl).toFun (.app (.var .head) (.tail .head))).eval
     Nat.sig.toMulSemigroupSig = 15 := by
