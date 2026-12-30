@@ -162,20 +162,50 @@ Equational.CommGroup.Expr.cons.sizeOf_spec	7307534492291345579
 Equational.CommGroup.Expr.ctorElim
 Equational.CommGroup.Expr.ctorElimType
 Equational.CommGroup.Expr.ctorIdx
+Equational.CommGroup.Expr.equiv
 Equational.CommGroup.Expr.eval	15205793270004115397
+Equational.CommGroup.Expr.evalAt	14748999490273972057
+Equational.CommGroup.Expr.evalAt_cons_neg_succ	8021061180889291580
+Equational.CommGroup.Expr.evalAt_cons_pos_succ	2281140775043394379
+Equational.CommGroup.Expr.evalAt_cons_zero	7166811421986670620
+Equational.CommGroup.Expr.evalAt_id	11225648339956767206
+Equational.CommGroup.Expr.evalAt_inv	16700522600881302141
+Equational.CommGroup.Expr.evalAt_map	9884978808779163373
+Equational.CommGroup.Expr.evalAt_op	3247221327309317683
+Equational.CommGroup.Expr.evalAt_sig_var	2675405164489963799
+Equational.CommGroup.Expr.evalAt_var	655591270236341070
 Equational.CommGroup.Expr.eval_cons_neg_succ	11632045899007843849
 Equational.CommGroup.Expr.eval_cons_one	5789633125087440034
 Equational.CommGroup.Expr.eval_cons_pos_succ	5908146381206054746
 Equational.CommGroup.Expr.eval_cons_zero	10103170937956295420
+Equational.CommGroup.Expr.eval_eq_evalAt	14869302890399027307
 Equational.CommGroup.Expr.eval_id	14607896451160989809
 Equational.CommGroup.Expr.eval_inv	12447286387513486040
 Equational.CommGroup.Expr.eval_lift	10667903338441527003
+Equational.CommGroup.Expr.eval_map	17237079157138386440
 Equational.CommGroup.Expr.eval_op	17432409607497818911
+Equational.CommGroup.Expr.eval_var	17711295196635339707
+Equational.CommGroup.Expr.hom_eq_evalAt	12663389682952803427
+Equational.CommGroup.Expr.hom_evalAt	3421278599540035349
 Equational.CommGroup.Expr.id
+Equational.CommGroup.Expr.instCategoryHomListMapForallSigSigMap	11498949517570986073
 Equational.CommGroup.Expr.instDecidableEq
+Equational.CommGroup.Expr.instGroupHomConsSigLift	8744512439334506305
+Equational.CommGroup.Expr.instGroupHomSigEvalAt	18319232910452476512
+Equational.CommGroup.Expr.instGroupHomSigInvFunMapEquiv	6450356723312552303
+Equational.CommGroup.Expr.instGroupHomSigMap	16790929559112965840
+Equational.CommGroup.Expr.instGroupHomSigToFunMapEquiv	7460359194966903300
 Equational.CommGroup.Expr.instSig	1014862849507665887
 Equational.CommGroup.Expr.inv
 Equational.CommGroup.Expr.lift
+Equational.CommGroup.Expr.lift_eq_map	5080445765161441211
+Equational.CommGroup.Expr.map
+Equational.CommGroup.Expr.mapEquiv
+Equational.CommGroup.Expr.map_id	6856980088046046166
+Equational.CommGroup.Expr.map_inv	17330328417430487395
+Equational.CommGroup.Expr.map_map	230438282969805850
+Equational.CommGroup.Expr.map_op	10797567767604425451
+Equational.CommGroup.Expr.map_var	9714044896056820838
 Equational.CommGroup.Expr.nil
 Equational.CommGroup.Expr.nil.elim
 Equational.CommGroup.Expr.nil.sizeOf_spec	217480386294076099
@@ -189,6 +219,7 @@ Equational.CommGroup.Expr.op_right_inv	2629119436317181576
 Equational.CommGroup.Expr.rec
 Equational.CommGroup.Expr.recOn
 Equational.CommGroup.Expr.sig
+Equational.CommGroup.Expr.var
 Equational.CommGroup.Reflect
 Equational.CommGroup.Reflect.Var
 Equational.CommGroup.Reflect.Var.casesOn
