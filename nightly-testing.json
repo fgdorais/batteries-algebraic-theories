@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/batteries-equational",
  "branch": "nightly-testing",
- "sha": "d587ec5ff9e044fa7af1de6f0865465787e70612",
- "run": "https://github.com/fgdorais/batteries-equational/actions/runs/52847644164",
- "time": "2026-12-30T21:55:20+00:00",
+ "sha": "9c8c804c639155dbd8c7e60a9cce604279c3ea6f",
+ "run": "https://github.com/fgdorais/batteries-equational/actions/runs/52847981655",
+ "time": "2026-12-30T21:57:58+00:00",
  "toolchain": "leanprover/lean4:nightly-2026-12-29",
  "packages": [
   {
@@ -23,12 +23,14 @@
   "BatteriesEquational.Morphisms",
   "BatteriesEquational.Reflection",
   "BatteriesEquational.Reflection.AdjoinOne",
+  "BatteriesEquational.Reflection.AdjoinZero",
   "BatteriesEquational.Reflection.Attr",
   "BatteriesEquational.Reflection.CommGroup",
   "BatteriesEquational.Reflection.CommMonoid",
   "BatteriesEquational.Reflection.CommRig",
   "BatteriesEquational.Reflection.CommRing",
   "BatteriesEquational.Reflection.CommSemigroup",
+  "BatteriesEquational.Reflection.CommSemiring",
   "BatteriesEquational.Reflection.Group",
   "BatteriesEquational.Reflection.Index",
   "BatteriesEquational.Reflection.Monoid",
@@ -60,6 +62,7 @@
   "BatteriesEquationalTest.Reflection.CommRig",
   "BatteriesEquationalTest.Reflection.CommRing",
   "BatteriesEquationalTest.Reflection.CommSemigroup",
+  "BatteriesEquationalTest.Reflection.CommSemiring",
   "BatteriesEquationalTest.Reflection.Group",
   "BatteriesEquationalTest.Reflection.Monoid",
   "BatteriesEquationalTest.Reflection.NewTheories",
@@ -70,8 +73,8 @@
   "BatteriesEquationalTest.Reflection.UnitalCommRing"
  ],
  "declarations": {
-  "count": 2795,
-  "sha256": "f776bef294f39668accda3635bd828ff9cda42fa7674121e0dcd9a5d565f38c6",
+  "count": 2926,
+  "sha256": "fa6a52d3bfb44fa265841c893f6f84dd2d17e7c963aa414f8896733f30f42dda",
   "file": "nightly-testing.decls.txt"
  }
 }
