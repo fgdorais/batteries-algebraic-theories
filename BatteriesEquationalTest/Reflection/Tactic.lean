@@ -15,6 +15,9 @@ variable {α : Type _} (a b c d : α)
 example (s : SemigroupSig α) [Semigroup s] : s.op (s.op a b) (s.op c d) = s.op a (s.op (s.op b c) d) := by
   reflect s
 
+example (s : SemigroupSig α) [CommSemigroup s] : s.op (s.op a b) (s.op c d) = s.op (s.op d c) (s.op b a) := by
+  reflect s
+
 example (s : MonoidSig α) [Monoid s] : s.op (s.op a b) (s.op c (s.op s.id d)) = s.op (s.op a s.id) (s.op (s.op b c) d) := by
   reflect s
 
@@ -156,6 +159,24 @@ example (s : SemigroupSig α) [CommSemigroup s] : s.op a b = s.op b a := by
   semigroup s
 
 end Semigroup
+
+section CommSemigroup
+open CommSemigroup
+
+example (s : MonoidSig α) [CommMonoid s] : s.op (s.op a b) c = s.op c (s.op b a) := by
+  comm_semigroup s.toSemigroupSig
+
+/--
+error: `reflect` can't prove
+  s.op a a = a
+it is not a law of CommSemigroup for the atoms
+  [a]
+-/
+#guard_msgs in
+example (s : SemigroupSig α) [CommSemigroup s] : s.op a a = a := by
+  comm_semigroup s
+
+end CommSemigroup
 
 section Monoid
 open Monoid
