@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/batteries-equational",
  "branch": "main",
- "sha": "f0f23a0a7fe169fc77f7cd0f3dc5a9d49a7d89a1",
- "run": "https://github.com/fgdorais/batteries-equational/actions/runs/52697155279",
- "time": "2026-12-30T06:46:13+00:00",
+ "sha": "d73f873177515271e8174b85e20434d4aee59995",
+ "run": "https://github.com/fgdorais/batteries-equational/actions/runs/52698768395",
+ "time": "2026-12-30T06:57:49+00:00",
  "toolchain": "leanprover/lean4:v4.38.0-rc2",
  "packages": [
   {
@@ -25,6 +25,7 @@
   "BatteriesEquational.Reflection.Attr",
   "BatteriesEquational.Reflection.CommGroup",
   "BatteriesEquational.Reflection.CommMonoid",
+  "BatteriesEquational.Reflection.CommSemigroup",
   "BatteriesEquational.Reflection.Group",
   "BatteriesEquational.Reflection.Index",
   "BatteriesEquational.Reflection.Monoid",
@@ -50,6 +51,7 @@
   "BatteriesEquationalTest.Morphisms",
   "BatteriesEquationalTest.Reflection.CommGroup",
   "BatteriesEquationalTest.Reflection.CommMonoid",
+  "BatteriesEquationalTest.Reflection.CommSemigroup",
   "BatteriesEquationalTest.Reflection.Group",
   "BatteriesEquationalTest.Reflection.Monoid",
   "BatteriesEquationalTest.Reflection.NewTheories",
@@ -57,8 +59,8 @@
   "BatteriesEquationalTest.Reflection.Tactic"
  ],
  "declarations": {
-  "count": 2063,
-  "sha256": "101e05025dfbb0c1ec74a205fd934d857dc8e3b63169b1db78d7b58ea941b47f",
+  "count": 2184,
+  "sha256": "ce5234b693c2345eb4dd80179ba2866bf2229577ff8e8550ea150c986719060a",
   "file": "main.decls.txt"
  }
 }
