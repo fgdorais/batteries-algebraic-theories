@@ -26,6 +26,8 @@ parts of a ring are covered by the same theorems.
   atoms, which are themselves a model of the theory, and the normal forms are compared by `rfl`.
   After `open Algebra`, the `reflect` tactic finds the atoms and does the same for any of
   these theories, and for new ones marked with `@[reflect]`.
+  The tactics `semigroup`, `monoid`, `comm_monoid`, `group` and `comm_group` each use one theory, and
+  are available after opening its namespace, such as `Algebra.Group`.
 
 Declarations are in the `Algebra` namespace.
 

@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-import BatteriesAlgebraicTheories.Reflection.Attr
+public meta import BatteriesAlgebraicTheories.Reflection.Tactic
 public import BatteriesAlgebraicTheories.Theories.Monoid
 public import BatteriesAlgebraicTheories.Reflection.Semigroup
 
@@ -120,5 +120,13 @@ end Reflect
 @[reflect] public theorem reflect {α} (s : MonoidSig α) [Monoid s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
   intro h
   rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
+
+public meta section
+
+/-- `monoid s` proves an equation that holds in all monoids, where `s` is the signature.
+It is `reflect s using Monoid`, and it is available after `open Monoid`. -/
+scoped macro "monoid " s:term : tactic => `(tactic| reflect $s using Monoid)
+
+end
 
 end Algebra.Monoid

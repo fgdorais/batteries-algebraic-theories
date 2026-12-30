@@ -122,16 +122,79 @@ error: `reflect` knows no theory for signatures of type
 example (s : UnitalRingSig α) [UnitalCommRing s] : s.add a b = s.add b a := by
   reflect s
 
-/-! A theory can be chosen, and a tactic for one theory is a macro, which can be scoped as well. -/
+/-! A theory can be chosen. -/
 
-namespace Example
+/--
+error: Semigroup is not a theory marked with `@[reflect]` for signatures of type
+  GroupSig α
+-/
+#guard_msgs in
+example (s : GroupSig α) [CommGroup s] : s.op a b = s.op b a := by
+  reflect s using Semigroup
 
-scoped macro "group " s:term : tactic => `(tactic| reflect $s using Group)
+end Tactic
 
-end Example
+/-! Each theory has its own tactic, which uses only the laws of that theory. -/
 
 section Scoped
-open Example
+variable {α : Type _} (a b c : α)
+
+section Semigroup
+open Semigroup
+
+example (s : MonoidSig α) [CommMonoid s] : s.op (s.op a b) c = s.op a (s.op b c) := by
+  semigroup s.toSemigroupSig
+
+/--
+error: `reflect` can't prove
+  s.op a b = s.op b a
+it is not a law of Semigroup for the atoms
+  [a, b]
+-/
+#guard_msgs in
+example (s : SemigroupSig α) [CommSemigroup s] : s.op a b = s.op b a := by
+  semigroup s
+
+end Semigroup
+
+section Monoid
+open Monoid
+
+example (s : MonoidSig α) [CommMonoid s] : s.op (s.op a s.id) b = s.op a b := by
+  monoid s
+
+/--
+error: `reflect` can't prove
+  s.op a b = s.op b a
+it is not a law of Monoid for the atoms
+  [a, b]
+-/
+#guard_msgs in
+example (s : MonoidSig α) [CommMonoid s] : s.op a b = s.op b a := by
+  monoid s
+
+end Monoid
+
+section CommMonoid
+open CommMonoid
+
+example (s : MonoidSig α) [CommMonoid s] : s.op (s.op a s.id) b = s.op b a := by
+  comm_monoid s
+
+/--
+error: `reflect` can't prove
+  s.op a a = a
+it is not a law of CommMonoid for the atoms
+  [a]
+-/
+#guard_msgs in
+example (s : MonoidSig α) [CommMonoid s] : s.op a a = a := by
+  comm_monoid s
+
+end CommMonoid
+
+section Group
+open Group
 
 example (s : GroupSig α) [CommGroup s] : s.op (s.op a b) (s.inv b) = a := by
   group s
@@ -146,14 +209,24 @@ it is not a law of Group for the atoms
 example (s : GroupSig α) [CommGroup s] : s.op a b = s.op b a := by
   group s
 
-end Scoped
+end Group
+
+section CommGroup
+open CommGroup
+
+example (s : GroupSig α) [CommGroup s] : s.op (s.op a b) (s.inv a) = b := by
+  comm_group s
 
 /--
-error: Semigroup is not a theory marked with `@[reflect]` for signatures of type
-  GroupSig α
+error: `reflect` can't prove
+  s.op a a = a
+it is not a law of CommGroup for the atoms
+  [a]
 -/
 #guard_msgs in
-example (s : GroupSig α) [CommGroup s] : s.op a b = s.op b a := by
-  reflect s using Semigroup
+example (s : GroupSig α) [CommGroup s] : s.op a a = a := by
+  comm_group s
 
-end Tactic
+end CommGroup
+
+end Scoped
