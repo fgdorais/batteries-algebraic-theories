@@ -1153,6 +1153,64 @@ Equational.Internal.Model.noConfusionType
 Equational.Internal.Model.rec
 Equational.Internal.Model.recOn
 Equational.Internal.Model.sig
+Equational.Internal.NCPoly
+Equational.Internal.NCPoly.Raw
+Equational.Internal.NCPoly.Raw.NF
+Equational.Internal.NCPoly.Raw.add
+Equational.Internal.NCPoly.Raw.addCons
+Equational.Internal.NCPoly.Raw.addConst
+Equational.Internal.NCPoly.Raw.below
+Equational.Internal.NCPoly.Raw.brecOn
+Equational.Internal.NCPoly.Raw.brecOn.eq	17318772989037869898
+Equational.Internal.NCPoly.Raw.brecOn.go
+Equational.Internal.NCPoly.Raw.casesOn
+Equational.Internal.NCPoly.Raw.cons
+Equational.Internal.NCPoly.Raw.cons.elim
+Equational.Internal.NCPoly.Raw.cons.inj	18029582824339079809
+Equational.Internal.NCPoly.Raw.cons.injEq	11285891897668833162
+Equational.Internal.NCPoly.Raw.cons.noConfusion
+Equational.Internal.NCPoly.Raw.cons.sizeOf_spec	1836252891787579371
+Equational.Internal.NCPoly.Raw.const
+Equational.Internal.NCPoly.Raw.const.elim
+Equational.Internal.NCPoly.Raw.const.inj	739931007056874159
+Equational.Internal.NCPoly.Raw.const.injEq	17104645656341614588
+Equational.Internal.NCPoly.Raw.const.noConfusion
+Equational.Internal.NCPoly.Raw.const.sizeOf_spec	18404283118555308460
+Equational.Internal.NCPoly.Raw.ctorElim
+Equational.Internal.NCPoly.Raw.ctorElimType
+Equational.Internal.NCPoly.Raw.ctorIdx
+Equational.Internal.NCPoly.Raw.instDecidableEq
+Equational.Internal.NCPoly.Raw.lift
+Equational.Internal.NCPoly.Raw.mk
+Equational.Internal.NCPoly.Raw.mul
+Equational.Internal.NCPoly.Raw.mulConst
+Equational.Internal.NCPoly.Raw.noConfusion
+Equational.Internal.NCPoly.Raw.noConfusionType
+Equational.Internal.NCPoly.Raw.rec
+Equational.Internal.NCPoly.Raw.recOn
+Equational.Internal.NCPoly.add
+Equational.Internal.NCPoly.casesOn
+Equational.Internal.NCPoly.const
+Equational.Internal.NCPoly.ctorIdx
+Equational.Internal.NCPoly.eq	13482594015485861464
+Equational.Internal.NCPoly.instDecidableEq
+Equational.Internal.NCPoly.lift
+Equational.Internal.NCPoly.mk
+Equational.Internal.NCPoly.mk.inj	9108483058751271303
+Equational.Internal.NCPoly.mk.injEq	16524307633308037381
+Equational.Internal.NCPoly.mk.noConfusion
+Equational.Internal.NCPoly.mk.sizeOf_spec	2220130905569700448
+Equational.Internal.NCPoly.mul
+Equational.Internal.NCPoly.mulConst
+Equational.Internal.NCPoly.nf	17539114217492156895
+Equational.Internal.NCPoly.noConfusion
+Equational.Internal.NCPoly.noConfusionType
+Equational.Internal.NCPoly.pos
+Equational.Internal.NCPoly.rec
+Equational.Internal.NCPoly.recOn
+Equational.Internal.NCPoly.sig
+Equational.Internal.NCPoly.val
+Equational.Internal.NCPoly.var
 Equational.Internal.Poly
 Equational.Internal.Poly.C
 Equational.Internal.Poly.X
