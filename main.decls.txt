@@ -485,18 +485,45 @@ Equational.Group.Expr
 Equational.Group.Expr.casesOn
 Equational.Group.Expr.ctorIdx
 Equational.Group.Expr.eq	14653741373589223137
+Equational.Group.Expr.equiv
 Equational.Group.Expr.eval	482313221969754042
+Equational.Group.Expr.evalAt	6278978719391470817
+Equational.Group.Expr.evalAt_id	16416158998032647212
+Equational.Group.Expr.evalAt_inv	13016743383960115095
+Equational.Group.Expr.evalAt_lift	3894314365068983924
+Equational.Group.Expr.evalAt_map	12347114291869924767
+Equational.Group.Expr.evalAt_op	1589194015550974892
+Equational.Group.Expr.evalAt_sig_var	10860156328450898391
+Equational.Group.Expr.evalAt_var	7919318973816956893
+Equational.Group.Expr.eval_eq_evalAt	401977264480118280
 Equational.Group.Expr.eval_id	3071046652408693124
 Equational.Group.Expr.eval_inv	33596601259317634
 Equational.Group.Expr.eval_lift	16715799827381824041
+Equational.Group.Expr.eval_map	10404833962414924917
 Equational.Group.Expr.eval_op	14390646079725416911
 Equational.Group.Expr.eval_var	18078003655139699431
+Equational.Group.Expr.hom_eq_evalAt	2462551736801474984
+Equational.Group.Expr.hom_evalAt	2800753741872182993
 Equational.Group.Expr.id
+Equational.Group.Expr.instCategoryHomListMapForallSigSigMap	14454412554158895779
 Equational.Group.Expr.instDecidableEq
+Equational.Group.Expr.instGroupHomConsSigLift	15207753103628182023
+Equational.Group.Expr.instGroupHomSigEvalAt	9369869577565185063
+Equational.Group.Expr.instGroupHomSigInvFunMapEquiv	3818709570348345334
+Equational.Group.Expr.instGroupHomSigMap	7973100978245716354
+Equational.Group.Expr.instGroupHomSigToFunMapEquiv	8678734342928031564
 Equational.Group.Expr.instSig	12062240897719612292
 Equational.Group.Expr.inv
 Equational.Group.Expr.isReduced	8588664332844747458
 Equational.Group.Expr.lift
+Equational.Group.Expr.lift_eq_map	3580520896808437777
+Equational.Group.Expr.map
+Equational.Group.Expr.mapEquiv
+Equational.Group.Expr.map_id	18260953921903128690
+Equational.Group.Expr.map_inv	9258237790852442254
+Equational.Group.Expr.map_map	11052374517326617331
+Equational.Group.Expr.map_op	6411170770676481158
+Equational.Group.Expr.map_var	776112400878206697
 Equational.Group.Expr.mk
 Equational.Group.Expr.mk.inj	11288028760457795617
 Equational.Group.Expr.mk.injEq	2336692896160217635
@@ -548,15 +575,16 @@ Equational.Group.Word.casesOn
 Equational.Group.Word.ctorElim
 Equational.Group.Word.ctorElimType
 Equational.Group.Word.ctorIdx
-Equational.Group.Word.eval	3372071163033042790
-Equational.Group.Word.eval_id	7473041451418127680
-Equational.Group.Word.eval_lift	10240392106046870924
-Equational.Group.Word.eval_neg	6631471449856702139
-Equational.Group.Word.eval_pos	10573845438868540636
-Equational.Group.Word.eval_raux	8034347579255354891
-Equational.Group.Word.eval_rinv	14150510609254016916
-Equational.Group.Word.eval_rneg	17103654047395102521
-Equational.Group.Word.eval_rpos	15936353353001595921
+Equational.Group.Word.evalAt	784161352515340771
+Equational.Group.Word.evalAt_id	8992475399471898271
+Equational.Group.Word.evalAt_lift	6085628950272149090
+Equational.Group.Word.evalAt_neg	16792193240712723162
+Equational.Group.Word.evalAt_pos	8437097755265176641
+Equational.Group.Word.evalAt_raux	2943095972494191788
+Equational.Group.Word.evalAt_rinv	4758542711905188428
+Equational.Group.Word.evalAt_rneg	8171844940574283387
+Equational.Group.Word.evalAt_rpos	3275891028405341839
+Equational.Group.Word.hom_evalAt	14550868217660485028
 Equational.Group.Word.id
 Equational.Group.Word.id.elim
 Equational.Group.Word.id.sizeOf_spec	12910961539298633709
