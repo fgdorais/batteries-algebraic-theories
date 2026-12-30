@@ -24,12 +24,14 @@ parts of a ring are covered by the same theorems.
 - `BatteriesEquational.Instances` provides the usual structures on `Nat`, `Int` and `Rat`,
   as `Nat.sig`, `Int.sig` and `Rat.sig`.
 - `BatteriesEquational.Reflection` decides equations in semigroups, monoids and groups,
-  commutative or not. Both sides are interpreted as normal forms over a list of
-  atoms, which are themselves a model of the theory, and the normal forms are compared by `rfl`.
+  commutative or not, and in unital commutative rigs. Both sides are interpreted as normal forms
+  over a list of atoms, which are themselves a model of the theory, and the normal forms are
+  compared by `rfl`.
   After `open Equational`, the `reflect` tactic finds the atoms and does the same for any of
   these theories, and for new ones marked with `@[reflect]`.
-  The tactics `semigroup`, `comm_semigroup`, `monoid`, `comm_monoid`, `group` and `comm_group` each
-  use one theory, and are available after opening its namespace, such as `Equational.Group`.
+  The tactics `semigroup`, `comm_semigroup`, `monoid`, `comm_monoid`, `group`, `comm_group` and
+  `unital_comm_rig` each use one theory, and are available after opening its namespace, such as
+  `Equational.Group`.
 
 Declarations are in the `Equational` namespace.
 
