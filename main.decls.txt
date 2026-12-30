@@ -1660,6 +1660,96 @@ Equational.RigSig.toAddMonoidSig
 Equational.RigSig.toSemiringSig
 Equational.RigSig.zero
 Equational.Ring
+Equational.Ring.Expr
+Equational.Ring.Expr.add
+Equational.Ring.Expr.casesOn
+Equational.Ring.Expr.const_eq_zero	8729728220069791834
+Equational.Ring.Expr.ctorIdx
+Equational.Ring.Expr.eq	6343233810452245326
+Equational.Ring.Expr.equiv
+Equational.Ring.Expr.eval	10066124903702988515
+Equational.Ring.Expr.evalAt	9383472041337914643
+Equational.Ring.Expr.evalAt_add	324959334090230196
+Equational.Ring.Expr.evalAt_lift	3022853731249267361
+Equational.Ring.Expr.evalAt_map	6581489758978591785
+Equational.Ring.Expr.evalAt_mul	18217806026948961492
+Equational.Ring.Expr.evalAt_neg	15152556069368574973
+Equational.Ring.Expr.evalAt_sig_var	2140944593859239060
+Equational.Ring.Expr.evalAt_var	13313689449565792436
+Equational.Ring.Expr.evalAt_zero	14944167355416104163
+Equational.Ring.Expr.eval_add	8290087199703523236
+Equational.Ring.Expr.eval_eq_evalAt	15399703128048629534
+Equational.Ring.Expr.eval_lift	14461968545457459095
+Equational.Ring.Expr.eval_map	12441768224710364416
+Equational.Ring.Expr.eval_mul	8947920020707455838
+Equational.Ring.Expr.eval_neg	3356229520791436431
+Equational.Ring.Expr.eval_var	10751572062783226922
+Equational.Ring.Expr.eval_zero	2756254806144578364
+Equational.Ring.Expr.hom_eq_evalAt	10230046496426926704
+Equational.Ring.Expr.hom_evalAt	2806052113301350867
+Equational.Ring.Expr.instCategoryHomListMapForallSigSigMap	13659894231606327484
+Equational.Ring.Expr.instDecidableEq
+Equational.Ring.Expr.instRingHomConsSigLift	17528651570902786311
+Equational.Ring.Expr.instRingHomExprSigSigVal	999256335321311451
+Equational.Ring.Expr.instRingHomSigEvalAt	11572639667978851947
+Equational.Ring.Expr.instRingHomSigInvFunMapEquiv	17791260658578668118
+Equational.Ring.Expr.instRingHomSigMap	16745994414646157688
+Equational.Ring.Expr.instRingHomSigToFunMapEquiv	9293486809611054010
+Equational.Ring.Expr.instSig	10449733560191099643
+Equational.Ring.Expr.lift
+Equational.Ring.Expr.lift_eq_map	13402133793497598205
+Equational.Ring.Expr.map
+Equational.Ring.Expr.mapEquiv
+Equational.Ring.Expr.map_add	3439518215188633718
+Equational.Ring.Expr.map_id	3255790779493966139
+Equational.Ring.Expr.map_map	3954746633132357805
+Equational.Ring.Expr.map_mul	1160459892711621915
+Equational.Ring.Expr.map_neg	15675666209597032425
+Equational.Ring.Expr.map_var	8938268352026272977
+Equational.Ring.Expr.mk
+Equational.Ring.Expr.mk.inj	15285677230325325767
+Equational.Ring.Expr.mk.injEq	6976757161993073273
+Equational.Ring.Expr.mk.noConfusion
+Equational.Ring.Expr.mk.sizeOf_spec	13585174318657064315
+Equational.Ring.Expr.mul
+Equational.Ring.Expr.neg
+Equational.Ring.Expr.noConfusion
+Equational.Ring.Expr.noConfusionType
+Equational.Ring.Expr.rec
+Equational.Ring.Expr.recOn
+Equational.Ring.Expr.sig
+Equational.Ring.Expr.val
+Equational.Ring.Expr.val_map	9544460815582751312
+Equational.Ring.Expr.var
+Equational.Ring.Expr.zero
+Equational.Ring.Reflect
+Equational.Ring.Reflect.Var
+Equational.Ring.Reflect.Var.casesOn
+Equational.Ring.Reflect.Var.ctorIdx
+Equational.Ring.Reflect.Var.mk
+Equational.Ring.Reflect.Var.mk.noConfusion
+Equational.Ring.Reflect.Var.noConfusion
+Equational.Ring.Reflect.Var.noConfusionType
+Equational.Ring.Reflect.Var.rec
+Equational.Ring.Reflect.Var.recOn
+Equational.Ring.Reflect.Var.toReflect
+Equational.Ring.Reflect.casesOn
+Equational.Ring.Reflect.ctorIdx
+Equational.Ring.Reflect.eq	16450371519890231971
+Equational.Ring.Reflect.eval_eq	16450371519890231971
+Equational.Ring.Reflect.expr
+Equational.Ring.Reflect.instAdd
+Equational.Ring.Reflect.instMul
+Equational.Ring.Reflect.instNeg
+Equational.Ring.Reflect.instVarLift
+Equational.Ring.Reflect.instVarSelf
+Equational.Ring.Reflect.instZero
+Equational.Ring.Reflect.mk
+Equational.Ring.Reflect.mk.noConfusion
+Equational.Ring.Reflect.noConfusion
+Equational.Ring.Reflect.noConfusionType
+Equational.Ring.Reflect.rec
+Equational.Ring.Reflect.recOn
 Equational.Ring.add_right_id	3379272705313617066
 Equational.Ring.add_right_inv	11004693476245911242
 Equational.Ring.casesOn
@@ -1667,6 +1757,8 @@ Equational.Ring.infer
 Equational.Ring.mk
 Equational.Ring.rec
 Equational.Ring.recOn
+Equational.Ring.reflect	4166456887898749332
+Equational.Ring.tacticRing_	2580921258152825194
 Equational.Ring.toAddCommGroup	1279637824524598512
 Equational.Ring.toCancelRig	13106705872581121317
 Equational.Ring.toSemiring	638193239718469965
