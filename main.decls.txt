@@ -665,9 +665,15 @@ Equational.Index.brecOn
 Equational.Index.brecOn.eq	17351517471575639056
 Equational.Index.brecOn.go
 Equational.Index.casesOn
+Equational.Index.cast
+Equational.Index.cast_cast	12148802800769460175
+Equational.Index.cast_head	17346643647194379702
+Equational.Index.cast_self	15535503105995335174
+Equational.Index.cast_tail	2786502766775729502
 Equational.Index.ctorElim
 Equational.Index.ctorElimType
 Equational.Index.ctorIdx
+Equational.Index.equiv
 Equational.Index.head
 Equational.Index.head.elim
 Equational.Index.head.noConfusion
@@ -1045,6 +1051,7 @@ Equational.Semigroup.Expr.casesOn
 Equational.Semigroup.Expr.ctorElim
 Equational.Semigroup.Expr.ctorElimType
 Equational.Semigroup.Expr.ctorIdx
+Equational.Semigroup.Expr.equiv
 Equational.Semigroup.Expr.eval	313375677146306718
 Equational.Semigroup.Expr.eval_app	3601072797529856787
 Equational.Semigroup.Expr.eval_lift	16959727328513220518
@@ -1053,10 +1060,13 @@ Equational.Semigroup.Expr.eval_op	16643015724381021453
 Equational.Semigroup.Expr.eval_var	10630538607434197261
 Equational.Semigroup.Expr.instCategoryHomListMapForallSigSigMap	4298248666571643789
 Equational.Semigroup.Expr.instDecidableEq
+Equational.Semigroup.Expr.instSemigroupHomSigInvFunMapEquiv	68100725462588892
 Equational.Semigroup.Expr.instSemigroupHomSigMap	9346644292328736379
+Equational.Semigroup.Expr.instSemigroupHomSigToFunMapEquiv	2225519025801678148
 Equational.Semigroup.Expr.instSig	9044361005430183807
 Equational.Semigroup.Expr.lift
 Equational.Semigroup.Expr.map
+Equational.Semigroup.Expr.mapEquiv
 Equational.Semigroup.Expr.map_id	14682765011881827274
 Equational.Semigroup.Expr.map_map	9121307941041415782
 Equational.Semigroup.Expr.map_op	17886595617150279948

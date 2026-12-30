@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "repo": "fgdorais/batteries-algebraic-theories",
+ "repo": "fgdorais/batteries-equational",
  "branch": "main",
- "sha": "b791003cae179604e940ef592f3f37ce8ea96554",
- "run": "https://github.com/fgdorais/batteries-algebraic-theories/actions/runs/52665176353",
- "time": "2026-12-30T02:45:07+00:00",
+ "sha": "03d95eadd1227c34c1598a5eef5917237a01bd36",
+ "run": "https://github.com/fgdorais/batteries-equational/actions/runs/52669292430",
+ "time": "2026-12-30T03:15:36+00:00",
  "toolchain": "leanprover/lean4:v4.38.0-rc2",
  "packages": [
   {
@@ -57,8 +57,8 @@
   "BatteriesEquationalTest.Reflection.Tactic"
  ],
  "declarations": {
-  "count": 1812,
-  "sha256": "fa73df22242c399a96227c1b197c3a6936e5cb9b5f00b72ee75e713a3486937b",
+  "count": 1828,
+  "sha256": "abebadfc8a6bb6a46a2687602726db44907dd0db516939729caa7122c3203dff",
   "file": "main.decls.txt"
  }
 }
