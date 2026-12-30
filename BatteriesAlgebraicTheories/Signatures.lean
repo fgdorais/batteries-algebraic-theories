@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-namespace Algebra
+namespace Equational
 
 public structure SemigroupSig (α) where
   op : α → α → α
@@ -183,4 +183,4 @@ unif_hint {α} (s : GroupSig α) (t : GroupoidSig fun _  _ : Unit => α) where
 unif_hint {α} (s : GroupSig α) (t : GroupoidSig fun _  _ : Unit => α) where
   t =?= s.toGroupoidSig ⊢ t.inv (a:=()) (b:=()) =?= s.inv
 
-end Algebra
+end Equational

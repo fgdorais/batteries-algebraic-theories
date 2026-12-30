@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-namespace Algebra
+namespace Equational
 
 section Hom
 variable {α β} (hom : α → β)
@@ -235,4 +235,4 @@ public abbrev inv_one [self : InvId (.⁻¹:α→α) 1] := self.inv_id
 
 end AddMul
 
-end Algebra
+end Equational

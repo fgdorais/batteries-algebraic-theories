@@ -8,7 +8,7 @@ public import BatteriesAlgebraicTheories.Theories.Basic
 public import BatteriesAlgebraicTheories.Theories.Monoid
 public import BatteriesAlgebraicTheories.Theories.Groupoid
 
-namespace Algebra
+namespace Equational
 variable {α} (s : GroupSig α)
 
 local infixr:70 " ⋆ " => s.op
@@ -73,4 +73,4 @@ public instance toCancelCommMonoid : CancelCommMonoid (no_index s.toMonoidSig) :
 
 end CommGroup
 
-end Algebra
+end Equational

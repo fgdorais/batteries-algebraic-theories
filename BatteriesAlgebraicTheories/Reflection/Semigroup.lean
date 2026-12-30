@@ -8,7 +8,7 @@ public meta import BatteriesAlgebraicTheories.Reflection.Tactic
 public import BatteriesAlgebraicTheories.Reflection.Index
 public import BatteriesAlgebraicTheories.Theories.Semigroup
 
-namespace Algebra
+namespace Equational
 
 namespace Semigroup
 
@@ -118,4 +118,4 @@ end
 
 end Semigroup
 
-end Algebra
+end Equational

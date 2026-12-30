@@ -9,7 +9,7 @@ public import BatteriesAlgebraicTheories.Theories.Monoid
 public import BatteriesAlgebraicTheories.Theories.Semigroup
 public import BatteriesAlgebraicTheories.Theories.Semiring
 
-namespace Algebra
+namespace Equational
 variable {α} (s : UnitalSemiringSig α)
 
 local infixr:70 " ⋆ " => s.mul
@@ -66,4 +66,4 @@ public instance toMulCommMonoid : CommMonoid (no_index s.toMulMonoidSig) := Comm
 
 end UnitalCommSemiring
 
-end Algebra
+end Equational

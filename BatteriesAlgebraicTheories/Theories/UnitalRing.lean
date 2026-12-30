@@ -10,7 +10,7 @@ public import BatteriesAlgebraicTheories.Theories.Semiring
 public import BatteriesAlgebraicTheories.Theories.Ring
 public import BatteriesAlgebraicTheories.Theories.UnitalRig
 
-namespace Algebra
+namespace Equational
 variable {α} (s : UnitalRingSig α)
 
 local infixr:65 " ⊹ " => s.add
@@ -67,4 +67,4 @@ public instance toUnitalRing : UnitalRing s := UnitalRing.infer _
 
 end UnitalCommRing
 
-end Algebra
+end Equational
