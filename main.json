@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/batteries-algebraic-theories",
  "branch": "main",
- "sha": "96a518d8db2ffb07a096446c6d840a259ab03814",
- "run": "https://github.com/fgdorais/batteries-algebraic-theories/actions/runs/52645625889",
- "time": "2026-12-30T00:26:53+00:00",
+ "sha": "d286f713c386ace3066bdf7910fffcf42887d06f",
+ "run": "https://github.com/fgdorais/batteries-algebraic-theories/actions/runs/52658527893",
+ "time": "2026-12-30T01:56:49+00:00",
  "toolchain": "leanprover/lean4:v4.38.0-rc2",
  "packages": [
   {
@@ -21,12 +21,14 @@
   "BatteriesAlgebraicTheories.Instances",
   "BatteriesAlgebraicTheories.Morphisms",
   "BatteriesAlgebraicTheories.Reflection",
+  "BatteriesAlgebraicTheories.Reflection.Attr",
   "BatteriesAlgebraicTheories.Reflection.CommGroup",
   "BatteriesAlgebraicTheories.Reflection.CommMonoid",
   "BatteriesAlgebraicTheories.Reflection.Group",
   "BatteriesAlgebraicTheories.Reflection.Index",
   "BatteriesAlgebraicTheories.Reflection.Monoid",
   "BatteriesAlgebraicTheories.Reflection.Semigroup",
+  "BatteriesAlgebraicTheories.Reflection.Tactic",
   "BatteriesAlgebraicTheories.Signatures",
   "BatteriesAlgebraicTheories.Theories",
   "BatteriesAlgebraicTheories.Theories.Basic",
@@ -49,11 +51,13 @@
   "BatteriesAlgebraicTheoriesTest.Reflection.CommMonoid",
   "BatteriesAlgebraicTheoriesTest.Reflection.Group",
   "BatteriesAlgebraicTheoriesTest.Reflection.Monoid",
-  "BatteriesAlgebraicTheoriesTest.Reflection.Semigroup"
+  "BatteriesAlgebraicTheoriesTest.Reflection.NewTheories",
+  "BatteriesAlgebraicTheoriesTest.Reflection.Semigroup",
+  "BatteriesAlgebraicTheoriesTest.Reflection.Tactic"
  ],
  "declarations": {
-  "count": 1744,
-  "sha256": "6d082afda6dc1c89d778b92678e811f6910f64c5bbc760158e3799ee3ed5dcf1",
+  "count": 1785,
+  "sha256": "41a744f9533a22f71deea4242867c35477db61c47b80a9cd750456b9d8472545",
   "file": "main.decls.txt"
  }
 }

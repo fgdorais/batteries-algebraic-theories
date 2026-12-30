@@ -225,6 +225,7 @@ Algebra.CommGroup.op_comm	1789576432520355881
 Algebra.CommGroup.rec
 Algebra.CommGroup.recOn
 Algebra.CommGroup.reflect	12576948396693627835
+Algebra.CommGroup.tacticComm_group_	2580921258152825194
 Algebra.CommGroup.toCancelCommMonoid	9941055866886539490
 Algebra.CommGroup.toCommMonoid	5526948680767809892
 Algebra.CommGroup.toGroup	3391061564579309861
@@ -301,6 +302,7 @@ Algebra.CommMonoid.op_right_id	13595655936031197224
 Algebra.CommMonoid.rec
 Algebra.CommMonoid.recOn
 Algebra.CommMonoid.reflect	2173937049949521327
+Algebra.CommMonoid.tacticComm_monoid_	2580921258152825194
 Algebra.CommMonoid.toCommSemigroup	16807088342425108860
 Algebra.CommRig
 Algebra.CommRig.add_right_id	13372533038782056133
@@ -572,6 +574,7 @@ Algebra.Group.op_right_inv	13857856853735708384
 Algebra.Group.rec
 Algebra.Group.recOn
 Algebra.Group.reflect	3152506198483492177
+Algebra.Group.tacticGroup_	2580921258152825194
 Algebra.Group.toCancelMonoid	2543363273325862363
 Algebra.Group.toSemigroup	18420166574266581163
 Algebra.GroupHom
@@ -769,6 +772,7 @@ Algebra.Monoid.op_right_id	5118503646376785306
 Algebra.Monoid.rec
 Algebra.Monoid.recOn
 Algebra.Monoid.reflect	12242010378577479224
+Algebra.Monoid.tacticMonoid_	2580921258152825194
 Algebra.Monoid.toSemigroup	18283233429334913849
 Algebra.MonoidHom
 Algebra.MonoidHom.casesOn
@@ -898,6 +902,28 @@ Algebra.OpRightNil.mk
 Algebra.OpRightNil.op_right_nil	2095240886767497653
 Algebra.OpRightNil.rec
 Algebra.OpRightNil.recOn
+Algebra.Reflection.Theory
+Algebra.Reflection.Theory.casesOn
+Algebra.Reflection.Theory.cls
+Algebra.Reflection.Theory.ctorIdx
+Algebra.Reflection.Theory.mk
+Algebra.Reflection.Theory.mk.inj	13183930718650906543
+Algebra.Reflection.Theory.mk.injEq	1810718306025544218
+Algebra.Reflection.Theory.mk.noConfusion
+Algebra.Reflection.Theory.mk.sizeOf_spec	13460819889163708135
+Algebra.Reflection.Theory.noConfusion
+Algebra.Reflection.Theory.noConfusionType
+Algebra.Reflection.Theory.rec
+Algebra.Reflection.Theory.recOn
+Algebra.Reflection.Theory.reflect
+Algebra.Reflection.Theory.sig
+Algebra.Reflection.Theory.thm
+Algebra.Reflection.instInhabitedArg.default	3069955706375493623
+Algebra.Reflection.instInhabitedRule.default	1287807669601854326
+Algebra.Reflection.instInhabitedTheory
+Algebra.Reflection.instInhabitedTheory.default
+Algebra.Reflection.instInhabitedTree.default	826309090544801179
+Algebra.Reflection.theoryExt	10245768211560186562
 Algebra.Rig
 Algebra.Rig.add_right_id	788711827144630834
 Algebra.Rig.casesOn
@@ -1069,6 +1095,7 @@ Algebra.Semigroup.op_assoc	14348531895444427441
 Algebra.Semigroup.rec
 Algebra.Semigroup.recOn
 Algebra.Semigroup.reflect	15365150748025179840
+Algebra.Semigroup.tacticSemigroup_	2580921258152825194
 Algebra.SemigroupHom
 Algebra.SemigroupHom.casesOn
 Algebra.SemigroupHom.mk
@@ -1331,6 +1358,7 @@ Algebra.op_right_distrib
 Algebra.op_right_id
 Algebra.op_right_inv
 Algebra.op_right_nil
+Algebra.reflectTac	2580921258152825194
 Int.instUnitalCommRing	1910982991539981400
 Int.sig
 Nat.instUnitalCommRig	3495925814934871856
