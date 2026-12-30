@@ -10,11 +10,14 @@ public import BatteriesAlgebraicTheories.Theories.Category
 namespace Equational
 variable {α} {β : α → α → Sort _}
 
+/-- Groupoids: categories where every arrow has an inverse. Right identities and right inverses are
+enough, since the left laws follow. -/
 public class Groupoid (s : GroupoidSig β) : Prop where
   protected dop_assoc {{a b c d}} (x : β c d) (y : β b c) (z : β a b) : s.op (s.op x y) z = s.op x (s.op y z)
   protected dop_right_id {{a b}} (x : β a b) : s.op x s.id = x
   protected dop_right_inv {{a b}} (x : β a b) : s.op x (s.inv x) = s.id
 
+/-- Derive `Groupoid s` from instances of its axioms. -/
 public protected abbrev Groupoid.infer (s : GroupoidSig β) [DOpAssoc s.op] [DOpRightId s.op s.id] [DOpRightInv s.op s.inv s.id] : Groupoid s where
   dop_assoc := dop_assoc _
   dop_right_id := dop_right_id _

@@ -13,6 +13,8 @@ variable {α} (s : SemiringSig α)
 local infixr:70 " ⋆ " => s.mul
 local infixr:65 " ⊹ " => s.add
 
+/-- Semirings: addition is associative and commutative, multiplication is associative and
+distributes over addition. Neither zero nor one is required. -/
 public class Semiring : Prop where
   protected add_assoc (x y z) : (x ⊹ y) ⊹ z = x ⊹ (y ⊹ z)
   protected add_comm (x y) : x ⊹ y = y ⊹ x
@@ -20,6 +22,7 @@ public class Semiring : Prop where
   protected mul_left_distrib (x y z) : x ⋆ (y ⊹ z) = x ⋆ y ⊹ x ⋆ z
   protected mul_right_distrib (x y z) : (x ⊹ y) ⋆ z = x ⋆ z ⊹ y ⋆ z
 
+/-- Derive `Semiring s` from instances of its axioms. -/
 public protected abbrev Semiring.infer [OpAssoc s.add] [OpComm s.add] [OpAssoc s.mul] [OpLeftDistrib s.mul s.add] [OpRightDistrib s.mul s.add] : Semiring s where
   add_assoc := op_assoc _
   add_comm := op_comm _
@@ -42,6 +45,8 @@ public instance toMulSemigroup : Semigroup (no_index s.toMulSemigroupSig) := Sem
 
 end Semiring
 
+/-- Commutative semirings: semirings where multiplication is commutative. Distributivity from the
+right is enough, since distributivity from the left follows. -/
 public class CommSemiring : Prop where
   protected add_assoc (x y z) : (x ⊹ y) ⊹ z = x ⊹ (y ⊹ z)
   protected add_comm (x y) : x ⊹ y = y ⊹ x
@@ -49,6 +54,7 @@ public class CommSemiring : Prop where
   protected mul_comm (x y) : x ⋆ y = y ⋆ x
   protected mul_right_distrib (x y z) : (x ⊹ y) ⋆ z = x ⋆ z ⊹ y ⋆ z
 
+/-- Derive `CommSemiring s` from instances of its axioms. -/
 public protected abbrev CommSemiring.infer [OpAssoc s.add] [OpComm s.add] [OpAssoc s.mul] [OpComm s.mul] [OpRightDistrib s.mul s.add] : CommSemiring s where
   add_assoc := op_assoc _
   add_comm := op_comm _

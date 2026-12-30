@@ -10,6 +10,7 @@ public import BatteriesAlgebraicTheories.Theories
 
 open Equational
 
+/-- The unital rig signature of the natural numbers. -/
 @[expose] public protected def Nat.sig : UnitalRigSig Nat where
   add := Nat.add
   mul := Nat.mul
@@ -18,9 +19,13 @@ open Equational
 
 namespace Equational.Notation
 
+/-- The numeral `0` of `Nat`, as given by `Nat.sig`. -/
 public scoped instance : OfNat Nat (nat_lit 0) := ⟨Nat.sig.zero⟩
+/-- The numeral `1` of `Nat`, as given by `Nat.sig`. -/
 public scoped instance : OfNat Nat (nat_lit 1) := ⟨Nat.sig.one⟩
+/-- Addition on `Nat`, as given by `Nat.sig`. -/
 public scoped instance : Add Nat := ⟨Nat.sig.add⟩
+/-- Multiplication on `Nat`, as given by `Nat.sig`. -/
 public scoped instance : Mul Nat := ⟨Nat.sig.mul⟩
 
 end Equational.Notation
@@ -35,6 +40,7 @@ public instance Nat.instUnitalCommRig : UnitalCommRig Nat.sig where
   mul_right_distrib := Nat.right_distrib
   mul_right_zero := Nat.mul_zero
 
+/-- The unital ring signature of the integers. -/
 @[expose] public protected def Int.sig : UnitalRingSig Int where
   add := Int.add
   mul := Int.mul
@@ -54,15 +60,22 @@ public instance Int.instUnitalCommRing : UnitalCommRing Int.sig where
 
 namespace Equational.Notation
 
+/-- The numeral `0` of `Int`, as given by `Int.sig`. -/
 public scoped instance : OfNat Int (nat_lit 0) := ⟨Int.sig.zero⟩
+/-- The numeral `1` of `Int`, as given by `Int.sig`. -/
 public scoped instance : OfNat Int (nat_lit 1) := ⟨Int.sig.one⟩
+/-- Negation on `Int`, as given by `Int.sig`. -/
 public scoped instance : Neg Int := ⟨Int.sig.neg⟩
+/-- Addition on `Int`, as given by `Int.sig`. -/
 public scoped instance : Add Int := ⟨Int.sig.add⟩
+/-- Subtraction on `Int`, as given by `Int.sig`. -/
 public scoped instance : Sub Int := ⟨Int.sig.sub⟩
+/-- Multiplication on `Int`, as given by `Int.sig`. -/
 public scoped instance : Mul Int := ⟨Int.sig.mul⟩
 
 end Equational.Notation
 
+/-- The unital ring signature of the rational numbers. -/
 @[expose] public protected def Rat.sig : UnitalRingSig Rat where
   add := Rat.add
   mul := Rat.mul
@@ -82,11 +95,17 @@ public instance Rat.instUnitalCommRing : UnitalCommRing Rat.sig where
 
 namespace Equational.Notation
 
+/-- The numeral `0` of `Rat`, as given by `Rat.sig`. -/
 public scoped instance : OfNat Rat (nat_lit 0) := ⟨Rat.sig.zero⟩
+/-- The numeral `1` of `Rat`, as given by `Rat.sig`. -/
 public scoped instance : OfNat Rat (nat_lit 1) := ⟨Rat.sig.one⟩
+/-- Negation on `Rat`, as given by `Rat.sig`. -/
 public scoped instance : Neg Rat := ⟨Rat.sig.neg⟩
+/-- Addition on `Rat`, as given by `Rat.sig`. -/
 public scoped instance : Add Rat := ⟨Rat.sig.add⟩
+/-- Subtraction on `Rat`, as given by `Rat.sig`. -/
 public scoped instance : Sub Rat := ⟨Rat.sig.sub⟩
+/-- Multiplication on `Rat`, as given by `Rat.sig`. -/
 public scoped instance : Mul Rat := ⟨Rat.sig.mul⟩
 
 end Equational.Notation

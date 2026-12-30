@@ -18,10 +18,13 @@ local infixr:65 " ⊹ " => s.add
 local prefix:100 "∼" => s.neg
 local notation "𝟘" => s.zero
 
+/-- Rings: rigs with negation. One is not required. It follows that zero is absorbing for
+multiplication. -/
 public class Ring : Prop extends Semiring (no_index s.toSemiringSig) where
   protected add_right_id (x) : x ⊹ 𝟘 = x
   protected add_right_inv (x) : x ⊹ ∼x = 𝟘
 
+/-- Derive `Ring s` from instances of its axioms. -/
 public protected abbrev Ring.infer [OpAssoc s.add] [OpComm s.add] [OpRightInv s.add s.neg s.zero] [OpRightId s.add s.zero] [OpAssoc s.mul] [OpLeftDistrib s.mul s.add] [OpRightDistrib s.mul s.add] : Ring s where
   add_assoc := op_assoc _
   add_comm := op_comm _
@@ -43,10 +46,12 @@ public instance toCancelRig : CancelRig (no_index s.toRigSig) := CancelRig.infer
 
 end Ring
 
+/-- Commutative rings: rings where multiplication is commutative. -/
 public class CommRing: Prop extends CommSemiring (no_index s.toSemiringSig) where
   protected add_right_id (x) : x ⊹ 𝟘 = x
   protected add_right_inv (x) : x ⊹ ∼x = 𝟘
 
+/-- Derive `CommRing s` from instances of its axioms. -/
 public protected abbrev CommRing.infer [OpAssoc s.add] [OpComm s.add] [OpRightInv s.add s.neg s.zero] [OpRightId s.add s.zero] [OpAssoc s.mul] [OpComm s.mul] [OpRightDistrib s.mul s.add] : CommRing s where
   add_assoc := op_assoc _
   add_comm := op_comm _

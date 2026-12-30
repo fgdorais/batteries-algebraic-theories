@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+import Batteries.Linter.Misc
 public meta import BatteriesAlgebraicTheories.Reflection.Tactic
 public import Batteries.Data.Nat.Basic
 public import BatteriesAlgebraicTheories.Theories.Group
@@ -156,7 +157,8 @@ public def eval {xs : List α} (a : Expr xs) : α :=
     rw [CommMonoid.Expr.eval_cons_zero]
     rw [Equational.op_assoc s.op]
 
-@[simp] public theorem eval_cons_pos_succ [CommGroup s] {x : α} {xs : List α} (a : Expr xs) (n : Nat) : eval s (Expr.cons (x:=x) (Int.ofNat (n+1)) a) = s.op x (eval s (cons (x:=x) (Int.ofNat n) a)) := by
+@[simp] public theorem eval_cons_pos_succ [CommGroup s] {x : α} {xs : List α} (a : Expr xs) (n : Nat) : eval s (Expr.cons (x:=x) (n+1) a) = s.op x (eval s (cons (x:=x) n a)) := by
+  change eval s (cons (Int.ofNat (n+1)) a) = s.op x (eval s (cons (Int.ofNat n) a))
   simp only [eval, split_cons]
   match a.split with
   | (ap, an) =>
@@ -200,8 +202,8 @@ private theorem eval_mk [CommGroup s] {xs : List α} (a b : CommMonoid.Expr xs) 
       | succ_zero m ih' =>
         rw [CommMonoid.Expr.eval_cons_succ]
         rw [CommMonoid.Expr.eval_cons_zero]
-        rw [subNatNat_succ_zero, eval_cons_pos_succ]
-        rw [←subNatNat_zero_right m, ih']
+        rw [subNatNat_succ_zero, Int.ofNat_eq_natCast, Int.natCast_succ, eval_cons_pos_succ]
+        rw [←Int.ofNat_eq_natCast, ←subNatNat_zero_right m, ih']
         rw [CommMonoid.Expr.eval_cons_zero]
         rw [Equational.op_assoc s.op]
       | succ_succ m n ih' =>
@@ -312,7 +314,7 @@ public instance instId {xs : List α} : Reflect s (no_index s.id) xs where
 
 end Reflect
 
-@[reflect] public theorem reflect {α} (s : GroupSig α) [CommGroup s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
+@[reflect, nolint unusedArguments] public theorem reflect {α} (s : GroupSig α) [CommGroup s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
   intro h
   rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
 
