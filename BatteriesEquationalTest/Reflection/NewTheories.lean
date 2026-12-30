@@ -162,7 +162,7 @@ end Lawless
 instance : Lawless Int.sig := ⟨⟩
 
 example (x y : Int) : x * (y - x) + 0 = x * (y + -x) + 0 := by
-  reflect Int.sig
+  reflect Int.sig using Lawless
 
 /--
 error: `reflect` can't prove
@@ -172,6 +172,6 @@ it is not a law of Lawless for the atoms
 -/
 #guard_msgs in
 example (x y : Int) : x * y + 1 * 0 = y * x + 1 * 0 := by
-  reflect Int.sig
+  reflect Int.sig using Lawless
 
 end Lawless
