@@ -42,7 +42,7 @@ public inductive Raw (R : Type _)
 | zero : Raw R
 /-- `a + X * p` -/
 | cons (a : R) (p : Raw R) : Raw R
-deriving DecidableEq
+deriving @[expose] DecidableEq
 
 namespace Raw
 variable {R : Type _} (s : UnitalRigSig R)
