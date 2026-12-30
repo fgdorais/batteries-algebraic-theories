@@ -25,10 +25,10 @@ end Category
 
 /-! `List` is a functor from types to types. -/
 
-instance : CategoryHom typeSig.{u} typeSig.{u} List fun _ _ => List.map where
-  dop_hom := by intros; funext; simp [typeSig]
+instance : CategoryHom Function.sig.{u} Function.sig.{u} List fun _ _ => List.map where
+  dop_hom := by intros; funext; simp [Function.sig]
   did_hom _ := funext List.map_id
 
 /-- Mapping over lists is a monoid homomorphism from the functions `α → α`. -/
-example (α : Type _) : MonoidHom (typeSig.toMonoidSig α) (typeSig.toMonoidSig (List α)) List.map :=
+example (α : Type _) : MonoidHom (Function.sig.toMonoidSig α) (Function.sig.toMonoidSig (List α)) List.map :=
   inferInstance

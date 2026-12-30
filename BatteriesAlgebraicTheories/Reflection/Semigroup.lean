@@ -35,7 +35,7 @@ public instance instDecidableEq : DecidableEq (Expr xs)
   | isFalse h, _ => isFalse fun | rfl => h rfl
 
 /-- Replace each position by its image. -/
-@[expose] public def map {β : Type _} {ys : List β} (f : Index xs → Index ys) : Expr xs → Expr ys
+@[expose] public def map {β : Type _} {ys : List β} (f : Index.Map xs ys) : Expr xs → Expr ys
 | var i => var (f i)
 | app a i => app (map f a) (f i)
 
@@ -92,19 +92,19 @@ public theorem map_id : ∀ (a : Expr xs), map id a = a
 | var _ => rfl
 | app a i => by simp only [map, map_id a, id]
 
-public theorem map_map (g : Index ys → Index zs) (f : Index xs → Index ys) : ∀ (a : Expr xs), map g (map f a) = map (g ∘ f) a
+public theorem map_map (g : Index.Map ys zs) (f : Index.Map xs ys) : ∀ (a : Expr xs), map g (map f a) = map (g ∘ f) a
 | var _ => rfl
 | app a i => by simp only [map, map_map g f a, Function.comp]
 
-public theorem map_op (f : Index xs → Index ys) : ∀ (a b : Expr xs), map f (op a b) = op (map f a) (map f b)
+public theorem map_op (f : Index.Map xs ys) : ∀ (a b : Expr xs), map f (op a b) = op (map f a) (map f b)
 | _, var _ => rfl
 | a, app b i => by simp only [map, op, map_op f a b]
 
-public instance (f : Index xs → Index ys) : SemigroupHom (sig xs) (sig ys) (map f) where
+public instance (f : Index.Map xs ys) : SemigroupHom (sig xs) (sig ys) (map f) where
   op_hom := map_op f
 
 /-- The free semigroup is a functor on lists. -/
-public instance : CategoryHom (listSig α) typeSig (fun xs => Expr xs) fun _ _ => map where
+public instance : CategoryHom (Index.Map.sig α) Function.sig (fun xs => Expr xs) fun _ _ => map where
   dop_hom _ _ _ g f := funext fun a => (map_map g f a).symm
   did_hom _ := funext map_id
 
