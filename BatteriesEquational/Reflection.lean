@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+import BatteriesEquational.Reflection.AdjoinOne
 public import BatteriesEquational.Reflection.CommGroup
 public import BatteriesEquational.Reflection.CommMonoid
+public import BatteriesEquational.Reflection.CommRig
 public import BatteriesEquational.Reflection.CommSemigroup
 public import BatteriesEquational.Reflection.Group
 public import BatteriesEquational.Reflection.Monoid
