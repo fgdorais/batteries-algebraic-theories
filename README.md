@@ -1,4 +1,4 @@
-# Batteries Algebraic Theories
+# Batteries Equational
 
 Algebraic theories for Lean 4, as a Batteries cell: signatures, laws, homomorphisms, and decision
 procedures by reflection into free models.
@@ -8,22 +8,22 @@ identity and an inverse. A *theory* is a class of propositions about a signature
 `Group s`. A type can therefore carry any number of structures, and the additive and multiplicative
 parts of a ring are covered by the same theorems.
 
-- `BatteriesAlgebraicTheories.Signatures` defines the signatures, from semigroups to unital rings,
+- `BatteriesEquational.Signatures` defines the signatures, from semigroups to unital rings,
   and from semicategories to groupoids. Unification hints relate a signature to its parts, such as
   a `RingSig` to its additive `GroupSig`.
-- `BatteriesAlgebraicTheories.Identities` defines a class for each law, such as `OpAssoc` and
+- `BatteriesEquational.Identities` defines a class for each law, such as `OpAssoc` and
   `OpLeftDistrib`, so that a law can be used by name in any theory that has it.
-- `BatteriesAlgebraicTheories.Theories` defines the theories: semigroups, monoids, groups,
+- `BatteriesEquational.Theories` defines the theories: semigroups, monoids, groups,
   semirings, rigs and rings, with their unital, commutative and cancellative variants, and
   semicategories, categories and groupoids. Each class asks for few axioms and derives the other
   laws. The `infer` function of a theory builds an instance from the laws that are already known.
-- `BatteriesAlgebraicTheories.Morphisms` defines the homomorphisms between models, including functors
+- `BatteriesEquational.Morphisms` defines the homomorphisms between models, including functors
   between categories.
-- `BatteriesAlgebraicTheories.Categories` defines the categories of types and of lists. A map between
+- `BatteriesEquational.Categories` defines the categories of types and of lists. A map between
   lists is a function between their positions.
-- `BatteriesAlgebraicTheories.Instances` provides the usual structures on `Nat`, `Int` and `Rat`,
+- `BatteriesEquational.Instances` provides the usual structures on `Nat`, `Int` and `Rat`,
   as `Nat.sig`, `Int.sig` and `Rat.sig`.
-- `BatteriesAlgebraicTheories.Reflection` decides equations in semigroups, monoids, commutative
+- `BatteriesEquational.Reflection` decides equations in semigroups, monoids, commutative
   monoids, groups and commutative groups. Both sides are interpreted as normal forms over a list of
   atoms, which are themselves a model of the theory, and the normal forms are compared by `rfl`.
   After `open Equational`, the `reflect` tactic finds the atoms and does the same for any of
@@ -34,7 +34,7 @@ parts of a ring are covered by the same theorems.
 Declarations are in the `Equational` namespace.
 
 ```lean
-import BatteriesAlgebraicTheories
+import BatteriesEquational
 
 open Equational
 
@@ -56,8 +56,8 @@ Add the cell to your `lakefile.toml`:
 
 ```toml
 [[require]]
-name = "batteries-algebraic-theories"
-git = "https://github.com/fgdorais/batteries-algebraic-theories"
+name = "batteries-equational"
+git = "https://github.com/fgdorais/batteries-equational"
 rev = "main"
 ```
 
