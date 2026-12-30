@@ -64,6 +64,7 @@ meta def fieldForms (s : Expr) (field : Name) : MetaM (List Expr) := do
   let e' ← unfoldField e
   return if e == e' then [e] else [e, e']
 
+section Read
 variable (c : Context)
 
 /-- Find `x` and `y` such that `e` is one of the operations applied to `x` and `y`. -/
@@ -113,6 +114,8 @@ meta partial def read (e : Expr) : StateRefT (Array Expr) MetaM Tree := withIncR
     if ← withReducibleAndInstances <| isDefEq atoms[i] e then return .atom i
   set (atoms.push e)
   return .atom atoms.size
+
+end Read
 
 /-- Prove `a = b` by reflection in the strongest theory that `s` is known to satisfy. -/
 meta def prove (s a b : Expr) : MetaM Expr := do

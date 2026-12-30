@@ -8,6 +8,8 @@ import BatteriesAlgebraicTheories.Instances
 import BatteriesAlgebraicTheories.Reflection.Tactic
 
 open Algebra
+
+section Tactic
 variable {α : Type _} (a b c d : α)
 
 example (s : SemigroupSig α) [Semigroup s] : s.op (s.op a b) (s.op c d) = s.op a (s.op (s.op b c) d) := by
@@ -77,7 +79,7 @@ end
 
 /-! A longer equation, beyond the default limits of instance search. -/
 
-section
+section Long
 variable (s : GroupSig α) [CommGroup s]
 
 local infixl:70 " ⋆ " => s.op
@@ -88,7 +90,7 @@ example :
     ((d ⋆ d ⋆ d ⋆ d ⋆ d ⋆ d ⋆ d ⋆ d) ⋆ (c ⋆ c ⋆ c ⋆ c ⋆ c ⋆ c ⋆ c ⋆ c)) := by
   reflect s
 
-end
+end Long
 
 /-! Equations that are not laws are rejected. -/
 
@@ -121,3 +123,5 @@ has type
 #guard_msgs in
 example (s : UnitalRingSig α) [UnitalCommRing s] : s.add a b = s.add b a := by
   reflect s
+
+end Tactic
