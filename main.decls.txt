@@ -1470,12 +1470,88 @@ Equational.SemiringSig.recOn
 Equational.SemiringSig.toAddSemigroupSig
 Equational.SemiringSig.toMulSemigroupSig
 Equational.UnitalCommRig
+Equational.UnitalCommRig.Expr
+Equational.UnitalCommRig.Expr.add
+Equational.UnitalCommRig.Expr.equiv
+Equational.UnitalCommRig.Expr.eval	16442696178294529470
+Equational.UnitalCommRig.Expr.evalAt	17179015876030799224
+Equational.UnitalCommRig.Expr.evalAt_add	2586610613248488404
+Equational.UnitalCommRig.Expr.evalAt_lift	9615833529075679963
+Equational.UnitalCommRig.Expr.evalAt_map	2948613614523501428
+Equational.UnitalCommRig.Expr.evalAt_mul	2247924250316927380
+Equational.UnitalCommRig.Expr.evalAt_one	72773503312412687
+Equational.UnitalCommRig.Expr.evalAt_sig_var	2776144716963950426
+Equational.UnitalCommRig.Expr.evalAt_var	16882883235894013767
+Equational.UnitalCommRig.Expr.evalAt_zero	14298589106055818273
+Equational.UnitalCommRig.Expr.eval_add	14883791884753640291
+Equational.UnitalCommRig.Expr.eval_eq_evalAt	2558093791856454226
+Equational.UnitalCommRig.Expr.eval_lift	10706554897753412334
+Equational.UnitalCommRig.Expr.eval_map	15260910284321633877
+Equational.UnitalCommRig.Expr.eval_mul	5100233019827123297
+Equational.UnitalCommRig.Expr.eval_one	11085535473672601155
+Equational.UnitalCommRig.Expr.eval_var	15063017798814679080
+Equational.UnitalCommRig.Expr.eval_zero	2122599857444814214
+Equational.UnitalCommRig.Expr.hom_eq_evalAt	9763185417174715249
+Equational.UnitalCommRig.Expr.hom_evalAt	16113322476529580683
+Equational.UnitalCommRig.Expr.instCancelUnitalCommRigSig	11810419822197679309
+Equational.UnitalCommRig.Expr.instCategoryHomListMapForallSigSigMap	14041118871528930863
+Equational.UnitalCommRig.Expr.instDecidableEq
+Equational.UnitalCommRig.Expr.instSig	13496844607946550662
+Equational.UnitalCommRig.Expr.instUnitalRigHomConsSigLift	13044851702693933845
+Equational.UnitalCommRig.Expr.instUnitalRigHomSigEvalAt	16680993744765306318
+Equational.UnitalCommRig.Expr.instUnitalRigHomSigInvFunMapEquiv	6281269305725225555
+Equational.UnitalCommRig.Expr.instUnitalRigHomSigMap	17739605520272927839
+Equational.UnitalCommRig.Expr.instUnitalRigHomSigToFunMapEquiv	9314280624768406919
+Equational.UnitalCommRig.Expr.lift
+Equational.UnitalCommRig.Expr.lift_eq_map	18289967037708630996
+Equational.UnitalCommRig.Expr.map
+Equational.UnitalCommRig.Expr.mapEquiv
+Equational.UnitalCommRig.Expr.map_add	9733684929525239067
+Equational.UnitalCommRig.Expr.map_id	13341313576739045004
+Equational.UnitalCommRig.Expr.map_map	1855724585243813520
+Equational.UnitalCommRig.Expr.map_mul	4502752814361731548
+Equational.UnitalCommRig.Expr.map_var	5646589806057694808
+Equational.UnitalCommRig.Expr.mul
+Equational.UnitalCommRig.Expr.one
+Equational.UnitalCommRig.Expr.sig
+Equational.UnitalCommRig.Expr.var
+Equational.UnitalCommRig.Expr.zero
+Equational.UnitalCommRig.Reflect
+Equational.UnitalCommRig.Reflect.Var
+Equational.UnitalCommRig.Reflect.Var.casesOn
+Equational.UnitalCommRig.Reflect.Var.ctorIdx
+Equational.UnitalCommRig.Reflect.Var.mk
+Equational.UnitalCommRig.Reflect.Var.mk.noConfusion
+Equational.UnitalCommRig.Reflect.Var.noConfusion
+Equational.UnitalCommRig.Reflect.Var.noConfusionType
+Equational.UnitalCommRig.Reflect.Var.rec
+Equational.UnitalCommRig.Reflect.Var.recOn
+Equational.UnitalCommRig.Reflect.Var.toReflect
+Equational.UnitalCommRig.Reflect.casesOn
+Equational.UnitalCommRig.Reflect.ctorIdx
+Equational.UnitalCommRig.Reflect.eq	1141586817959201896
+Equational.UnitalCommRig.Reflect.eval_eq	1141586817959201896
+Equational.UnitalCommRig.Reflect.expr
+Equational.UnitalCommRig.Reflect.instAdd
+Equational.UnitalCommRig.Reflect.instMul
+Equational.UnitalCommRig.Reflect.instOne
+Equational.UnitalCommRig.Reflect.instVarLift
+Equational.UnitalCommRig.Reflect.instVarSelf
+Equational.UnitalCommRig.Reflect.instZero
+Equational.UnitalCommRig.Reflect.mk
+Equational.UnitalCommRig.Reflect.mk.noConfusion
+Equational.UnitalCommRig.Reflect.noConfusion
+Equational.UnitalCommRig.Reflect.noConfusionType
+Equational.UnitalCommRig.Reflect.rec
+Equational.UnitalCommRig.Reflect.recOn
 Equational.UnitalCommRig.casesOn
 Equational.UnitalCommRig.infer
 Equational.UnitalCommRig.mk
 Equational.UnitalCommRig.mul_right_id	9033590791946229178
 Equational.UnitalCommRig.rec
 Equational.UnitalCommRig.recOn
+Equational.UnitalCommRig.reflect	10634607308257495761
+Equational.UnitalCommRig.tacticUnital_comm_rig_	2580921258152825194
 Equational.UnitalCommRig.toCommRig	7519711181877779433
 Equational.UnitalCommRig.toUnitalCommSemiring	10674388172662623105
 Equational.UnitalCommRig.toUnitalRig	9216728519230298023
