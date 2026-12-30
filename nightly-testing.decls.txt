@@ -245,16 +245,44 @@ Equational.CommMonoid.Expr.cons.sizeOf_spec	14157744069013057768
 Equational.CommMonoid.Expr.ctorElim
 Equational.CommMonoid.Expr.ctorElimType
 Equational.CommMonoid.Expr.ctorIdx
+Equational.CommMonoid.Expr.equiv
 Equational.CommMonoid.Expr.eval	16648610906638148894
+Equational.CommMonoid.Expr.evalAt	14774281786148533801
+Equational.CommMonoid.Expr.evalAt_cons_succ	8184793744737566706
+Equational.CommMonoid.Expr.evalAt_cons_zero	16963318575031216107
+Equational.CommMonoid.Expr.evalAt_id	15291082652073089637
+Equational.CommMonoid.Expr.evalAt_map	6205484805325259412
+Equational.CommMonoid.Expr.evalAt_nil	14915535403648569844
+Equational.CommMonoid.Expr.evalAt_op	5175671825910886448
+Equational.CommMonoid.Expr.evalAt_sig_var	3365531805784492972
+Equational.CommMonoid.Expr.evalAt_var	17330597166452190547
 Equational.CommMonoid.Expr.eval_cons_succ	16779044067117189608
 Equational.CommMonoid.Expr.eval_cons_zero	7690411466959897045
+Equational.CommMonoid.Expr.eval_eq_evalAt	17161646706497623074
 Equational.CommMonoid.Expr.eval_id	9257089120062394767
 Equational.CommMonoid.Expr.eval_lift	266597508904054330
+Equational.CommMonoid.Expr.eval_map	12831236088281979732
 Equational.CommMonoid.Expr.eval_op	4244593912694911845
+Equational.CommMonoid.Expr.eval_var	10109161383268846592
+Equational.CommMonoid.Expr.hom_eq_evalAt	2731478251506716187
+Equational.CommMonoid.Expr.hom_evalAt	4815918799267921432
 Equational.CommMonoid.Expr.id
+Equational.CommMonoid.Expr.instCategoryHomListMapForallSigSigMap	11007955495975060465
 Equational.CommMonoid.Expr.instDecidableEq
+Equational.CommMonoid.Expr.instMonoidHomConsSigLift	8259656287826064770
+Equational.CommMonoid.Expr.instMonoidHomSigEvalAt	15888987182260635547
+Equational.CommMonoid.Expr.instMonoidHomSigInvFunMapEquiv	6534629468007637114
+Equational.CommMonoid.Expr.instMonoidHomSigMap	16230886171016374537
+Equational.CommMonoid.Expr.instMonoidHomSigToFunMapEquiv	1418523518877990916
 Equational.CommMonoid.Expr.instSig	1036692887548005148
 Equational.CommMonoid.Expr.lift
+Equational.CommMonoid.Expr.lift_eq_map	16377232776965308600
+Equational.CommMonoid.Expr.map
+Equational.CommMonoid.Expr.mapEquiv
+Equational.CommMonoid.Expr.map_id	18133928959584117836
+Equational.CommMonoid.Expr.map_map	1912632051144061018
+Equational.CommMonoid.Expr.map_op	8814046504325849939
+Equational.CommMonoid.Expr.map_var	3229497668080425322
 Equational.CommMonoid.Expr.nil
 Equational.CommMonoid.Expr.nil.elim
 Equational.CommMonoid.Expr.nil.sizeOf_spec	16130572696545396964
@@ -267,6 +295,7 @@ Equational.CommMonoid.Expr.op_right_id	14303625823987674822
 Equational.CommMonoid.Expr.rec
 Equational.CommMonoid.Expr.recOn
 Equational.CommMonoid.Expr.sig
+Equational.CommMonoid.Expr.var
 Equational.CommMonoid.Reflect
 Equational.CommMonoid.Reflect.Var
 Equational.CommMonoid.Reflect.Var.casesOn
