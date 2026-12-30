@@ -165,7 +165,7 @@ Equational.CommGroup.Expr.ctorIdx
 Equational.CommGroup.Expr.eval	15205793270004115397
 Equational.CommGroup.Expr.eval_cons_neg_succ	11632045899007843849
 Equational.CommGroup.Expr.eval_cons_one	5789633125087440034
-Equational.CommGroup.Expr.eval_cons_pos_succ	8377720172999795055
+Equational.CommGroup.Expr.eval_cons_pos_succ	5908146381206054746
 Equational.CommGroup.Expr.eval_cons_zero	10103170937956295420
 Equational.CommGroup.Expr.eval_id	14607896451160989809
 Equational.CommGroup.Expr.eval_inv	12447286387513486040
@@ -459,7 +459,7 @@ Equational.Group.Expr.eq	14653741373589223137
 Equational.Group.Expr.eval	482313221969754042
 Equational.Group.Expr.eval_id	3071046652408693124
 Equational.Group.Expr.eval_inv	33596601259317634
-Equational.Group.Expr.eval_lift	12553705095870527076
+Equational.Group.Expr.eval_lift	16715799827381824041
 Equational.Group.Expr.eval_op	14390646079725416911
 Equational.Group.Expr.eval_var	18078003655139699431
 Equational.Group.Expr.id
@@ -521,7 +521,7 @@ Equational.Group.Word.ctorElimType
 Equational.Group.Word.ctorIdx
 Equational.Group.Word.eval	3372071163033042790
 Equational.Group.Word.eval_id	7473041451418127680
-Equational.Group.Word.eval_lift	10449147838790068841
+Equational.Group.Word.eval_lift	10240392106046870924
 Equational.Group.Word.eval_neg	6631471449856702139
 Equational.Group.Word.eval_pos	10573845438868540636
 Equational.Group.Word.eval_raux	8034347579255354891
