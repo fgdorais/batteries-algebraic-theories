@@ -36,7 +36,6 @@
  ["docBlame", "Equational.Group.Expr.word"],
  ["docBlame", "Equational.Group.Reflect.Var"],
  ["docBlame", "Equational.Group.Reflect.expr"],
- ["docBlame", "Equational.Group.Word.eval"],
  ["docBlame", "Equational.Group.Word.isReduced"],
  ["docBlame", "Equational.Group.Word.lift"],
  ["docBlame", "Equational.Group.Word.raux"],
