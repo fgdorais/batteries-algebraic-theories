@@ -10,7 +10,7 @@ public import BatteriesAlgebraicTheories.Theories.Semiring
 public import BatteriesAlgebraicTheories.Theories.Rig
 public import BatteriesAlgebraicTheories.Theories.UnitalSemiring
 
-namespace Algebra
+namespace Equational
 variable {α} (s : UnitalRigSig α)
 
 local infixr:65 " ⊹ " => s.add
@@ -97,4 +97,4 @@ public instance toCancelUnitalRig : CancelUnitalRig s := CancelUnitalRig.infer _
 
 end CancelUnitalCommRig
 
-end Algebra
+end Equational

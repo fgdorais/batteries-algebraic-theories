@@ -7,7 +7,7 @@ module
 import BatteriesAlgebraicTheories.Instances
 import BatteriesAlgebraicTheories.Reflection.CommMonoid
 
-open Algebra
+open Equational
 
 section CommMonoid
 variable {α : Type _} (s : MonoidSig α) [CommMonoid s] (a b c d : α)

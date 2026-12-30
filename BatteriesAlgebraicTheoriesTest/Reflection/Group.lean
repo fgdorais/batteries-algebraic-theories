@@ -7,7 +7,7 @@ module
 import BatteriesAlgebraicTheories.Instances
 import BatteriesAlgebraicTheories.Reflection.Group
 
-open Algebra
+open Equational
 
 section Group
 variable {α : Type _} (s : GroupSig α) [Group s] (a b c d : α)

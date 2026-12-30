@@ -7,7 +7,7 @@ module
 import BatteriesAlgebraicTheories.Instances
 import BatteriesAlgebraicTheories.Reflection
 
-open Algebra
+open Equational
 
 section Tactic
 variable {α : Type _} (a b c d : α)

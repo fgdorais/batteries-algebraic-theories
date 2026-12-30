@@ -9,7 +9,7 @@ import BatteriesAlgebraicTheories.Theories
 
 /-! Each implication between theories should be found by instance search. -/
 
-open Algebra
+open Equational
 
 section Semigroup
 variable {α : Type _} (s : SemigroupSig α)

@@ -6,7 +6,7 @@ module
 
 public import BatteriesAlgebraicTheories.Theories.Basic
 
-namespace Algebra
+namespace Equational
 variable {α} {β : α → α → Sort _}
 
 public class Semicategory (s : SemicategorySig β) : Prop where
@@ -39,4 +39,4 @@ public instance : DOpRightCancel (no_index s.op) := ⟨CancelSemicategory.dop_ri
 
 end CancelSemicategory
 
-end Algebra
+end Equational

@@ -6,7 +6,7 @@ module
 
 public import BatteriesAlgebraicTheories.Signatures
 
-namespace Algebra
+namespace Equational
 
 public class SemigroupHom (s : SemigroupSig α) (t : SemigroupSig β) (h : α → β) : Prop where
   op_hom (x y) : h (s.op x y) = t.op (h x) (h y)
@@ -81,4 +81,4 @@ public instance CategoryHom.toMonoidHom (s : CategorySig β) (t : CategorySig β
 
 end Category
 
-end Algebra
+end Equational
