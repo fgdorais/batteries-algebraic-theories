@@ -1,5 +1,6 @@
 name = "batteries-algebraic-theories"
 defaultTargets = ["BatteriesAlgebraicTheories", "BatteriesAlgebraicTheoriesTest"]
+testDriver = "BatteriesAlgebraicTheoriesTest"
 
 [[lean_lib]]
 name = "BatteriesAlgebraicTheories"
