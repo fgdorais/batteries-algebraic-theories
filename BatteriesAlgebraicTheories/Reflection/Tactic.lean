@@ -251,6 +251,8 @@ end Algebra.Reflection
 
 public meta section
 
+namespace Algebra
+
 /-- `reflect s` proves an equation that follows from the laws of the signature `s`. It works for every
 theory with a theorem marked `@[reflect]`, and it uses the strongest ones that `s` is known to satisfy.
 
@@ -258,8 +260,10 @@ Both sides are interpreted as normal forms over their atoms, the subterms that a
 the operations of `s`. If the normal forms are models of the theory, then the tactic is complete: it
 only fails if the equation is not a law of the theory.
 
-`reflect s using T` uses the theory `T`. -/
-syntax (name := reflectTac) "reflect " term (" using " ident)? : tactic
+`reflect s using T` uses the theory `T`.
+
+The tactic is available after `open Algebra`. -/
+scoped syntax (name := reflectTac) "reflect " term (" using " ident)? : tactic
 
 elab_rules : tactic
 | `(tactic| reflect $s $[using $thy]?) => withMainContext do
@@ -270,6 +274,8 @@ elab_rules : tactic
   if a.hasExprMVar || b.hasExprMVar || s.hasExprMVar then
     throwError "`reflect` can't be used while the equation or the signature has unknown parts"
   let using? ← thy.mapM fun thy => realizeGlobalConstNoOverloadWithInfo thy
-  goal.assign (← Algebra.Reflection.prove s a b using?)
+  goal.assign (← Reflection.prove s a b using?)
+
+end Algebra
 
 end

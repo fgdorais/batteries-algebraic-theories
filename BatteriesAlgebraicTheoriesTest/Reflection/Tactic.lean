@@ -122,9 +122,16 @@ error: `reflect` knows no theory for signatures of type
 example (s : UnitalRingSig α) [UnitalCommRing s] : s.add a b = s.add b a := by
   reflect s
 
-/-! A theory can be chosen, and a tactic for one theory is a macro. -/
+/-! A theory can be chosen, and a tactic for one theory is a macro, which can be scoped as well. -/
 
-macro "group " s:term : tactic => `(tactic| reflect $s using Group)
+namespace Example
+
+scoped macro "group " s:term : tactic => `(tactic| reflect $s using Group)
+
+end Example
+
+section Scoped
+open Example
 
 example (s : GroupSig α) [CommGroup s] : s.op (s.op a b) (s.inv b) = a := by
   group s
@@ -138,6 +145,8 @@ it is not a law of Group for the atoms
 #guard_msgs in
 example (s : GroupSig α) [CommGroup s] : s.op a b = s.op b a := by
   group s
+
+end Scoped
 
 /--
 error: Semigroup is not a theory marked with `@[reflect]` for signatures of type

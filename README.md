@@ -24,8 +24,8 @@ parts of a ring are covered by the same theorems.
 - `BatteriesAlgebraicTheories.Reflection` decides equations in semigroups, monoids, commutative
   monoids, groups and commutative groups. Both sides are interpreted as normal forms over a list of
   atoms, which are themselves a model of the theory, and the normal forms are compared by `rfl`.
-  The `reflect` tactic finds the atoms and does the same for any of these theories, and for new ones
-  marked with `@[reflect]`.
+  After `open Algebra`, the `reflect` tactic finds the atoms and does the same for any of
+  these theories, and for new ones marked with `@[reflect]`.
 
 Declarations are in the `Algebra` namespace.
 
