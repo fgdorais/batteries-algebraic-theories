@@ -864,6 +864,80 @@ Equational.Index.tail.sizeOf_spec	6198726820328523741
 Equational.Index.val
 Equational.Index.val_head	8273389935382882965
 Equational.Index.val_tail	14507404776977769648
+Equational.Internal.MPoly
+Equational.Internal.MPoly.const
+Equational.Internal.MPoly.instDecidableEq
+Equational.Internal.MPoly.lift
+Equational.Internal.MPoly.model
+Equational.Internal.MPoly.sig
+Equational.Internal.MPoly.var
+Equational.Internal.Model
+Equational.Internal.Model.carrier
+Equational.Internal.Model.casesOn
+Equational.Internal.Model.ctorIdx
+Equational.Internal.Model.dec
+Equational.Internal.Model.mk
+Equational.Internal.Model.mk.inj	828189297149849523
+Equational.Internal.Model.mk.injEq	10377437774348301956
+Equational.Internal.Model.mk.noConfusion
+Equational.Internal.Model.mk.sizeOf_spec	14284013010372198943
+Equational.Internal.Model.noConfusion
+Equational.Internal.Model.noConfusionType
+Equational.Internal.Model.rec
+Equational.Internal.Model.recOn
+Equational.Internal.Model.sig
+Equational.Internal.Poly
+Equational.Internal.Poly.C
+Equational.Internal.Poly.X
+Equational.Internal.Poly.add
+Equational.Internal.Poly.casesOn
+Equational.Internal.Poly.ctorIdx
+Equational.Internal.Poly.eq	4725184043322096930
+Equational.Internal.Poly.instDecidableEq
+Equational.Internal.Poly.mk
+Equational.Internal.Poly.mk.inj	14857842958793583932
+Equational.Internal.Poly.mk.injEq	3901862738150148725
+Equational.Internal.Poly.mk.noConfusion
+Equational.Internal.Poly.mk.sizeOf_spec	14707937040700503924
+Equational.Internal.Poly.mul
+Equational.Internal.Poly.noConfusion
+Equational.Internal.Poly.noConfusionType
+Equational.Internal.Poly.raw
+Equational.Internal.Poly.rec
+Equational.Internal.Poly.recOn
+Equational.Internal.Poly.red	11002559974870584492
+Equational.Internal.Poly.scons
+Equational.Internal.Poly.sig
+Equational.Internal.Poly.zero
+Equational.Internal.Raw
+Equational.Internal.Raw.Red
+Equational.Internal.Raw.add
+Equational.Internal.Raw.below
+Equational.Internal.Raw.brecOn
+Equational.Internal.Raw.brecOn.eq	15900021727344512319
+Equational.Internal.Raw.brecOn.go
+Equational.Internal.Raw.casesOn
+Equational.Internal.Raw.cons
+Equational.Internal.Raw.cons.elim
+Equational.Internal.Raw.cons.inj	2129291382554670139
+Equational.Internal.Raw.cons.injEq	10974813790060406605
+Equational.Internal.Raw.cons.noConfusion
+Equational.Internal.Raw.cons.sizeOf_spec	17396609235033771486
+Equational.Internal.Raw.ctorElim
+Equational.Internal.Raw.ctorElimType
+Equational.Internal.Raw.ctorIdx
+Equational.Internal.Raw.map
+Equational.Internal.Raw.mul
+Equational.Internal.Raw.noConfusion
+Equational.Internal.Raw.noConfusionType
+Equational.Internal.Raw.rec
+Equational.Internal.Raw.recOn
+Equational.Internal.Raw.scons
+Equational.Internal.Raw.zero
+Equational.Internal.Raw.zero.elim
+Equational.Internal.Raw.zero.sizeOf_spec	136418532605118800
+Equational.Internal.instDecidableEqRaw
+Equational.Internal.instDecidableEqRaw.decEq
 Equational.InvHom
 Equational.InvHom.casesOn
 Equational.InvHom.inv_hom	1837542813039787985
