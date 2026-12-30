@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/batteries-equational",
  "branch": "main",
- "sha": "03d95eadd1227c34c1598a5eef5917237a01bd36",
- "run": "https://github.com/fgdorais/batteries-equational/actions/runs/52669292430",
- "time": "2026-12-30T03:15:36+00:00",
+ "sha": "d80ebbf7fca1e84be7468ebfd0812c06707bea82",
+ "run": "https://github.com/fgdorais/batteries-equational/actions/runs/52673123093",
+ "time": "2026-12-30T03:43:39+00:00",
  "toolchain": "leanprover/lean4:v4.38.0-rc2",
  "packages": [
   {
@@ -57,8 +57,8 @@
   "BatteriesEquationalTest.Reflection.Tactic"
  ],
  "declarations": {
-  "count": 1828,
-  "sha256": "abebadfc8a6bb6a46a2687602726db44907dd0db516939729caa7122c3203dff",
+  "count": 1847,
+  "sha256": "b40927ae481f18f40574cf63fd3ef153b1d51926f1da977153cc8addb598397b",
   "file": "main.decls.txt"
  }
 }
