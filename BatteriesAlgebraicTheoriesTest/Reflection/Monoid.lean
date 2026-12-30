@@ -8,6 +8,8 @@ import BatteriesAlgebraicTheories.Instances
 import BatteriesAlgebraicTheories.Reflection.Monoid
 
 open Algebra
+
+section Monoid
 variable {α : Type _} (s : MonoidSig α) [Monoid s] (a b c d : α)
 
 local infix:70 " ⋆ " => s.op
@@ -15,6 +17,8 @@ local notation "e" => s.id
 
 example : (a ⋆ b) ⋆ (c ⋆ (e ⋆ d)) = (a ⋆ e) ⋆ ((b ⋆ c) ⋆ d) :=
   Monoid.reflect s [a,b,c,d] rfl
+
+end Monoid
 
 open Notation in
 example (x y z : Nat) : x + (y + z) + 1 = (x + (0 + y)) + z + 1 :=

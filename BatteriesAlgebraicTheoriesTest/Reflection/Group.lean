@@ -8,6 +8,8 @@ import BatteriesAlgebraicTheories.Instances
 import BatteriesAlgebraicTheories.Reflection.Group
 
 open Algebra
+
+section Group
 variable {α : Type _} (s : GroupSig α) [Group s] (a b c d : α)
 
 local infixr:70 " ⋆ " => s.op
@@ -16,6 +18,8 @@ local notation "e" => s.id
 
 example : (a ⋆ b)⁻¹ ⋆ (c ⋆ d⁻¹) = e ⋆ b⁻¹ ⋆ ((a⁻¹ ⋆ e ⋆ c) ⋆ d⁻¹) :=
   Group.reflect s [a,b,c,d] rfl
+
+end Group
 
 open Notation in
 example (x y z : Int) : x + (-y + z) + -1 = (x - (0 + y)) + z - 1 :=
