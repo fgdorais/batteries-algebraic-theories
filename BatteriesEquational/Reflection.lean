@@ -12,3 +12,4 @@ public import BatteriesEquational.Reflection.Monoid
 import BatteriesEquational.Reflection.Polynomial
 public import BatteriesEquational.Reflection.Semigroup
 public import BatteriesEquational.Reflection.Tactic
+public import BatteriesEquational.Reflection.UnitalCommRig
