@@ -100,6 +100,47 @@ public protected theorem op_assoc : ∀ (a b c : Expr xs), op (op a b) c = op a 
 public instance : Semigroup (Expr.sig xs) where
   op_assoc := Expr.op_assoc xs
 
+/-- The length of a product of generators. -/
+private def length {xs : List α} : Expr xs → Nat
+| var _ => 1
+| app a _ => length a + 1
+
+private theorem length_pos {xs : List α} : ∀ (a : Expr xs), 0 < length a
+| var _ => Nat.one_pos
+| app _ _ => Nat.succ_pos _
+
+private theorem length_op {xs : List α} (a : Expr xs) : ∀ (b : Expr xs), length (op a b) = length a + length b
+| var _ => rfl
+| app b _ => congrArg (· + 1) (length_op a b)
+
+/-- The free semigroup has no right identity, not even for one element. -/
+public theorem op_ne_left {xs : List α} (a b : Expr xs) : op a b ≠ a := fun h => by
+  have := congrArg length h
+  have := length_pos b
+  rw [length_op] at *
+  omega
+
+/-- The free semigroup has no left identity, not even for one element. -/
+public theorem op_ne_right {xs : List α} (a b : Expr xs) : op a b ≠ b := fun h => by
+  have := congrArg length h
+  have := length_pos a
+  rw [length_op] at *
+  omega
+
+public protected theorem op_left_cancel {xs : List α} (a : Expr xs) : ∀ {b c : Expr xs}, op a b = op a c → b = c
+| var _, var _, h => by injection h with _ h; rw [h]
+| var _, app c _, h => by injection h with h; exact absurd h.symm (op_ne_left a c)
+| app b _, var _, h => by injection h with h; exact absurd h (op_ne_left a b)
+| app _ _, app _ _, h => by injection h with h h'; rw [Expr.op_left_cancel a h, h']
+
+public protected theorem op_right_cancel {xs : List α} : ∀ (a : Expr xs) {b c : Expr xs}, op b a = op c a → b = c
+| var _, _, _, h => by injection h
+| app a _, _, _, h => by injection h with h; exact Expr.op_right_cancel a h
+
+public instance : CancelSemigroup (Expr.sig xs) where
+  op_left_cancel := Expr.op_left_cancel
+  op_right_cancel := Expr.op_right_cancel
+
 end Completeness
 
 section Universal

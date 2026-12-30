@@ -112,6 +112,9 @@ public instance : CommSemigroup (sig xs) where
 public instance : SemigroupHom (sig xs) (CommMonoid.Expr.sig xs).toSemigroupSig val where
   op_hom _ _ := rfl
 
+public instance : CancelCommSemigroup (sig xs) where
+  op_right_cancel a _ _ h := Expr.eq (CommMonoid.Expr.op_right_cancel a.val (congrArg val h))
+
 end Completeness
 
 section EvalAt

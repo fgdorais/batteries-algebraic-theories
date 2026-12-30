@@ -118,6 +118,24 @@ public instance : Monoid (Expr.sig xs) where
   | Expr.ofSemigroup _ => rfl
   | Expr.id => rfl
 
+public protected theorem op_left_cancel {xs : List α} : ∀ (a : Expr xs) {b c : Expr xs}, op a b = op a c → b = c
+| id, _, _, h => h
+| ofSemigroup _, id, id, _ => rfl
+| ofSemigroup a, id, ofSemigroup c, h => by injection h with h; exact absurd h.symm (Semigroup.Expr.op_ne_left a c)
+| ofSemigroup a, ofSemigroup b, id, h => by injection h with h; exact absurd h (Semigroup.Expr.op_ne_left a b)
+| ofSemigroup a, ofSemigroup _, ofSemigroup _, h => by injection h with h; rw [Semigroup.Expr.op_left_cancel a h]
+
+public protected theorem op_right_cancel {xs : List α} : ∀ (a : Expr xs) {b c : Expr xs}, op b a = op c a → b = c
+| id, b, c, h => by cases b <;> cases c <;> exact h
+| ofSemigroup _, id, id, _ => rfl
+| ofSemigroup a, id, ofSemigroup c, h => by injection h with h; exact absurd h.symm (Semigroup.Expr.op_ne_right c a)
+| ofSemigroup a, ofSemigroup b, id, h => by injection h with h; exact absurd h (Semigroup.Expr.op_ne_right b a)
+| ofSemigroup a, ofSemigroup _, ofSemigroup _, h => by injection h with h; rw [Semigroup.Expr.op_right_cancel a h]
+
+public instance : CancelMonoid (Expr.sig xs) where
+  op_left_cancel := Expr.op_left_cancel
+  op_right_cancel := Expr.op_right_cancel
+
 end Completeness
 
 section Universal
