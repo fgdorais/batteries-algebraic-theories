@@ -21,3 +21,4 @@ public import BatteriesEquational.Reflection.Tactic
 public import BatteriesEquational.Reflection.UnitalCommRig
 public import BatteriesEquational.Reflection.UnitalCommRing
 public import BatteriesEquational.Reflection.UnitalCommSemiring
+public import BatteriesEquational.Reflection.UnitalRig
