@@ -2186,6 +2186,84 @@ Equational.UnitalRigSig.toMulMonoidSig
 Equational.UnitalRigSig.toRigSig
 Equational.UnitalRigSig.toUnitalSemiringSig
 Equational.UnitalRing
+Equational.UnitalRing.Expr
+Equational.UnitalRing.Expr.add
+Equational.UnitalRing.Expr.equiv
+Equational.UnitalRing.Expr.eval	10020874970603662323
+Equational.UnitalRing.Expr.evalAt	12163047108064781045
+Equational.UnitalRing.Expr.evalAt_add	12338454169319073099
+Equational.UnitalRing.Expr.evalAt_lift	1793794193590106429
+Equational.UnitalRing.Expr.evalAt_map	7152410419992876782
+Equational.UnitalRing.Expr.evalAt_mul	13506057111906761740
+Equational.UnitalRing.Expr.evalAt_neg	16018279466638476299
+Equational.UnitalRing.Expr.evalAt_one	16032161180800782027
+Equational.UnitalRing.Expr.evalAt_sig_var	9032010639345197998
+Equational.UnitalRing.Expr.evalAt_var	14966191787262293627
+Equational.UnitalRing.Expr.evalAt_zero	17881164614476002486
+Equational.UnitalRing.Expr.eval_add	2423695064970966212
+Equational.UnitalRing.Expr.eval_eq_evalAt	13709737831581714015
+Equational.UnitalRing.Expr.eval_lift	873348047425818373
+Equational.UnitalRing.Expr.eval_map	9113974200953789233
+Equational.UnitalRing.Expr.eval_mul	3976356285370136746
+Equational.UnitalRing.Expr.eval_neg	4346755427384986842
+Equational.UnitalRing.Expr.eval_one	14667658481318124150
+Equational.UnitalRing.Expr.eval_var	11045699823993546915
+Equational.UnitalRing.Expr.eval_zero	3872920470142304858
+Equational.UnitalRing.Expr.hom_eq_evalAt	9592190075206253626
+Equational.UnitalRing.Expr.hom_evalAt	14969505363251801792
+Equational.UnitalRing.Expr.instCategoryHomListMapForallSigSigMap	6913574821047103394
+Equational.UnitalRing.Expr.instDecidableEq
+Equational.UnitalRing.Expr.instSig	4122670908052320761
+Equational.UnitalRing.Expr.instUnitalRingHomConsSigLift	10799740462445387080
+Equational.UnitalRing.Expr.instUnitalRingHomSigEvalAt	3927620271453198297
+Equational.UnitalRing.Expr.instUnitalRingHomSigInvFunMapEquiv	12223392799665772651
+Equational.UnitalRing.Expr.instUnitalRingHomSigMap	6691208987850972943
+Equational.UnitalRing.Expr.instUnitalRingHomSigToFunMapEquiv	13983240395151521899
+Equational.UnitalRing.Expr.lift
+Equational.UnitalRing.Expr.lift_eq_map	12972208036737895172
+Equational.UnitalRing.Expr.map
+Equational.UnitalRing.Expr.mapEquiv
+Equational.UnitalRing.Expr.map_add	5998227006003492654
+Equational.UnitalRing.Expr.map_id	13369727992219776620
+Equational.UnitalRing.Expr.map_map	3952794162598695850
+Equational.UnitalRing.Expr.map_mul	5325984865889414219
+Equational.UnitalRing.Expr.map_neg	2529434056524549904
+Equational.UnitalRing.Expr.map_var	4092428433441083328
+Equational.UnitalRing.Expr.mul
+Equational.UnitalRing.Expr.neg
+Equational.UnitalRing.Expr.one
+Equational.UnitalRing.Expr.sig
+Equational.UnitalRing.Expr.var
+Equational.UnitalRing.Expr.zero
+Equational.UnitalRing.Reflect
+Equational.UnitalRing.Reflect.Var
+Equational.UnitalRing.Reflect.Var.casesOn
+Equational.UnitalRing.Reflect.Var.ctorIdx
+Equational.UnitalRing.Reflect.Var.mk
+Equational.UnitalRing.Reflect.Var.mk.noConfusion
+Equational.UnitalRing.Reflect.Var.noConfusion
+Equational.UnitalRing.Reflect.Var.noConfusionType
+Equational.UnitalRing.Reflect.Var.rec
+Equational.UnitalRing.Reflect.Var.recOn
+Equational.UnitalRing.Reflect.Var.toReflect
+Equational.UnitalRing.Reflect.casesOn
+Equational.UnitalRing.Reflect.ctorIdx
+Equational.UnitalRing.Reflect.eq	5482983843150652568
+Equational.UnitalRing.Reflect.eval_eq	5482983843150652568
+Equational.UnitalRing.Reflect.expr
+Equational.UnitalRing.Reflect.instAdd
+Equational.UnitalRing.Reflect.instMul
+Equational.UnitalRing.Reflect.instNeg
+Equational.UnitalRing.Reflect.instOne
+Equational.UnitalRing.Reflect.instVarLift
+Equational.UnitalRing.Reflect.instVarSelf
+Equational.UnitalRing.Reflect.instZero
+Equational.UnitalRing.Reflect.mk
+Equational.UnitalRing.Reflect.mk.noConfusion
+Equational.UnitalRing.Reflect.noConfusion
+Equational.UnitalRing.Reflect.noConfusionType
+Equational.UnitalRing.Reflect.rec
+Equational.UnitalRing.Reflect.recOn
 Equational.UnitalRing.casesOn
 Equational.UnitalRing.infer
 Equational.UnitalRing.mk
@@ -2193,6 +2271,8 @@ Equational.UnitalRing.mul_left_id	11823296954041791047
 Equational.UnitalRing.mul_right_id	14059837257762544617
 Equational.UnitalRing.rec
 Equational.UnitalRing.recOn
+Equational.UnitalRing.reflect	8357483419608265003
+Equational.UnitalRing.tacticUnital_ring_	2580921258152825194
 Equational.UnitalRing.toCancelUnitalRig	17046415061169312473
 Equational.UnitalRing.toRing	4825206331913593222
 Equational.UnitalRing.toUnitalSemiring	18011175550200338212
