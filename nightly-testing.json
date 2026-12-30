@@ -2,15 +2,15 @@
  "schema": 1,
  "repo": "fgdorais/batteries-algebraic-theories",
  "branch": "nightly-testing",
- "sha": "912fb72e856f8f1c1d421b90b7f577dfb8ba730c",
- "run": "https://github.com/fgdorais/batteries-algebraic-theories/actions/runs/52645758954",
- "time": "2026-12-30T00:28:09+00:00",
+ "sha": "3c70df8f401b54d9ccef3fc48c9b4a17aed4abb0",
+ "run": "https://github.com/fgdorais/batteries-algebraic-theories/actions/runs/52649924749",
+ "time": "2026-12-30T00:56:34+00:00",
  "toolchain": "leanprover/lean4:nightly-2026-12-29",
  "packages": [
   {
    "name": "batteries",
    "url": "https://github.com/leanprover/downstream-lean4",
-   "rev": "0f307b6dd72d1031c5f44ca2f4ee064b2171e7e1",
+   "rev": "f7ea2efc757ff1004e634af3590c855b494330d0",
    "inputRev": "green",
    "subDir": "batteries"
   }
