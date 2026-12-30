@@ -15,7 +15,7 @@ comparison of the two normal forms to the kernel. -/
 
 open Lean Meta Elab Tactic
 
-namespace Algebra.Reflection
+namespace Equational.Reflection
 
 /-- What to pass for an argument of an instance. -/
 meta inductive Arg where
@@ -247,11 +247,11 @@ meta def prove (s a b : Expr) (using? : Option Name) : MetaM Expr := do
     | .error xs => msgs := msgs.push m!"it is not a law of {.ofConstName thy.cls} for the atoms{indentExpr xs}"
   throwError "`reflect` can't prove{indentExpr (← mkEq a b)}\n{MessageData.joinSep msgs.toList "\n"}"
 
-end Algebra.Reflection
+end Equational.Reflection
 
 public meta section
 
-namespace Algebra
+namespace Equational
 
 /-- `reflect s` proves an equation that follows from the laws of the signature `s`. It works for every
 theory with a theorem marked `@[reflect]`, and it uses the strongest ones that `s` is known to satisfy.
@@ -262,7 +262,7 @@ only fails if the equation is not a law of the theory.
 
 `reflect s using T` uses the theory `T`.
 
-The tactic is available after `open Algebra`. -/
+The tactic is available after `open Equational`. -/
 scoped syntax (name := reflectTac) "reflect " term (" using " ident)? : tactic
 
 elab_rules : tactic
@@ -276,6 +276,6 @@ elab_rules : tactic
   let using? ← thy.mapM fun thy => realizeGlobalConstNoOverloadWithInfo thy
   goal.assign (← Reflection.prove s a b using?)
 
-end Algebra
+end Equational
 
 end

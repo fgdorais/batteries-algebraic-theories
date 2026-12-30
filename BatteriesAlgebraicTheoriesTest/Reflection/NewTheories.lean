@@ -9,7 +9,7 @@ import BatteriesAlgebraicTheories.Reflection
 
 /-! The `reflect` tactic knows no theories. These examples add new ones, with new operations. -/
 
-open Algebra
+open Equational
 
 section LeftZero
 variable {α : Type _}

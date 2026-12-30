@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-namespace Algebra
+namespace Equational
 
 /-- Positions in a list. The reflection procedures use these to refer to atoms. -/
 public inductive Index.{u} {α : Type u} : List α → Type u where
@@ -38,4 +38,4 @@ public abbrev val : {xs : List α} → Index xs → α
 
 end Index
 
-end Algebra
+end Equational

@@ -8,7 +8,7 @@ public meta import BatteriesAlgebraicTheories.Reflection.Tactic
 public import BatteriesAlgebraicTheories.Theories.Monoid
 public import BatteriesAlgebraicTheories.Reflection.Semigroup
 
-namespace Algebra.Monoid
+namespace Equational.Monoid
 
 public inductive Expr {α} (xs : List α)
 | ofSemigroup : Semigroup.Expr xs → Expr xs
@@ -52,9 +52,9 @@ public def eval {xs : List α} : Expr xs → α
 
 @[simp] public theorem eval_op [Monoid s] {xs} : ∀ (a b : Expr xs), (Expr.op a b).eval s = s.op (a.eval s) (b.eval s)
 | ofSemigroup a, ofSemigroup b => by simp [eval, op]
-| id, ofSemigroup b => by simp [eval, op, Algebra.op_left_id s.op]
-| ofSemigroup a, id => by simp [eval, op, Algebra.op_right_id s.op]
-| id, id => by simp [eval, op, Algebra.op_right_id s.op s.id]
+| id, ofSemigroup b => by simp [eval, op, Equational.op_left_id s.op]
+| ofSemigroup a, id => by simp [eval, op, Equational.op_right_id s.op]
+| id, id => by simp [eval, op, Equational.op_right_id s.op s.id]
 
 end Eval
 
@@ -129,4 +129,4 @@ scoped macro "monoid " s:term : tactic => `(tactic| reflect $s using Monoid)
 
 end
 
-end Algebra.Monoid
+end Equational.Monoid

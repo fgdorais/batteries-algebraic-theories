@@ -24,17 +24,17 @@ parts of a ring are covered by the same theorems.
 - `BatteriesAlgebraicTheories.Reflection` decides equations in semigroups, monoids, commutative
   monoids, groups and commutative groups. Both sides are interpreted as normal forms over a list of
   atoms, which are themselves a model of the theory, and the normal forms are compared by `rfl`.
-  After `open Algebra`, the `reflect` tactic finds the atoms and does the same for any of
+  After `open Equational`, the `reflect` tactic finds the atoms and does the same for any of
   these theories, and for new ones marked with `@[reflect]`.
   The tactics `semigroup`, `monoid`, `comm_monoid`, `group` and `comm_group` each use one theory, and
-  are available after opening its namespace, such as `Algebra.Group`.
+  are available after opening its namespace, such as `Equational.Group`.
 
-Declarations are in the `Algebra` namespace.
+Declarations are in the `Equational` namespace.
 
 ```lean
 import BatteriesAlgebraicTheories
 
-open Algebra
+open Equational
 
 example {α : Type _} (s : GroupSig α) [Group s] (a b : α) :
     s.inv (s.op a (s.inv b)) = s.op b (s.inv a) :=

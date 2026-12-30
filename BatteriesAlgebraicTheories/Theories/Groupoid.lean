@@ -7,7 +7,7 @@ module
 public import BatteriesAlgebraicTheories.Theories.Basic
 public import BatteriesAlgebraicTheories.Theories.Category
 
-namespace Algebra
+namespace Equational
 variable {α} {β : α → α → Sort _}
 
 public class Groupoid (s : GroupoidSig β) : Prop where
@@ -93,4 +93,4 @@ public instance : CancelCategory (no_index s.toCategorySig) := CancelCategory.in
 
 end Groupoid
 
-end Algebra
+end Equational

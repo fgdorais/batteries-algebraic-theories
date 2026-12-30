@@ -10,7 +10,7 @@ public meta import Lean.Meta.Basic
 
 open Lean Meta
 
-namespace Algebra.Reflection
+namespace Equational.Reflection
 
 /-- A theory with a `reflect` theorem. -/
 public meta structure Theory where
@@ -51,4 +51,4 @@ meta initialize registerBuiltinAttribute {
         return c
       theoryExt.add { thm, sig := ← head 1, cls := ← head 2, reflect := ← head 6 } kind }
 
-end Algebra.Reflection
+end Equational.Reflection

@@ -8,7 +8,7 @@ public meta import BatteriesAlgebraicTheories.Reflection.Tactic
 public import BatteriesAlgebraicTheories.Reflection.Index
 public import BatteriesAlgebraicTheories.Theories.Group
 
-namespace Algebra
+namespace Equational
 
 namespace Group
 
@@ -505,4 +505,4 @@ end
 
 end Group
 
-end Algebra
+end Equational
