@@ -6,5 +6,6 @@ import BatteriesAlgebraicTheoriesTest.Reflection.CommGroup
 import BatteriesAlgebraicTheoriesTest.Reflection.CommMonoid
 import BatteriesAlgebraicTheoriesTest.Reflection.Group
 import BatteriesAlgebraicTheoriesTest.Reflection.Monoid
+import BatteriesAlgebraicTheoriesTest.Reflection.NewTheories
 import BatteriesAlgebraicTheoriesTest.Reflection.Semigroup
 import BatteriesAlgebraicTheoriesTest.Reflection.Tactic

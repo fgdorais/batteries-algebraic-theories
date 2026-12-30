@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+import BatteriesAlgebraicTheories.Reflection.Attr
 public import Batteries.Data.Nat.Basic
 public import BatteriesAlgebraicTheories.Theories.Group
 public import BatteriesAlgebraicTheories.Reflection.CommMonoid
@@ -311,7 +312,7 @@ public instance instId {xs : List α} : Reflect s (no_index s.id) xs where
 
 end Reflect
 
-public theorem reflect {α} (s : GroupSig α) [CommGroup s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
+@[reflect] public theorem reflect {α} (s : GroupSig α) [CommGroup s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
   intro h
   rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
 

@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 import BatteriesAlgebraicTheories.Instances
-import BatteriesAlgebraicTheories.Reflection.Tactic
+import BatteriesAlgebraicTheories.Reflection
 
 open Algebra
 
@@ -95,9 +95,9 @@ end Long
 /-! Equations that are not laws are rejected. -/
 
 /--
-error: the two sides of
+error: `reflect` can't prove
   s.op a b = s.op b a
-have different normal forms, so this equation does not hold in every group for all values of the atoms
+it is not a law of Group for the atoms
   [a, b]
 -/
 #guard_msgs in
@@ -105,9 +105,9 @@ example (s : GroupSig α) [Group s] : s.op a b = s.op b a := by
   reflect s
 
 /--
-error: the two sides of
+error: `reflect` can't prove
   s.op a a = a
-have different normal forms, so this equation does not hold in every commutative monoid for all values of the atoms
+it is not a law of CommMonoid for the atoms
   [a]
 -/
 #guard_msgs in
@@ -115,13 +115,36 @@ example (s : MonoidSig α) [CommMonoid s] : s.op a a = a := by
   reflect s
 
 /--
-error: `reflect` expects a semigroup, monoid or group signature, but
-  s
-has type
+error: `reflect` knows no theory for signatures of type
   UnitalRingSig α
 -/
 #guard_msgs in
 example (s : UnitalRingSig α) [UnitalCommRing s] : s.add a b = s.add b a := by
   reflect s
+
+/-! A theory can be chosen, and a tactic for one theory is a macro. -/
+
+macro "group " s:term : tactic => `(tactic| reflect $s using Group)
+
+example (s : GroupSig α) [CommGroup s] : s.op (s.op a b) (s.inv b) = a := by
+  group s
+
+/--
+error: `reflect` can't prove
+  s.op a b = s.op b a
+it is not a law of Group for the atoms
+  [a, b]
+-/
+#guard_msgs in
+example (s : GroupSig α) [CommGroup s] : s.op a b = s.op b a := by
+  group s
+
+/--
+error: Semigroup is not a theory marked with `@[reflect]` for signatures of type
+  GroupSig α
+-/
+#guard_msgs in
+example (s : GroupSig α) [CommGroup s] : s.op a b = s.op b a := by
+  reflect s using Semigroup
 
 end Tactic
