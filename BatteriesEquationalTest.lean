@@ -7,6 +7,7 @@ import BatteriesEquationalTest.Reflection.CommMonoid
 import BatteriesEquationalTest.Reflection.CommRig
 import BatteriesEquationalTest.Reflection.CommRing
 import BatteriesEquationalTest.Reflection.CommSemigroup
+import BatteriesEquationalTest.Reflection.CommSemiring
 import BatteriesEquationalTest.Reflection.Group
 import BatteriesEquationalTest.Reflection.Monoid
 import BatteriesEquationalTest.Reflection.NewTheories
