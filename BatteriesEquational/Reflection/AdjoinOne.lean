@@ -117,12 +117,22 @@ def natMul : Nat → β → β
 | 0, _ => s.zero
 | n+1, x => s.add (natMul n x) x
 
-theorem natMul_add [CommRig s] (x : β) (m : Nat) : ∀ n, natMul s (m + n) x = s.add (natMul s m x) (natMul s n x)
+theorem natMul_add [Rig s] (x : β) (m : Nat) : ∀ n, natMul s (m + n) x = s.add (natMul s m x) (natMul s n x)
 | 0 => (op_right_id s.add _).symm
 | n+1 => by rw [← Nat.add_assoc, natMul, natMul, natMul_add x m n, op_assoc s.add]
 
-/-- The multiples by natural numbers are an action on any commutative rig. -/
-theorem natMul_action [CommRig s] : Action Nat.sig s (natMul s) where
+theorem natMul_mul [Rig s] (n : Nat) (x y : β) : natMul s n (s.mul x y) = s.mul (natMul s n x) y := by
+  induction n with
+  | zero => exact (op_left_nil s.mul _).symm
+  | succ n ih => rw [natMul, natMul, ih, op_right_distrib s.mul]
+
+theorem mul_natMul [Rig s] (n : Nat) (x y : β) : s.mul x (natMul s n y) = natMul s n (s.mul x y) := by
+  induction n with
+  | zero => exact op_right_nil s.mul _
+  | succ n ih => rw [natMul, natMul, op_left_distrib s.mul, ih]
+
+/-- The multiples by natural numbers are an action on any rig. -/
+theorem natMul_action [Rig s] : Action Nat.sig s (natMul s) where
   add_act m n x := natMul_add s x m n
   mul_act m n x := by
     show natMul s (m * n) x = _
@@ -134,10 +144,7 @@ theorem natMul_action [CommRig s] : Action Nat.sig s (natMul s) where
     induction n with
     | zero => exact (op_right_id s.add _).symm
     | succ n ih => rw [natMul, natMul, natMul, ih]; exact op_cross_comm s.add ..
-  act_mul n x y := by
-    induction n with
-    | zero => exact (op_left_nil s.mul _).symm
-    | succ n ih => rw [natMul, natMul, ih, op_right_distrib s.mul]
+  act_mul := natMul_mul s
   zero_act _ := rfl
   act_zero n := by
     induction n with
@@ -150,12 +157,18 @@ theorem hom_natMul {γ : Type _} (t : RigSig γ) (h : β → γ) [hh : RigHom s 
 | n+1, x => (hh.add_hom ..).trans (congrArg (t.add · _) (hom_natMul t h n x))
 
 /-- In a unital rig, multiples are products with a multiple of one. -/
-theorem natMul_eq_mul (u : UnitalRigSig β) [UnitalCommRig u] (n : Nat) (x : β) :
+theorem natMul_eq_mul (u : UnitalRigSig β) [UnitalRig u] (n : Nat) (x : β) :
     natMul u.toRigSig n x = u.mul (natMul u.toRigSig n u.one) x := by
   rw [← (natMul_action u.toRigSig).act_mul]
   exact congrArg _ (op_left_id u.mul x).symm
 
-instance natMul_one (u : UnitalRigSig β) [UnitalCommRig u] : UnitalRigHom Nat.sig u (natMul u.toRigSig · u.one) where
+/-- The multiples of one commute with everything. -/
+theorem natMul_one_comm (u : UnitalRigSig β) [UnitalRig u] (n : Nat) (x : β) :
+    u.mul (natMul u.toRigSig n u.one) x = u.mul x (natMul u.toRigSig n u.one) := by
+  rw [← natMul_eq_mul]
+  exact ((mul_natMul u.toRigSig n x u.one).trans (congrArg _ (op_right_id u.mul x))).symm
+
+instance natMul_one (u : UnitalRigSig β) [UnitalRig u] : UnitalRigHom Nat.sig u (natMul u.toRigSig · u.one) where
   add_hom m n := natMul_add u.toRigSig u.one m n
   mul_hom m n := ((natMul_action u.toRigSig).mul_act m n u.one).trans (natMul_eq_mul ..)
   zero_hom := rfl
