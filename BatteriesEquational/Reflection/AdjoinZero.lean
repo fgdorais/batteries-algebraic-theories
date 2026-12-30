@@ -95,6 +95,34 @@ theorem adjoinZero_extend (u : RigSig γ) [CommRig u] (h : β → γ) [hh : Semi
 
 end AdjoinZero
 
+section AdjoinZeroUnital
+variable {β γ : Type _} (s : UnitalSemiringSig β) (t : UnitalSemiringSig γ)
+
+/-- Adjoin a zero to a semiring with a one. -/
+def adjoinZeroUnital : UnitalRigSig (Option β) where
+  toRigSig := adjoinZero s.toSemiringSig
+  one := some s.one
+
+instance adjoinZeroUnital_unitalCommRig [UnitalCommSemiring s] : UnitalCommRig (adjoinZeroUnital s) where
+  toCommRig := adjoinZero_commRig s.toSemiringSig
+  mul_right_id
+  | none => rfl
+  | some x => congrArg some (op_right_id s.mul x)
+
+/-- A homomorphism of semirings with a one extends to the rigs with a zero. -/
+theorem adjoinZeroUnital_map (h : β → γ) [hh : UnitalSemiringHom s t h] :
+    UnitalRigHom (adjoinZeroUnital s) (adjoinZeroUnital t) (Option.map h) where
+  toRigHom := adjoinZero_map s.toSemiringSig t.toSemiringSig h
+  one_hom := congrArg some hh.one_hom
+
+/-- A homomorphism to a unital commutative rig extends to the rig with a zero. -/
+theorem adjoinZeroUnital_extend (u : UnitalRigSig γ) [UnitalCommRig u] (h : β → γ) [hh : UnitalSemiringHom s u.toUnitalSemiringSig h] :
+    UnitalRigHom (adjoinZeroUnital s) u (Option.elim · u.zero h) where
+  toRigHom := adjoinZero_extend s.toSemiringSig u.toRigSig h
+  one_hom := hh.one_hom
+
+end AdjoinZeroUnital
+
 section NeZero
 
 /-- The booleans as a rig: `false` stands for zero, and `true` for everything else. -/
@@ -126,6 +154,10 @@ instance adjoinZero_isSome {β : Type _} (s : SemiringSig β) : RigHom (adjoinZe
   | some _, none => rfl
   | some _, some _ => rfl
   zero_hom := rfl
+
+instance adjoinZeroUnital_isSome {β : Type _} (s : UnitalSemiringSig β) : UnitalRigHom (adjoinZeroUnital s) boolSig Option.isSome where
+  toRigHom := adjoinZero_isSome s.toSemiringSig
+  one_hom := rfl
 
 theorem Poly.evalAt_bool {α : Type _} [DecidableEq α] {s : UnitalRigSig α} (c : α → Bool) [UnitalRigHom s boolSig c]
     (hc : ∀ a, c a = false → a = s.zero) (p : Poly s) : Poly.evalAt boolSig c true p = false → p = .zero := by
