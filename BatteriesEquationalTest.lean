@@ -18,3 +18,4 @@ import BatteriesEquationalTest.Reflection.Tactic
 import BatteriesEquationalTest.Reflection.UnitalCommRig
 import BatteriesEquationalTest.Reflection.UnitalCommRing
 import BatteriesEquationalTest.Reflection.UnitalCommSemiring
+import BatteriesEquationalTest.Reflection.UnitalRig
