@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import Batteries.Logic.Equiv
+
 namespace Equational
 
 /-- Positions in a list. The reflection procedures use these to refer to atoms. -/
@@ -35,6 +37,38 @@ public abbrev val : {xs : List α} → Index xs → α
 @[simp] public theorem val_head (x : α) (xs : List α) : (head : Index (x :: xs)).val = x := rfl
 
 @[simp] public theorem val_tail (x : α) (xs : List α) (i : Index xs) : (tail (x:=x) i).val = i.val := rfl
+
+section Cast
+variable {β γ : Type _}
+
+/-- The same position in another list of the same length. -/
+@[expose] public def cast : {xs : List α} → {ys : List β} → xs.length = ys.length → Index xs → Index ys
+  | _::_, _::_, _, head => head
+  | _::_, _::_, h, tail i => tail (cast (Nat.succ.inj h) i)
+
+@[simp] public theorem cast_head {x : α} {xs : List α} {y : β} {ys : List β} (h : (x :: xs).length = (y :: ys).length) :
+    cast h head = head := rfl
+
+@[simp] public theorem cast_tail {x : α} {xs : List α} {y : β} {ys : List β} (h : (x :: xs).length = (y :: ys).length)
+    (i : Index xs) : cast h (tail i) = tail (cast (Nat.succ.inj h) i) := rfl
+
+@[simp] public theorem cast_self : {xs : List α} → (h : xs.length = xs.length) → (i : Index xs) → cast h i = i
+  | _::_, _, head => rfl
+  | _::_, h, tail i => congrArg tail (cast_self (Nat.succ.inj h) i)
+
+@[simp] public theorem cast_cast : {xs : List α} → {ys : List β} → {zs : List γ} → (h : xs.length = ys.length) →
+    (k : ys.length = zs.length) → (i : Index xs) → cast k (cast h i) = cast (h.trans k) i
+  | _::_, _::_, _::_, _, _, head => rfl
+  | _::_, _::_, _::_, h, k, tail i => congrArg tail (cast_cast (Nat.succ.inj h) (Nat.succ.inj k) i)
+
+/-- Lists of the same length have the same positions. -/
+@[expose] public def equiv {xs : List α} {ys : List β} (h : xs.length = ys.length) : Index xs ≃ Index ys where
+  toFun := cast h
+  invFun := cast h.symm
+  left_inv i := by rw [cast_cast, cast_self]
+  right_inv i := by rw [cast_cast, cast_self]
+
+end Cast
 
 end Index
 

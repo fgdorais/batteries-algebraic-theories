@@ -49,4 +49,32 @@ def swap (a b : α) (xs : List α) : Index.Over (a :: b :: xs) (b :: a :: xs) wh
     | .tail (.tail _) => rfl
 
 example (e : Expr [a,b]) : (e.map (swap a b []).val).eval s = e.eval s := Expr.eval_map s (swap a b []) e
+
+/-! Free semigroups with the same number of generators are isomorphic. -/
+
+example (xs : List α) (ys : List β) (h : xs.length = ys.length) :
+    SemigroupHom (Expr.sig xs) (Expr.sig ys) (Expr.equiv h).toFun := inferInstance
+
+example (xs : List α) (ys : List β) (h : xs.length = ys.length) :
+    SemigroupHom (Expr.sig ys) (Expr.sig xs) (Expr.equiv h).invFun := inferInstance
+
+/-- The product of two integers, evaluated at two natural numbers instead. -/
+example : ((Expr.equiv (xs:=[(1 : Int), 2]) (ys:=[(3 : Nat), 5]) rfl).toFun (.app (.var .head) (.tail .head))).eval
+    Nat.sig.toMulSemigroupSig = 15 := by
+  simp only [Expr.equiv, Expr.mapEquiv, Expr.map, Index.equiv, Expr.eval_app, Expr.eval_var]
+  rfl
+
+/-- Any bijection between the positions gives an isomorphism, not only the one that keeps the order. -/
+def swapEquiv (a b : α) : Index [a, b] ≃ Index [b, a] where
+  toFun := (swap a b []).val
+  invFun := (swap b a []).val
+  left_inv
+    | .head => rfl
+    | .tail .head => rfl
+  right_inv
+    | .head => rfl
+    | .tail .head => rfl
+
+example (a b : α) (e : Expr [a, b]) :
+    (Expr.mapEquiv (swapEquiv a b)).invFun ((Expr.mapEquiv (swapEquiv a b)).toFun e) = e := by simp
 end
