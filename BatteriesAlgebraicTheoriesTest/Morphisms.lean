@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+import BatteriesAlgebraicTheories.Categories
 import BatteriesAlgebraicTheories.Morphisms
 import BatteriesAlgebraicTheories.Theories
 
@@ -24,20 +25,10 @@ end Category
 
 /-! `List` is a functor from types to types. -/
 
-/-- The category of types and functions. -/
-def typeSig : CategorySig fun α β : Type u => α → β where
-  op _ _ _ g f := g ∘ f
-  id := id
-
-instance : Category typeSig.{u} where
-  dop_assoc := by intros; rfl
-  dop_left_id := by intros; rfl
-  dop_right_id := by intros; rfl
-
-instance : CategoryHom typeSig.{u} typeSig.{u} List fun _ _ => List.map where
-  dop_hom := by intros; funext; simp [typeSig]
+instance : CategoryHom Function.sig.{u} Function.sig.{u} List fun _ _ => List.map where
+  dop_hom := by intros; funext; simp [Function.sig]
   did_hom _ := funext List.map_id
 
 /-- Mapping over lists is a monoid homomorphism from the functions `α → α`. -/
-example (α : Type _) : MonoidHom (typeSig.toMonoidSig α) (typeSig.toMonoidSig (List α)) List.map :=
+example (α : Type _) : MonoidHom (Function.sig.toMonoidSig α) (Function.sig.toMonoidSig (List α)) List.map :=
   inferInstance
