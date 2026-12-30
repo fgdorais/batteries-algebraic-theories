@@ -1,13 +1,13 @@
-name = "batteries-algebraic-theories"
-defaultTargets = ["BatteriesAlgebraicTheories", "BatteriesAlgebraicTheoriesTest"]
-testDriver = "BatteriesAlgebraicTheoriesTest"
+name = "batteries-equational"
+defaultTargets = ["BatteriesEquational", "BatteriesEquationalTest"]
+testDriver = "BatteriesEquationalTest"
 lintDriver = "batteries/runLinter"
 
 [[lean_lib]]
-name = "BatteriesAlgebraicTheories"
+name = "BatteriesEquational"
 
 [[lean_lib]]
-name = "BatteriesAlgebraicTheoriesTest"
+name = "BatteriesEquationalTest"
 
 [[require]]
 name = "batteries"
