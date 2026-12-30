@@ -8,7 +8,7 @@ public import BatteriesAlgebraicTheories.Theories.Basic
 public import BatteriesAlgebraicTheories.Theories.Semigroup
 public import BatteriesAlgebraicTheories.Theories.Category
 
-namespace Algebra
+namespace Equational
 variable {α} (s : MonoidSig α)
 
 local infixr:70 " ⋆ " => s.op
@@ -92,4 +92,4 @@ public instance toCancelMonoid : CancelMonoid s := CancelMonoid.infer _
 
 end CancelCommMonoid
 
-end Algebra
+end Equational

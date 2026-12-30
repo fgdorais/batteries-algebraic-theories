@@ -8,7 +8,7 @@ import BatteriesAlgebraicTheories.Categories
 import BatteriesAlgebraicTheories.Morphisms
 import BatteriesAlgebraicTheories.Theories
 
-open Algebra
+open Equational
 
 /-! Each implication between homomorphism classes for categories should be found by instance search. -/
 

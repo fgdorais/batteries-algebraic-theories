@@ -10,7 +10,7 @@ public import BatteriesAlgebraicTheories.Theories.Category
 
 /-! Categories of types and of lists. The free models used for reflection are functors on lists. -/
 
-namespace Algebra
+namespace Equational
 
 /-- Types and functions. -/
 @[expose] public def typeSig.{u} : CategorySig fun α β : Type u => α → β where
@@ -54,4 +54,4 @@ public instance (α : Type _) : CategoryHom (listOverSig α) (listSig α) id fun
 /-- The positions of a list are positions in a longer list, with the same values. -/
 @[expose] public def Index.Over.tail {α : Type _} (x : α) (xs : List α) : Index.Over xs (x :: xs) := ⟨Index.tail, fun _ => rfl⟩
 
-end Algebra
+end Equational

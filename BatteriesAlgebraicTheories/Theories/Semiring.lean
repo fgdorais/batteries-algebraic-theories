@@ -7,7 +7,7 @@ module
 public import BatteriesAlgebraicTheories.Theories.Basic
 public import BatteriesAlgebraicTheories.Theories.Group
 
-namespace Algebra
+namespace Equational
 variable {α} (s : SemiringSig α)
 
 local infixr:70 " ⋆ " => s.mul
@@ -78,4 +78,4 @@ public instance toMulCommSemigroup : CommSemigroup (no_index s.toMulSemigroupSig
 
 end CommSemiring
 
-end Algebra
+end Equational

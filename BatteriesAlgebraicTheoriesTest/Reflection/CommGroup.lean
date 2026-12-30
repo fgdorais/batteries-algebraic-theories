@@ -7,7 +7,7 @@ module
 import BatteriesAlgebraicTheories.Instances
 import BatteriesAlgebraicTheories.Reflection.CommGroup
 
-open Algebra
+open Equational
 
 section CommGroup
 variable {α : Type _} (s : GroupSig α) [CommGroup s]

@@ -8,7 +8,7 @@ public import BatteriesAlgebraicTheories.Signatures
 public import BatteriesAlgebraicTheories.Identities
 public import BatteriesAlgebraicTheories.Theories
 
-open Algebra
+open Equational
 
 @[expose] public protected def Nat.sig : UnitalRigSig Nat where
   add := Nat.add
@@ -16,14 +16,14 @@ open Algebra
   zero := Nat.zero
   one := Nat.succ Nat.zero
 
-namespace Algebra.Notation
+namespace Equational.Notation
 
 public scoped instance : OfNat Nat (nat_lit 0) := ⟨Nat.sig.zero⟩
 public scoped instance : OfNat Nat (nat_lit 1) := ⟨Nat.sig.one⟩
 public scoped instance : Add Nat := ⟨Nat.sig.add⟩
 public scoped instance : Mul Nat := ⟨Nat.sig.mul⟩
 
-end Algebra.Notation
+end Equational.Notation
 
 public instance Nat.instUnitalCommRig : UnitalCommRig Nat.sig where
   add_assoc := Nat.add_assoc
@@ -52,7 +52,7 @@ public instance Int.instUnitalCommRing : UnitalCommRing Int.sig where
   mul_right_id := Int.mul_one
   mul_right_distrib := Int.add_mul
 
-namespace Algebra.Notation
+namespace Equational.Notation
 
 public scoped instance : OfNat Int (nat_lit 0) := ⟨Int.sig.zero⟩
 public scoped instance : OfNat Int (nat_lit 1) := ⟨Int.sig.one⟩
@@ -61,7 +61,7 @@ public scoped instance : Add Int := ⟨Int.sig.add⟩
 public scoped instance : Sub Int := ⟨Int.sig.sub⟩
 public scoped instance : Mul Int := ⟨Int.sig.mul⟩
 
-end Algebra.Notation
+end Equational.Notation
 
 @[expose] public protected def Rat.sig : UnitalRingSig Rat where
   add := Rat.add
@@ -80,7 +80,7 @@ public instance Rat.instUnitalCommRing : UnitalCommRing Rat.sig where
   mul_right_id := Rat.mul_one
   mul_right_distrib := Rat.add_mul
 
-namespace Algebra.Notation
+namespace Equational.Notation
 
 public scoped instance : OfNat Rat (nat_lit 0) := ⟨Rat.sig.zero⟩
 public scoped instance : OfNat Rat (nat_lit 1) := ⟨Rat.sig.one⟩
@@ -89,4 +89,4 @@ public scoped instance : Add Rat := ⟨Rat.sig.add⟩
 public scoped instance : Sub Rat := ⟨Rat.sig.sub⟩
 public scoped instance : Mul Rat := ⟨Rat.sig.mul⟩
 
-end Algebra.Notation
+end Equational.Notation

@@ -7,7 +7,7 @@ module
 public import BatteriesAlgebraicTheories.Theories.Basic
 public import BatteriesAlgebraicTheories.Theories.Semicategory
 
-namespace Algebra
+namespace Equational
 variable {α} {β : α → α → Sort _}
 
 public class Category (s : CategorySig β) : Prop extends Semicategory (no_index s.toSemicategorySig) where
@@ -48,4 +48,4 @@ public instance : CancelSemicategory (no_index s.toSemicategorySig) := CancelSem
 
 end CancelCategory
 
-end Algebra
+end Equational

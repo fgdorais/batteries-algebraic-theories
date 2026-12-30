@@ -7,7 +7,7 @@ module
 import BatteriesAlgebraicTheories.Instances
 import BatteriesAlgebraicTheories.Reflection.Monoid
 
-open Algebra
+open Equational
 
 section Monoid
 variable {α : Type _} (s : MonoidSig α) [Monoid s] (a b c d : α)

@@ -10,7 +10,7 @@ public import BatteriesAlgebraicTheories.Theories.Monoid
 public import BatteriesAlgebraicTheories.Theories.Semigroup
 public import BatteriesAlgebraicTheories.Theories.UnitalSemiring
 
-namespace Algebra
+namespace Equational
 variable {α} (s : RigSig α)
 
 local infixr:70 " ⋆ " => s.mul
@@ -135,4 +135,4 @@ public instance toCommRig : CommRig s := CommRig.infer s
 
 end CancelCommRig
 
-end Algebra
+end Equational

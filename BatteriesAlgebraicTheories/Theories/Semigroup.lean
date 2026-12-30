@@ -7,7 +7,7 @@ module
 public import BatteriesAlgebraicTheories.Theories.Basic
 public import BatteriesAlgebraicTheories.Theories.Semicategory
 
-namespace Algebra
+namespace Equational
 variable {α} (s : SemigroupSig α)
 
 local infixr:70 " ⋆ " => s.op
@@ -106,4 +106,4 @@ public instance toCancelSemigroup : CancelSemigroup s := CancelSemigroup.infer s
 
 end CancelCommSemigroup
 
-end Algebra
+end Equational

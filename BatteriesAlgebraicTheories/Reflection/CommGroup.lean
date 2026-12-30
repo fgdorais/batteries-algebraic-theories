@@ -9,7 +9,7 @@ public import Batteries.Data.Nat.Basic
 public import BatteriesAlgebraicTheories.Theories.Group
 public import BatteriesAlgebraicTheories.Reflection.CommMonoid
 
-namespace Algebra.CommGroup
+namespace Equational.CommGroup
 
 public inductive Expr {α : Type _} : List α → Type _
 | nil : Expr []
@@ -154,26 +154,26 @@ public def eval {xs : List α} (a : Expr xs) : α :=
     rw [CommMonoid.Expr.eval_cons_zero]
     rw [CommMonoid.Expr.eval_cons_succ]
     rw [CommMonoid.Expr.eval_cons_zero]
-    rw [Algebra.op_assoc s.op]
+    rw [Equational.op_assoc s.op]
 
 @[simp] public theorem eval_cons_pos_succ [CommGroup s] {x : α} {xs : List α} (a : Expr xs) (n : Nat) : eval s (Expr.cons (x:=x) (Int.ofNat (n+1)) a) = s.op x (eval s (cons (x:=x) (Int.ofNat n) a)) := by
   simp only [eval, split_cons]
   match a.split with
   | (ap, an) =>
     rw [CommMonoid.Expr.eval_cons_succ]
-    rw [Algebra.op_assoc s.op]
+    rw [Equational.op_assoc s.op]
 
 @[simp] public theorem eval_cons_neg_succ [CommGroup s] {x : α} {xs : List α} (a : Expr xs) (n : Nat) : eval s (Expr.cons (x:=x) (Int.negSucc n) a) = s.op (s.inv x) (eval s (cons (x:=x) (Int.negOfNat n) a)) := by
   simp only [eval, split_cons, Int.negOfNat]
   match a.split, n with
   | (ap, an), 0 =>
     rw [CommMonoid.Expr.eval_cons_succ]
-    rw [Algebra.inv_hom s.inv]
-    rw [Algebra.op_left_comm s.op]
+    rw [Equational.inv_hom s.inv]
+    rw [Equational.op_left_comm s.op]
   | (ap, an), Nat.succ n =>
     rw [CommMonoid.Expr.eval_cons_succ]
-    rw [Algebra.inv_hom s.inv]
-    rw [Algebra.op_left_comm s.op]
+    rw [Equational.inv_hom s.inv]
+    rw [Equational.op_left_comm s.op]
 
 private theorem eval_mk [CommGroup s] {xs : List α} (a b : CommMonoid.Expr xs) : eval s (mk a b) = s.op (a.eval s.toMonoidSig) (s.inv (b.eval s.toMonoidSig)) := by
   induction xs with
@@ -195,23 +195,23 @@ private theorem eval_mk [CommGroup s] {xs : List α} (a b : CommMonoid.Expr xs) 
         rw [subNatNat_zero_succ, eval_cons_neg_succ]
         rw [←subNatNat_zero_left n, ih']
         rw [CommMonoid.Expr.eval_cons_zero]
-        rw [Algebra.inv_hom s.inv]
-        rw [Algebra.op_left_comm s.op]
+        rw [Equational.inv_hom s.inv]
+        rw [Equational.op_left_comm s.op]
       | succ_zero m ih' =>
         rw [CommMonoid.Expr.eval_cons_succ]
         rw [CommMonoid.Expr.eval_cons_zero]
         rw [subNatNat_succ_zero, eval_cons_pos_succ]
         rw [←subNatNat_zero_right m, ih']
         rw [CommMonoid.Expr.eval_cons_zero]
-        rw [Algebra.op_assoc s.op]
+        rw [Equational.op_assoc s.op]
       | succ_succ m n ih' =>
         rw [CommMonoid.Expr.eval_cons_succ]
         rw [CommMonoid.Expr.eval_cons_succ]
         rw [subNatNat_succ_succ, ih']
-        rw [Algebra.inv_hom s.inv]
-        rw [Algebra.op_cross_comm s.op]
-        rw [Algebra.op_right_inv s.op]
-        rw [Algebra.op_left_id s.op]
+        rw [Equational.inv_hom s.inv]
+        rw [Equational.op_cross_comm s.op]
+        rw [Equational.op_right_inv s.op]
+        rw [Equational.op_left_id s.op]
 
 public theorem eval_lift {x : α} {xs : List α} (a : Expr xs) : eval s (Expr.lift x a) = eval s a := by
   rw [eval_cons_zero]
@@ -219,7 +219,7 @@ public theorem eval_lift {x : α} {xs : List α} (a : Expr xs) : eval s (Expr.li
 public theorem eval_id [CommGroup s] : ∀ {xs : List α}, eval s (Expr.id (xs:=xs)) = s.id
 | [] => by
   simp only [Expr.id, eval, split_nil]
-  rw [Algebra.op_right_inv s.op]
+  rw [Equational.op_right_inv s.op]
 | _::_ => by
   unfold Expr.id
   rw [eval_cons_zero]
@@ -230,8 +230,8 @@ public theorem eval_inv [CommGroup s] {xs : List α}  (a : Expr xs) : eval s (Ex
   rw [inv_mk]
   rw [eval_mk]
   rw [eval_mk]
-  rw [Algebra.inv_op s.inv]
-  rw [Algebra.inv_invol s.inv]
+  rw [Equational.inv_op s.inv]
+  rw [Equational.inv_invol s.inv]
 
 @[simp] public theorem eval_op [CommGroup s] {xs : List α} (a b : Expr xs) : eval s (Expr.op a b) = s.op (eval s a) (eval s b) := by
   rw [←mk_split a, ←mk_split b]
@@ -241,8 +241,8 @@ public theorem eval_inv [CommGroup s] {xs : List α}  (a : Expr xs) : eval s (Ex
   rw [eval_mk]
   rw [CommMonoid.Expr.eval_op]
   rw [CommMonoid.Expr.eval_op]
-  rw [Algebra.op_cross_comm s.op]
-  rw [Algebra.inv_hom s.inv]
+  rw [Equational.op_cross_comm s.op]
+  rw [Equational.inv_hom s.inv]
 
 end Eval
 
@@ -296,7 +296,7 @@ public instance (priority:=low) instVarLift (x y : α) (xs : List α) [Var s y x
 
 public instance instVarSelf (x : α) (xs : List α) : Var s x (x :: xs) where
   expr := Expr.cons 1 Expr.id
-  eval_eq := by rw [Expr.eval_cons_one, Expr.eval_id, Algebra.op_right_id s.op]
+  eval_eq := by rw [Expr.eval_cons_one, Expr.eval_id, Equational.op_right_id s.op]
 
 public instance instOp (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y xs] : Reflect s (no_index (s.op x y)) xs where
   expr := Expr.op (expr s x) (expr s y)
@@ -324,4 +324,4 @@ scoped macro "comm_group " s:term : tactic => `(tactic| reflect $s using CommGro
 
 end
 
-end Algebra.CommGroup
+end Equational.CommGroup

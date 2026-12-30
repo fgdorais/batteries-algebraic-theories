@@ -8,7 +8,7 @@ public meta import BatteriesAlgebraicTheories.Reflection.Tactic
 public import Batteries.Data.Nat.Basic
 public import BatteriesAlgebraicTheories.Theories.Monoid
 
-namespace Algebra.CommMonoid
+namespace Equational.CommMonoid
 
 public inductive Expr {α : Type _} : List α → Type _
 | nil : Expr []
@@ -61,7 +61,7 @@ public def eval : {xs : List α} → Expr xs → α
     match a, b with
     | nil, nil =>
       unfold eval
-      rw [Algebra.op_left_id s.op]
+      rw [Equational.op_left_id s.op]
   | cons x xs ihxs =>
     match a, b with
     | cons m a, cons n b =>
@@ -81,7 +81,7 @@ public def eval : {xs : List α} → Expr xs → α
         _ = s.op x (eval s (cons n (Expr.op a b))) := by rw [eval_cons_succ]
         _ = s.op x (eval s ((Expr.op (cons 0 a) (cons n b)))) := by rw [Expr.op, Nat.zero_add]
         _ = s.op x (s.op (eval s (cons 0 a)) (eval s (cons n b))) := by rw [ih]
-        _ = s.op (eval s (cons 0 a)) (s.op x (eval s (cons n b))) := by rw [Algebra.op_left_comm s.op]
+        _ = s.op (eval s (cons 0 a)) (s.op x (eval s (cons n b))) := by rw [Equational.op_left_comm s.op]
         _ = s.op (eval s (cons 0 a)) (eval s (cons (n + 1) b)) := by rw [eval_cons_succ]
       | succ_zero m ih =>
         calc
@@ -90,7 +90,7 @@ public def eval : {xs : List α} → Expr xs → α
         _ = s.op x (eval s (cons (m + 0) (Expr.op a b))) := by rw [eval_cons_succ, Nat.add_zero]
         _ = s.op x (eval s (Expr.op (cons m a) (cons 0 b))) := by rw [Expr.op]
         _ = s.op x (s.op (eval s (cons m a)) (eval s (cons 0 b))) := by rw [ih]
-        _ = s.op (s.op x (eval s (cons m a))) (eval s (cons 0 b)) := by rw [Algebra.op_assoc s.op]
+        _ = s.op (s.op x (eval s (cons m a))) (eval s (cons 0 b)) := by rw [Equational.op_assoc s.op]
         _ = s.op (eval s (cons (m + 1) a)) (eval s (cons 0 b)) := by rw [eval_cons_succ]
       | succ_succ m n ih =>
         calc
@@ -100,8 +100,8 @@ public def eval : {xs : List α} → Expr xs → α
         _ = s.op x (s.op x (eval s (cons (m + n) (Expr.op a b)))) := by rw [eval_cons_succ, eval_cons_succ]
         _ = s.op x (s.op x (eval s (Expr.op (cons m a) (cons n b)))) := by rw [Expr.op]
         _ = s.op x (s.op x (s.op (eval s (cons m a)) (eval s (cons n b)))) := by rw [ih]
-        _ = s.op (s.op x x) (s.op (eval s (cons m a)) (eval s (cons n b))) := by rw [Algebra.op_assoc s.op]
-        _ = s.op (s.op x (eval s (cons m a))) (s.op x (eval s (cons n b))) := by rw [Algebra.op_cross_comm s.op]
+        _ = s.op (s.op x x) (s.op (eval s (cons m a)) (eval s (cons n b))) := by rw [Equational.op_assoc s.op]
+        _ = s.op (s.op x (eval s (cons m a))) (s.op x (eval s (cons n b))) := by rw [Equational.op_cross_comm s.op]
         _ = s.op (eval s (cons (m + 1) a)) (eval s (cons (n + 1) b)) := by rw [eval_cons_succ, eval_cons_succ]
 
 end Eval
@@ -150,7 +150,7 @@ public instance (priority:=low) instVarLift (x y : α) (xs : List α) [Var s y x
 
 public instance instVarSelf (x : α) (xs : List α) : Var s x (x :: xs) where
   expr := Expr.cons 1 Expr.id
-  eval_eq := by simp; rw [Algebra.op_right_id s.op]
+  eval_eq := by simp; rw [Equational.op_right_id s.op]
 
 public instance instId {xs : List α} : Reflect s (no_index (s.id)) xs where
   expr := Expr.id
@@ -174,4 +174,4 @@ scoped macro "comm_monoid " s:term : tactic => `(tactic| reflect $s using CommMo
 
 end
 
-end Algebra.CommMonoid
+end Equational.CommMonoid
