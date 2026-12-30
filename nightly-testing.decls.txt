@@ -1536,6 +1536,92 @@ Equational.Reflection.instInhabitedTheory.default
 Equational.Reflection.instInhabitedTree.default	2441375318491340028
 Equational.Reflection.theoryExt	7719459184599793173
 Equational.Rig
+Equational.Rig.Expr
+Equational.Rig.Expr.add
+Equational.Rig.Expr.casesOn
+Equational.Rig.Expr.const_eq_zero	866799686491529134
+Equational.Rig.Expr.ctorIdx
+Equational.Rig.Expr.eq	3098354571922838911
+Equational.Rig.Expr.equiv
+Equational.Rig.Expr.eval	14823620672753884650
+Equational.Rig.Expr.evalAt	15985001332475306826
+Equational.Rig.Expr.evalAt_add	13844441163751490820
+Equational.Rig.Expr.evalAt_lift	4962797299703205438
+Equational.Rig.Expr.evalAt_map	6029084871450086725
+Equational.Rig.Expr.evalAt_mul	1121675183881190136
+Equational.Rig.Expr.evalAt_sig_var	3262658529466463750
+Equational.Rig.Expr.evalAt_var	7939193453499796777
+Equational.Rig.Expr.evalAt_zero	16997826383791582420
+Equational.Rig.Expr.eval_add	112855349580929110
+Equational.Rig.Expr.eval_eq_evalAt	17115337678496004443
+Equational.Rig.Expr.eval_lift	13415625367274934860
+Equational.Rig.Expr.eval_map	8015074094762194079
+Equational.Rig.Expr.eval_mul	9840951553508190995
+Equational.Rig.Expr.eval_var	5622888798677569271
+Equational.Rig.Expr.eval_zero	12304106943159425552
+Equational.Rig.Expr.hom_eq_evalAt	18119315409578244469
+Equational.Rig.Expr.hom_evalAt	8020325970027597182
+Equational.Rig.Expr.instCancelRigSig	8280632304372429233
+Equational.Rig.Expr.instCategoryHomListMapForallSigSigMap	2087955704447811026
+Equational.Rig.Expr.instDecidableEq
+Equational.Rig.Expr.instRigHomConsSigLift	13236504270232021390
+Equational.Rig.Expr.instRigHomExprSigSigVal	13036660402955054693
+Equational.Rig.Expr.instRigHomSigEvalAt	12692765087134196935
+Equational.Rig.Expr.instRigHomSigInvFunMapEquiv	6926849843730910327
+Equational.Rig.Expr.instRigHomSigMap	6401919232826701143
+Equational.Rig.Expr.instRigHomSigToFunMapEquiv	12252218928989950828
+Equational.Rig.Expr.instSig	4246044666783535767
+Equational.Rig.Expr.lift
+Equational.Rig.Expr.lift_eq_map	15235582819355037222
+Equational.Rig.Expr.map
+Equational.Rig.Expr.mapEquiv
+Equational.Rig.Expr.map_add	942970549987605933
+Equational.Rig.Expr.map_id	3973662997326366402
+Equational.Rig.Expr.map_map	6823387524771230378
+Equational.Rig.Expr.map_mul	1595835462686847258
+Equational.Rig.Expr.map_var	8353148519755165577
+Equational.Rig.Expr.mk
+Equational.Rig.Expr.mk.inj	8603745520285305404
+Equational.Rig.Expr.mk.injEq	15665909757027729718
+Equational.Rig.Expr.mk.noConfusion
+Equational.Rig.Expr.mk.sizeOf_spec	4420253486203908532
+Equational.Rig.Expr.mul
+Equational.Rig.Expr.noConfusion
+Equational.Rig.Expr.noConfusionType
+Equational.Rig.Expr.rec
+Equational.Rig.Expr.recOn
+Equational.Rig.Expr.sig
+Equational.Rig.Expr.val
+Equational.Rig.Expr.val_map	1740177306379472594
+Equational.Rig.Expr.var
+Equational.Rig.Expr.zero
+Equational.Rig.Reflect
+Equational.Rig.Reflect.Var
+Equational.Rig.Reflect.Var.casesOn
+Equational.Rig.Reflect.Var.ctorIdx
+Equational.Rig.Reflect.Var.mk
+Equational.Rig.Reflect.Var.mk.noConfusion
+Equational.Rig.Reflect.Var.noConfusion
+Equational.Rig.Reflect.Var.noConfusionType
+Equational.Rig.Reflect.Var.rec
+Equational.Rig.Reflect.Var.recOn
+Equational.Rig.Reflect.Var.toReflect
+Equational.Rig.Reflect.casesOn
+Equational.Rig.Reflect.ctorIdx
+Equational.Rig.Reflect.eq	7429631825406798220
+Equational.Rig.Reflect.eval_eq	7429631825406798220
+Equational.Rig.Reflect.expr
+Equational.Rig.Reflect.instAdd
+Equational.Rig.Reflect.instMul
+Equational.Rig.Reflect.instVarLift
+Equational.Rig.Reflect.instVarSelf
+Equational.Rig.Reflect.instZero
+Equational.Rig.Reflect.mk
+Equational.Rig.Reflect.mk.noConfusion
+Equational.Rig.Reflect.noConfusion
+Equational.Rig.Reflect.noConfusionType
+Equational.Rig.Reflect.rec
+Equational.Rig.Reflect.recOn
 Equational.Rig.add_right_id	10836887948746789367
 Equational.Rig.casesOn
 Equational.Rig.infer
@@ -1546,6 +1632,8 @@ Equational.Rig.mul_left_zero	14413931124006054775
 Equational.Rig.mul_right_zero	6419399866641086818
 Equational.Rig.rec
 Equational.Rig.recOn
+Equational.Rig.reflect	12781209953330767030
+Equational.Rig.tacticRig_	2580921258152825194
 Equational.Rig.toAddCommMonoid	14226550969478623170
 Equational.Rig.toSemiring	10492496688333900503
 Equational.RigHom

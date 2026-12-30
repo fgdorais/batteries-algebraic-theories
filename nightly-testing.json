@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/batteries-equational",
  "branch": "nightly-testing",
- "sha": "1123419a2d26787fed47b172b10ab248d5161ad7",
- "run": "https://github.com/fgdorais/batteries-equational/actions/runs/52858194690",
- "time": "2026-12-30T23:03:45+00:00",
+ "sha": "e9d18ad65805c618eb477a1d815d68871b51bedb",
+ "run": "https://github.com/fgdorais/batteries-equational/actions/runs/52862602146",
+ "time": "2026-12-30T23:33:13+00:00",
  "toolchain": "leanprover/lean4:nightly-2026-12-29",
  "packages": [
   {
@@ -36,6 +36,7 @@
   "BatteriesEquational.Reflection.Monoid",
   "BatteriesEquational.Reflection.NCPolynomial",
   "BatteriesEquational.Reflection.Polynomial",
+  "BatteriesEquational.Reflection.Rig",
   "BatteriesEquational.Reflection.Semigroup",
   "BatteriesEquational.Reflection.Tactic",
   "BatteriesEquational.Reflection.UnitalCommRig",
@@ -72,6 +73,7 @@
   "BatteriesEquationalTest.Reflection.NCPolynomial",
   "BatteriesEquationalTest.Reflection.NewTheories",
   "BatteriesEquationalTest.Reflection.Polynomial",
+  "BatteriesEquationalTest.Reflection.Rig",
   "BatteriesEquationalTest.Reflection.Semigroup",
   "BatteriesEquationalTest.Reflection.Tactic",
   "BatteriesEquationalTest.Reflection.UnitalCommRig",
@@ -81,8 +83,8 @@
   "BatteriesEquationalTest.Reflection.UnitalRing"
  ],
  "declarations": {
-  "count": 3369,
-  "sha256": "165a6b22bc40af7c69c3541e1513568949951845fc0aa1215ba7a6614e2e60be",
+  "count": 3500,
+  "sha256": "530dfca71bdc55de2da1c47ceb65b3c9d8f125c40517a2ddd007fcd0454d3fbc",
   "file": "nightly-testing.decls.txt"
  }
 }
