@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/batteries-algebraic-theories",
  "branch": "main",
- "sha": "117aa6dcb76c5b930130c6b6730dd924c0f89eef",
- "run": "https://github.com/fgdorais/batteries-algebraic-theories/actions/runs/52640226392",
- "time": "2026-12-29T23:51:27+00:00",
+ "sha": "96a518d8db2ffb07a096446c6d840a259ab03814",
+ "run": "https://github.com/fgdorais/batteries-algebraic-theories/actions/runs/52645625889",
+ "time": "2026-12-30T00:26:53+00:00",
  "toolchain": "leanprover/lean4:v4.38.0-rc2",
  "packages": [
   {
