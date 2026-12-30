@@ -8,5 +8,6 @@ import BatteriesEquationalTest.Reflection.CommSemigroup
 import BatteriesEquationalTest.Reflection.Group
 import BatteriesEquationalTest.Reflection.Monoid
 import BatteriesEquationalTest.Reflection.NewTheories
+import BatteriesEquationalTest.Reflection.Polynomial
 import BatteriesEquationalTest.Reflection.Semigroup
 import BatteriesEquationalTest.Reflection.Tactic
