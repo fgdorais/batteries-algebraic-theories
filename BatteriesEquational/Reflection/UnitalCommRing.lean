@@ -9,8 +9,8 @@ public meta import BatteriesEquational.Reflection.Tactic
 public import BatteriesEquational.Categories
 public import BatteriesEquational.Instances
 public import BatteriesEquational.Theories.UnitalRing
-public import BatteriesEquational.Reflection.CommGroup
 public import BatteriesEquational.Reflection.Polynomial
+import all BatteriesEquational.Reflection.AdjoinOne
 import all BatteriesEquational.Reflection.Polynomial
 
 /-! The free unital commutative ring consists of the polynomials with integer coefficients. The
@@ -26,76 +26,9 @@ variable {β γ : Type _} (s : UnitalRingSig β) (t : UnitalRingSig γ)
 private theorem ofRigHom [UnitalCommRing s] [UnitalCommRing t] (h : β → γ) (hh : UnitalRigHom s.toUnitalRigSig t.toUnitalRigSig h) :
     UnitalRingHom s t h where
   toUnitalRigHom := hh
-  neg_hom x := by
-    apply op_right_cancel t.add (h x)
-    rw [op_left_inv t.add]
-    refine (hh.add_hom _ _).symm.trans (.trans (congrArg h ?_) hh.zero_hom)
-    exact op_left_inv s.add x
+  neg_hom := Internal.rigHom_neg s.toRingSig t.toRingSig h
 
 end Hom
-
-section IntHom
-variable {β : Type _} (s : UnitalRingSig β)
-
-/-- The integers in a unital ring, as multiples of one. -/
-private def intHom (n : Int) : β := CommGroup.Expr.evalAt (xs:=[()]) s.toAddGroupSig (fun _ => s.one) (.cons n .nil)
-
-private theorem intHom_one [UnitalCommRing s] : intHom s 1 = s.one :=
-  CommGroup.Expr.evalAt_var (xs:=[()]) s.toAddGroupSig (fun _ => s.one) .head
-
-private instance instAddHom [UnitalCommRing s] : GroupHom Int.sig.toAddGroupSig s.toAddGroupSig (intHom s) where
-  op_hom m n := CommGroup.Expr.evalAt_op s.toAddGroupSig _ (.cons m .nil) (.cons n .nil)
-  id_hom := CommGroup.Expr.evalAt_id s.toAddGroupSig _
-  inv_hom n := CommGroup.Expr.evalAt_inv s.toAddGroupSig _ (.cons n .nil)
-
-/-- Additive maps from the integers are determined by the value at one. -/
-private theorem addHom_ext (g h : Int → β) (hg : GroupHom Int.sig.toAddGroupSig s.toAddGroupSig g)
-    (hh : GroupHom Int.sig.toAddGroupSig s.toAddGroupSig h) (w : g 1 = h 1) (n : Int) : g n = h n := by
-  let r : CommGroup.Expr [()] → Int | .cons n .nil => n
-  have e (g : Int → β) (hg : GroupHom Int.sig.toAddGroupSig s.toAddGroupSig g) :
-      g n = CommGroup.Expr.evalAt s.toAddGroupSig (fun i => g (r (.var i))) (.cons n .nil) :=
-    have : GroupHom (CommGroup.Expr.sig [()]) s.toAddGroupSig (fun a => g (r a)) := {
-      op_hom := fun | .cons _ .nil, .cons _ .nil => hg.op_hom _ _
-      id_hom := hg.id_hom
-      inv_hom := fun | .cons _ .nil => hg.inv_hom _ }
-    CommGroup.Expr.hom_eq_evalAt s.toAddGroupSig (fun a => g (r a)) (.cons n .nil)
-  rw [e g hg, e h hh]
-  congr 1
-  funext i
-  cases i with
-  | head => exact w
-  | tail i => cases i
-
-private theorem mul_right_neg [UnitalCommRing s] (x y : β) : s.mul x (s.neg y) = s.neg (s.mul x y) := by
-  apply op_right_cancel s.add (s.mul x y)
-  rw [← op_left_distrib s.mul, op_left_inv s.add, op_left_inv s.add, op_right_nil s.mul]
-
-private theorem intHom_mul [UnitalCommRing s] (m n : Int) : intHom s (m * n) = s.mul (intHom s m) (intHom s n) := by
-  have i := instAddHom s
-  refine addHom_ext s (fun n => intHom s (m * n)) (fun n => s.mul (intHom s m) (intHom s n)) ?_ ?_ ?_ n
-  · exact {
-      op_hom a b := (congrArg (intHom s) (Int.mul_add m a b)).trans (i.op_hom _ _)
-      id_hom := (congrArg (intHom s) (Int.mul_zero m)).trans i.id_hom
-      inv_hom a := (congrArg (intHom s) (Int.mul_neg m a)).trans (i.inv_hom _) }
-  · exact {
-      op_hom a b := (congrArg (s.mul _) (i.op_hom a b)).trans (op_left_distrib s.mul _ _ _)
-      id_hom := (congrArg (s.mul _) i.id_hom).trans (op_right_nil s.mul _)
-      inv_hom a := (congrArg (s.mul _) (i.inv_hom a)).trans (mul_right_neg s _ _) }
-  · simp only [Int.mul_one, intHom_one, op_right_id s.mul]
-
-private instance [UnitalCommRing s] : UnitalRigHom Int.sig.toUnitalRigSig s.toUnitalRigSig (intHom s) where
-  add_hom := (instAddHom s).op_hom
-  mul_hom := intHom_mul s
-  zero_hom := (instAddHom s).id_hom
-  one_hom := intHom_one s
-
-private theorem hom_eq_intHom [UnitalCommRing s] (h : Int → β) [hh : UnitalRigHom Int.sig.toUnitalRigSig s.toUnitalRigSig h] (n : Int) :
-    h n = intHom s n :=
-  have hr := ofRigHom Int.sig s h hh
-  addHom_ext s h (intHom s) { op_hom := hr.add_hom, id_hom := hr.zero_hom, inv_hom := hr.neg_hom } (instAddHom s)
-    (hr.one_hom.trans (intHom_one s).symm) n
-
-end IntHom
 
 /-- The free unital commutative ring: polynomials with integer coefficients and one variable for
 each position of the list. -/
@@ -168,10 +101,10 @@ section EvalAt
 variable {α} {β : Type _} {xs : List α} (s : UnitalRingSig β)
 
 /-- Evaluation with any values for the generators. -/
-public def evalAt : (Index xs → β) → Expr xs → β := Internal.MPoly.evalAt s.toUnitalRigSig (intHom s)
+public def evalAt : (Index xs → β) → Expr xs → β := Internal.MPoly.evalAt s.toUnitalRigSig (Internal.intMul s.toRingSig · s.one)
 
 public instance [UnitalCommRing s] (f : Index xs → β) : UnitalRingHom (sig xs) s (evalAt s f) :=
-  ofRigHom (sig xs) s (evalAt s f) (Internal.MPoly.instHom s.toUnitalRigSig (intHom s) f)
+  ofRigHom (sig xs) s (evalAt s f) (Internal.MPoly.instHom s.toUnitalRigSig (Internal.intMul s.toRingSig · s.one) f)
 
 @[simp] public theorem evalAt_lift [UnitalCommRing s] {x : α} (f : Index (x :: xs) → β) (a : Expr xs) :
     evalAt s f (lift x a) = evalAt s (fun i => f i.tail) a := Internal.MPoly.evalAt_lift ..
@@ -229,7 +162,7 @@ public theorem hom_eq_evalAt [UnitalCommRing s] (h : Expr xs → β) [hh : Unita
     h a = evalAt s (fun i => h (var i)) a :=
   have : UnitalRigHom (Internal.MPoly.sig Int.sig.toUnitalRigSig xs) s.toUnitalRigSig h := hh.toUnitalRigHom
   have := UnitalRigHom.comp Int.sig.toUnitalRigSig (Internal.MPoly.sig Int.sig.toUnitalRigSig xs) s.toUnitalRigSig h (Internal.MPoly.const _)
-  Internal.MPoly.hom_eq_evalAt s.toUnitalRigSig (intHom s) h (hom_eq_intHom s _) a
+  Internal.MPoly.hom_eq_evalAt s.toUnitalRigSig (Internal.intMul s.toRingSig · s.one) h (Internal.hom_eq_intMul_one s _) a
 
 /-- A homomorphism after evaluation is evaluation at the images of the values. -/
 public theorem hom_evalAt [UnitalCommRing s] [UnitalCommRing t] (h : β → γ) [UnitalRingHom s t h] (f : Index xs → β) (a : Expr xs) :

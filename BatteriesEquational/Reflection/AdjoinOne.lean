@@ -6,6 +6,7 @@ module
 
 public import BatteriesEquational.Instances
 public import BatteriesEquational.Morphisms
+import BatteriesEquational.Reflection.CommGroup
 import BatteriesEquational.Reflection.CommMonoid
 import all BatteriesEquational.Reflection.Polynomial
 
@@ -166,5 +167,116 @@ theorem hom_eq_natMul_one (u : UnitalRigSig β) (h : Nat → β) [hh : UnitalRig
 | n+1 => by rw [natMul, ← hom_eq_natMul_one u h n, ← UnitalRigHom.one Nat.sig u h]; exact hh.add_hom n 1
 
 end NatMul
+
+section Neg
+variable {β γ : Type _} (s : RingSig β) (t : RingSig γ)
+
+/-- A homomorphism of rigs between commutative rings preserves negation. -/
+theorem rigHom_neg [CommRing s] [CommRing t] (h : β → γ) [hh : RigHom s.toRigSig t.toRigSig h] (x : β) : h (s.neg x) = t.neg (h x) := by
+  apply op_right_cancel t.add (h x)
+  rw [op_left_inv t.add]
+  refine (hh.add_hom _ _).symm.trans (.trans (congrArg h ?_) hh.zero_hom)
+  exact op_left_inv s.add x
+
+theorem neg_mul [CommRing s] (x y : β) : s.mul (s.neg x) y = s.neg (s.mul x y) := by
+  apply op_right_cancel s.add (s.mul x y)
+  rw [← op_right_distrib s.mul, op_left_inv s.add, op_left_inv s.add, op_left_nil s.mul]
+
+end Neg
+
+section IntMul
+variable {β : Type _} (s : RingSig β)
+
+/-- Multiples by integers. -/
+def intMul (n : Int) (x : β) : β := CommGroup.Expr.evalAt (xs:=[()]) s.toAddGroupSig (fun _ => x) (.cons n .nil)
+
+theorem intMul_hom [CommRing s] (x : β) : GroupHom Int.sig.toAddGroupSig s.toAddGroupSig (intMul s · x) where
+  op_hom m n := CommGroup.Expr.evalAt_op s.toAddGroupSig _ (.cons m .nil) (.cons n .nil)
+  id_hom := CommGroup.Expr.evalAt_id s.toAddGroupSig _
+  inv_hom n := CommGroup.Expr.evalAt_inv s.toAddGroupSig _ (.cons n .nil)
+
+theorem one_intMul [CommRing s] (x : β) : intMul s 1 x = x :=
+  CommGroup.Expr.evalAt_var (xs:=[()]) s.toAddGroupSig (fun _ => x) .head
+
+/-- An additive map from the integers gives the multiples of its value at one. -/
+theorem addHom_eq_intMul (h : Int → β) (hh : GroupHom Int.sig.toAddGroupSig s.toAddGroupSig h) (n : Int) : h n = intMul s n (h 1) := by
+  let r : CommGroup.Expr [()] → Int | .cons n .nil => n
+  have : GroupHom (CommGroup.Expr.sig [()]) s.toAddGroupSig (fun a => h (r a)) := {
+    op_hom := fun | .cons _ .nil, .cons _ .nil => hh.op_hom _ _
+    id_hom := hh.id_hom
+    inv_hom := fun | .cons _ .nil => hh.inv_hom _ }
+  refine (CommGroup.Expr.hom_eq_evalAt s.toAddGroupSig (fun a => h (r a)) (.cons n .nil)).trans ?_
+  unfold intMul
+  congr 1
+  funext i
+  cases i with
+  | head => rfl
+  | tail i => cases i
+
+/-- The multiples by integers are an action on any commutative ring. -/
+theorem intMul_action [CommRing s] : Action Int.sig.toUnitalRigSig s.toRigSig (intMul s) where
+  add_act m n x := (intMul_hom s x).op_hom m n
+  mul_act m n x := by
+    have i := intMul_hom s x
+    refine (addHom_eq_intMul s (fun m => intMul s (m * n) x) ?_ m).trans (by rw [Int.one_mul])
+    exact {
+      op_hom a b := (congrArg (intMul s · x) (Int.add_mul a b n)).trans (i.op_hom ..)
+      id_hom := (congrArg (intMul s · x) (Int.zero_mul n)).trans i.id_hom
+      inv_hom a := (congrArg (intMul s · x) (Int.neg_mul a n)).trans (i.inv_hom _) }
+  one_act := one_intMul s
+  act_add n x y := by
+    have i := intMul_hom s x
+    have j := intMul_hom s y
+    refine .symm <| (addHom_eq_intMul s (fun n => s.add (intMul s n x) (intMul s n y)) ?_ n).trans (by rw [one_intMul, one_intMul])
+    exact {
+      op_hom a b := (congr (congrArg s.add (i.op_hom a b)) (j.op_hom a b)).trans (op_cross_comm s.add ..)
+      id_hom := (congr (congrArg s.add i.id_hom) j.id_hom).trans (op_right_id s.add _)
+      inv_hom a := (congr (congrArg s.add (i.inv_hom a)) (j.inv_hom a)).trans <| by
+        show s.add (s.neg _) (s.neg _) = s.neg (s.add _ _)
+        reflect s.toAddGroupSig }
+  act_mul n x y := by
+    have i := intMul_hom s x
+    refine .symm <| (addHom_eq_intMul s (fun n => s.mul (intMul s n x) y) ?_ n).trans (by rw [one_intMul])
+    exact {
+      op_hom a b := (congrArg (s.mul · y) (i.op_hom a b)).trans (op_right_distrib s.mul ..)
+      id_hom := (congrArg (s.mul · y) i.id_hom).trans (op_left_nil s.mul _)
+      inv_hom a := (congrArg (s.mul · y) (i.inv_hom a)).trans (neg_mul ..) }
+  zero_act x := (intMul_hom s x).id_hom
+  act_zero n := by
+    refine .symm (addHom_eq_intMul s (fun _ => s.zero) ?_ n)
+    exact {
+      op_hom _ _ := (op_right_id s.add _).symm
+      id_hom := rfl
+      inv_hom _ := by show s.zero = s.neg s.zero; reflect s.toAddGroupSig }
+
+/-- Homomorphisms keep multiples by integers. -/
+theorem hom_intMul {γ : Type _} (t : RingSig γ) [CommRing s] (h : β → γ) [hh : RingHom s t h] (n : Int) (x : β) :
+    h (intMul s n x) = intMul t n (h x) := by
+  have i := intMul_hom s x
+  refine (addHom_eq_intMul t (fun n => h (intMul s n x)) ?_ n).trans (by rw [one_intMul])
+  exact {
+    op_hom a b := (congrArg h (i.op_hom a b)).trans (hh.add_hom ..)
+    id_hom := (congrArg h i.id_hom).trans hh.zero_hom
+    inv_hom a := (congrArg h (i.inv_hom a)).trans (hh.neg_hom _) }
+
+/-- In a unital ring, multiples are products with a multiple of one. -/
+theorem intMul_eq_mul (u : UnitalRingSig β) [UnitalCommRing u] (n : Int) (x : β) :
+    intMul u.toRingSig n x = u.mul (intMul u.toRingSig n u.one) x := by
+  refine .trans ?_ ((intMul_action u.toRingSig).act_mul n u.one x)
+  exact congrArg _ (op_left_id u.toUnitalRigSig.mul x).symm
+
+instance intMul_one (u : UnitalRingSig β) [UnitalCommRing u] : UnitalRigHom Int.sig.toUnitalRigSig u.toUnitalRigSig (intMul u.toRingSig · u.one) where
+  add_hom := (intMul_hom u.toRingSig u.one).op_hom
+  mul_hom m n := ((intMul_action u.toRingSig).mul_act m n u.one).trans (intMul_eq_mul ..)
+  zero_hom := (intMul_hom u.toRingSig u.one).id_hom
+  one_hom := one_intMul u.toRingSig u.one
+
+/-- The integers have only one homomorphism to a unital commutative ring. -/
+theorem hom_eq_intMul_one (u : UnitalRingSig β) [UnitalCommRing u] (h : Int → β) [hh : UnitalRigHom Int.sig.toUnitalRigSig u.toUnitalRigSig h] (n : Int) :
+    h n = intMul u.toRingSig n u.one :=
+  (addHom_eq_intMul u.toRingSig h { op_hom := hh.add_hom, id_hom := hh.zero_hom, inv_hom := rigHom_neg Int.sig.toRingSig u.toRingSig h } n).trans
+    (congrArg _ hh.one_hom)
+
+end IntMul
 
 end Equational.Internal

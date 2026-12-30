@@ -5,6 +5,7 @@ import BatteriesEquationalTest.Morphisms
 import BatteriesEquationalTest.Reflection.CommGroup
 import BatteriesEquationalTest.Reflection.CommMonoid
 import BatteriesEquationalTest.Reflection.CommRig
+import BatteriesEquationalTest.Reflection.CommRing
 import BatteriesEquationalTest.Reflection.CommSemigroup
 import BatteriesEquationalTest.Reflection.Group
 import BatteriesEquationalTest.Reflection.Monoid
