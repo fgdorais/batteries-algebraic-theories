@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/batteries-equational",
  "branch": "nightly-testing",
- "sha": "62a797d70d0ef55f0be8aef97fae0bb34e7b7fe1",
- "run": "https://github.com/fgdorais/batteries-equational/actions/runs/52863346806",
- "time": "2026-12-30T23:38:13+00:00",
+ "sha": "8667fe27ea969b26c736ebaebb9434ca537ecd13",
+ "run": "https://github.com/fgdorais/batteries-equational/actions/runs/52863512093",
+ "time": "2026-12-30T23:39:51+00:00",
  "toolchain": "leanprover/lean4:nightly-2026-12-29",
  "packages": [
   {
@@ -39,12 +39,14 @@
   "BatteriesEquational.Reflection.Rig",
   "BatteriesEquational.Reflection.Ring",
   "BatteriesEquational.Reflection.Semigroup",
+  "BatteriesEquational.Reflection.Semiring",
   "BatteriesEquational.Reflection.Tactic",
   "BatteriesEquational.Reflection.UnitalCommRig",
   "BatteriesEquational.Reflection.UnitalCommRing",
   "BatteriesEquational.Reflection.UnitalCommSemiring",
   "BatteriesEquational.Reflection.UnitalRig",
   "BatteriesEquational.Reflection.UnitalRing",
+  "BatteriesEquational.Reflection.UnitalSemiring",
   "BatteriesEquational.Signatures",
   "BatteriesEquational.Theories",
   "BatteriesEquational.Theories.Basic",
@@ -77,16 +79,18 @@
   "BatteriesEquationalTest.Reflection.Rig",
   "BatteriesEquationalTest.Reflection.Ring",
   "BatteriesEquationalTest.Reflection.Semigroup",
+  "BatteriesEquationalTest.Reflection.Semiring",
   "BatteriesEquationalTest.Reflection.Tactic",
   "BatteriesEquationalTest.Reflection.UnitalCommRig",
   "BatteriesEquationalTest.Reflection.UnitalCommRing",
   "BatteriesEquationalTest.Reflection.UnitalCommSemiring",
   "BatteriesEquationalTest.Reflection.UnitalRig",
-  "BatteriesEquationalTest.Reflection.UnitalRing"
+  "BatteriesEquationalTest.Reflection.UnitalRing",
+  "BatteriesEquationalTest.Reflection.UnitalSemiring"
  ],
  "declarations": {
-  "count": 3637,
-  "sha256": "f8ec150349f5cf817051c21ae08ddaba3480a60b9fdeb31b491dd8333ac338dc",
+  "count": 3907,
+  "sha256": "21aa13482fd45ff81cb3570588ee404329e2dd8e8fdcfae1e4aad9378d273536",
   "file": "nightly-testing.decls.txt"
  }
 }
