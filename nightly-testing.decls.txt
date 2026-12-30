@@ -753,16 +753,28 @@ Equational.Monoid.Expr.ctorElimType
 Equational.Monoid.Expr.ctorIdx
 Equational.Monoid.Expr.equiv
 Equational.Monoid.Expr.eval	2744303032298616354
+Equational.Monoid.Expr.evalAt	13929953499254231238
+Equational.Monoid.Expr.evalAt_id	11905008663449827547
+Equational.Monoid.Expr.evalAt_map	15947439157115671670
+Equational.Monoid.Expr.evalAt_ofSemigroup	16487056309629724791
+Equational.Monoid.Expr.evalAt_op	14558084463744205770
+Equational.Monoid.Expr.evalAt_sig_var	11273941993773882782
+Equational.Monoid.Expr.evalAt_var	12508745278778078911
+Equational.Monoid.Expr.eval_eq_evalAt	8611801012719513041
 Equational.Monoid.Expr.eval_id	7816424364072000631
 Equational.Monoid.Expr.eval_lift	10042590764354452290
 Equational.Monoid.Expr.eval_map	13563550912604162440
 Equational.Monoid.Expr.eval_ofSemigroup	14381944571909687665
 Equational.Monoid.Expr.eval_op	13634587761160303588
+Equational.Monoid.Expr.eval_var	18125844434150130302
+Equational.Monoid.Expr.hom_eq_evalAt	14024320607412830297
+Equational.Monoid.Expr.hom_evalAt	473591450523231981
 Equational.Monoid.Expr.id
 Equational.Monoid.Expr.id.elim
 Equational.Monoid.Expr.id.sizeOf_spec	17961111531687644333
 Equational.Monoid.Expr.instCategoryHomListMapForallSigSigMap	8908865457428806085
 Equational.Monoid.Expr.instDecidableEq
+Equational.Monoid.Expr.instMonoidHomSigEvalAt	10753222093316605257
 Equational.Monoid.Expr.instMonoidHomSigInvFunMapEquiv	11821778315522258500
 Equational.Monoid.Expr.instMonoidHomSigMap	1676794049721625750
 Equational.Monoid.Expr.instMonoidHomSigToFunMapEquiv	9703769275059080183
@@ -770,9 +782,11 @@ Equational.Monoid.Expr.instSig	18151189702678018454
 Equational.Monoid.Expr.lift
 Equational.Monoid.Expr.map
 Equational.Monoid.Expr.mapEquiv
+Equational.Monoid.Expr.map_eq_evalAt	18391116866340946943
 Equational.Monoid.Expr.map_id	4297191453391930445
 Equational.Monoid.Expr.map_map	162896906048819530
 Equational.Monoid.Expr.map_op	11477840522853708569
+Equational.Monoid.Expr.map_var	18118359904473590187
 Equational.Monoid.Expr.noConfusion
 Equational.Monoid.Expr.noConfusionType
 Equational.Monoid.Expr.ofSemigroup
@@ -786,6 +800,7 @@ Equational.Monoid.Expr.op_assoc	8642841617224313718
 Equational.Monoid.Expr.rec
 Equational.Monoid.Expr.recOn
 Equational.Monoid.Expr.sig
+Equational.Monoid.Expr.var
 Equational.Monoid.Reflect
 Equational.Monoid.Reflect.Var
 Equational.Monoid.Reflect.Var.casesOn
@@ -1093,13 +1108,23 @@ Equational.Semigroup.Expr.ctorElimType
 Equational.Semigroup.Expr.ctorIdx
 Equational.Semigroup.Expr.equiv
 Equational.Semigroup.Expr.eval	313375677146306718
+Equational.Semigroup.Expr.evalAt	5218721456415569355
+Equational.Semigroup.Expr.evalAt_app	16289582311675361230
+Equational.Semigroup.Expr.evalAt_map	14085235592237011052
+Equational.Semigroup.Expr.evalAt_op	8843006529897718468
+Equational.Semigroup.Expr.evalAt_sig_var	12032780917859494519
+Equational.Semigroup.Expr.evalAt_var	510085359503596102
 Equational.Semigroup.Expr.eval_app	3601072797529856787
+Equational.Semigroup.Expr.eval_eq_evalAt	2764238200445747832
 Equational.Semigroup.Expr.eval_lift	16959727328513220518
 Equational.Semigroup.Expr.eval_map	4179673056515364733
 Equational.Semigroup.Expr.eval_op	16643015724381021453
 Equational.Semigroup.Expr.eval_var	10630538607434197261
+Equational.Semigroup.Expr.hom_eq_evalAt	12357559715008071509
+Equational.Semigroup.Expr.hom_evalAt	8265086601035321237
 Equational.Semigroup.Expr.instCategoryHomListMapForallSigSigMap	13380174354716669652
 Equational.Semigroup.Expr.instDecidableEq
+Equational.Semigroup.Expr.instSemigroupHomSigEvalAt	16810020458176669578
 Equational.Semigroup.Expr.instSemigroupHomSigInvFunMapEquiv	68100725462588892
 Equational.Semigroup.Expr.instSemigroupHomSigMap	9346644292328736379
 Equational.Semigroup.Expr.instSemigroupHomSigToFunMapEquiv	2225519025801678148
@@ -1107,6 +1132,7 @@ Equational.Semigroup.Expr.instSig	9044361005430183807
 Equational.Semigroup.Expr.lift
 Equational.Semigroup.Expr.map
 Equational.Semigroup.Expr.mapEquiv
+Equational.Semigroup.Expr.map_eq_evalAt	11983027906971325887
 Equational.Semigroup.Expr.map_id	14682765011881827274
 Equational.Semigroup.Expr.map_map	9121307941041415782
 Equational.Semigroup.Expr.map_op	17886595617150279948
