@@ -11,7 +11,7 @@ open Algebra
 
 /-! Each implication between homomorphism classes for categories should be found by instance search. -/
 
-section
+section Category
 variable {α α' : Type _} {β : α → α → Sort _} {β' : α' → α' → Sort _}
   (f : α → α') (h : {{a b : α}} → β a b → β' (f a) (f b)) (a : α)
 example (s : SemicategorySig β) (t : SemicategorySig β') [SemicategoryHom s t f h] :
@@ -20,7 +20,7 @@ example (s : CategorySig β) (t : CategorySig β') [CategoryHom s t f h] :
     SemicategoryHom s.toSemicategorySig t.toSemicategorySig f h := inferInstance
 example (s : CategorySig β) (t : CategorySig β') [CategoryHom s t f h] :
     MonoidHom (s.toMonoidSig a) (t.toMonoidSig (f a)) (h (a:=a) (b:=a)) := inferInstance
-end
+end Category
 
 /-! `List` is a functor from types to types. -/
 
