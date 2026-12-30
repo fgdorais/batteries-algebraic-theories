@@ -19,3 +19,4 @@ import BatteriesEquationalTest.Reflection.UnitalCommRig
 import BatteriesEquationalTest.Reflection.UnitalCommRing
 import BatteriesEquationalTest.Reflection.UnitalCommSemiring
 import BatteriesEquationalTest.Reflection.UnitalRig
+import BatteriesEquationalTest.Reflection.UnitalRing
