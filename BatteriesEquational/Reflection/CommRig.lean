@@ -190,7 +190,7 @@ private theorem ofWithOne_zero (a : Expr xs) : ofWithOne (Nat.sig.zero, a) = a.v
 
 private instance : UnitalRigHom (withOne (sig xs)) (UnitalCommRig.Expr.sig xs) ofWithOne :=
   let s := UnitalCommRig.Expr.sig xs
-  Internal.adjoinOne_extend _ _ _ s (Internal.natMul s.toRigSig · s.one) val fun n x =>
+  Internal.adjoinOne_extend _ _ _ s (Internal.natMul s.toRigSig · s.one) (Internal.natMul_one_comm s) val fun n x =>
     (Internal.hom_natMul (sig xs) s.toRigSig val n x).trans (Internal.natMul_eq_mul s n x.val)
 
 private theorem val_evalAt_sig {ys : List β} (f : Index xs → Index ys) (a : Expr xs) :

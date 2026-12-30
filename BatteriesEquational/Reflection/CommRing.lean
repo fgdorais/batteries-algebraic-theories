@@ -216,7 +216,7 @@ private instance : UnitalRingHom (withOne (sig xs)) (UnitalCommRing.Expr.sig xs)
   let s := UnitalCommRing.Expr.sig xs
   have hv : RingHom (sig xs) s.toRingSig val := inferInstance
   have : UnitalRigHom (withOne (sig xs)).toUnitalRigSig s.toUnitalRigSig ofWithOne :=
-    Internal.adjoinOne_extend _ _ _ s.toUnitalRigSig (Internal.intMul s.toRingSig · s.one) val (hh := hv.toRigHom) fun n x =>
+    Internal.adjoinOne_extend _ _ _ s.toUnitalRigSig (Internal.intMul s.toRingSig · s.one) (Internal.intMul_one_comm s) val (hh := hv.toRigHom) fun n x =>
       (Internal.hom_intMul (sig xs) s.toRingSig val n x).trans (Internal.intMul_eq_mul s n x.val)
   { toUnitalRigHom := this
     neg_hom := Internal.rigHom_neg (withOne (sig xs)).toRingSig s.toRingSig ofWithOne }
