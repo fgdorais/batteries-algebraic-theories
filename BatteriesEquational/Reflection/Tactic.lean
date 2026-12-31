@@ -195,6 +195,11 @@ meta partial def leaves (opened : Std.HashSet Nat) (t : Tree) (acc : Array Nat) 
   | .factor _ j t => if opened.contains j then leaves opened t acc else add (2*j+1)
   | .node _ _ ts => ts.foldl (init := acc) fun acc t => leaves opened t acc
 
+/-- Decide a proposition in the kernel, without a proof. -/
+meta def kernelDecide (p dec : Expr) : MetaM Expr := do
+  let e ← instantiateMVars (mkApp2 (mkConst ``Decidable.decide) p dec)
+  ofExceptKernelException <| Kernel.whnf (← getEnv) (← getLCtx) e
+
 mutual
 
 /-- Build the reflection of a term. The state has the proofs that sums are equal to the first one
@@ -229,10 +234,11 @@ meta partial def build (c : Context) (opened : Std.HashSet Nat) (xs : Expr)
     | .term i => es[i]!
     | .sub i => ts[i]!
 
-/-- Prove `a = b` by comparing normal forms, where only the coarse atoms in `opened` are broken up.
-Returns `none` if they are different. -/
-meta partial def compare (c : Context) (opened : Std.HashSet Nat) (a b : Expr) (ta tb : Tree) :
-    StateRefT (Std.HashMap Expr Expr) MetaM (Option Expr) := do
+/-- The comparison of the normal forms of `a` and `b`, where only the coarse atoms in `opened` are
+broken up: a proof that `a = b` if they are equal, the proposition that they are, and the instance
+that decides it. -/
+meta partial def comparison (c : Context) (opened : Std.HashSet Nat) (a b : Expr) (ta tb : Tree) :
+    StateRefT (Std.HashMap Expr Expr) MetaM (Expr × Expr × Expr) := do
   let ids := leaves opened tb (leaves opened ta #[])
   let atoms := ids.map fun i => if i % 2 == 0 then c.atoms[i/2]! else c.coarse[i/2]!.rep
   -- `tails[i]` is the list of atoms from `i` on
@@ -247,7 +253,13 @@ meta partial def compare (c : Context) (opened : Std.HashSet Nat) (a b : Expr) (
       ← build c opened xs vars tb]
   let .forallE _ eq _ _ ← whnfCore (← inferType pf)
     | throwError "`reflect` can't use {.ofConstName c.thy.thm}"
-  let dec ← synthInstance (mkApp (mkConst ``Decidable) eq)
+  return (pf, eq, ← synthInstance (mkApp (mkConst ``Decidable) eq))
+
+/-- Prove `a = b` by comparing normal forms, where only the coarse atoms in `opened` are broken up.
+Returns `none` if they are different. -/
+meta partial def compare (c : Context) (opened : Std.HashSet Nat) (a b : Expr) (ta tb : Tree) :
+    StateRefT (Std.HashMap Expr Expr) MetaM (Option Expr) := do
+  let (pf, eq, dec) ← comparison c opened a b ta tb
   -- the kernel compares the normal forms once, when it checks this lemma
   let lem? ← try
       let refl := mkApp2 (mkConst ``Eq.refl [1]) (mkConst ``Bool) (mkConst ``Bool.true)
@@ -256,10 +268,7 @@ meta partial def compare (c : Context) (opened : Std.HashSet Nat) (a b : Expr) (
       some <$> withOptions (Elab.async.set · false) (mkAuxTheorem eq h)
     catch _ => pure none
   if let some lem := lem? then return some (.app pf lem)
-  let value ← ofExceptKernelException <|
-    Kernel.whnf (← getEnv) (← getLCtx) <|
-      ← instantiateMVars (mkApp2 (mkConst ``Decidable.decide) eq dec)
-  unless value.isConstOf ``Bool.false do
+  unless (← kernelDecide eq dec).isConstOf ``Bool.false do
     throwError "`reflect` could not compare the normal forms of the two sides \
       of{indentExpr (← mkEq a b)}"
   return none
@@ -276,27 +285,227 @@ meta def lazyOps (thy : Theory) (rules : Array Rule) : MetaM (Array Lazy.Op) :=
         because it does not know the operation of {r.inst}"
     return op
 
-/-- Prove `a = b` in a theory, or return the atoms if the normal forms are different. -/
+/-! When an equation is not a law, the error message shows the part of it that is to blame. The two
+sides are compared from the outside in, and what they have in common is removed. The equation always
+follows from the one that is left, because operations preserve equality. So what is left is not a
+law either, whether or not the theory is cancellative. -/
+
+namespace Blame
+
+/-- A subterm, and how the theory sees it. -/
+meta abbrev Term := Expr × Tree
+
+/-- Whether two trees are the same. -/
+meta partial def same : Tree → Tree → Bool
+| .atom i, .atom j => i == j
+| .node r _ ts, .node r' _ us =>
+  r == r' && ts.size == us.size && (ts.zip us).all fun (t, u) => same t u
+| _, _ => false
+
+/-- The number of comparisons of normal forms that may be spent on an error message. -/
+meta def maxComparisons : Nat := 100
+
+/-- Whether `a = b` is a law. The state counts the comparisons that are left. When there are none,
+the answer is `false`, which only makes the error message less precise. -/
+meta def isLaw (c : Context) (a b : Term) : StateRefT Nat MetaM Bool := do
+  if same a.2 b.2 then return true
+  if (← get) == 0 then return false
+  modify (· - 1)
+  if c.thy.lazy then
+    let (_, _, _, outcome) ← Lazy.search c.thy.comm (← lazyOps c.thy c.rules) a.2 b.2
+    return outcome matches .law _
+  let (_, eq, dec) ← (comparison c {} a.1 b.1 a.2 b.2).run' {}
+  return (← kernelDecide eq dec).isConstOf ``Bool.true
+
+/-- Whether the operation of a rule is associative, and whether it is commutative. -/
+meta def assocComm (c : Context) (r : Nat) : StateRefT Nat MetaM (Bool × Bool) := do
+  let some form := c.rules[r]!.forms.head? | return (false, false)
+  unless c.rules[r]!.arity == 2 do return (false, false)
+  withLocalDeclsDND #[(`x, c.α), (`y, c.α), (`z, c.α)] fun atoms => do
+    let c := { c with atoms }
+    let op (a b : Term) : Term := (form.beta #[a.1, b.1], .node r #[a.1, b.1] #[a.2, b.2])
+    let x := (atoms[0]!, .atom 0)
+    let y := (atoms[1]!, .atom 1)
+    let z := (atoms[2]!, .atom 2)
+    return (← isLaw c (op (op x y) z) (op x (op y z)), ← isLaw c (op x y) (op y x))
+
+/-- The operands of an associative operation. -/
+meta partial def operands (r : Nat) (a : Term) : Array Term :=
+  match a.2 with
+  | .node r' xs ts => if r == r' then (xs.zip ts).flatMap (operands r) else #[a]
+  | _ => #[a]
+
+/-- Replace the operands of the operation at the root of `e`, keeping the notation if possible. -/
+meta def replaceOperands (rule : Rule) (e : Expr) (xs ys : Array Expr) : MetaM Expr := do
+  for e in [e.consumeMData] ++ (← unfoldNotation? e.consumeMData).toList do
+    if e.getAppNumArgs ≥ xs.size && e.getBoundedAppArgs xs.size == xs then
+      return mkAppN (e.getBoundedAppFn xs.size) ys
+  let some form := rule.forms.head? | return e
+  return form.beta ys
+
+/-- Remove operands of an associative operation. The state is the list of which ones to keep. -/
+meta partial def keepOperands (c : Context) (r : Nat) (a : Term) :
+    StateRefT (List Bool) MetaM (Option Term) := do
+  if let .node r' xs ts := a.2 then
+    if r == r' then
+      let kept := (← (xs.zip ts).mapM (keepOperands c r)).filterMap id
+      if kept.size < 2 then return kept[0]?
+      let ys := kept.map (·.1)
+      if ys == xs then return some a
+      return some (← replaceOperands c.rules[r]! a.1 xs ys, .node r ys (kept.map (·.2)))
+  let keep := (← get).headD true
+  modify (·.tail)
+  return if keep then some a else none
+
+/-- Find operands that the two sides have in common. At least one is kept on each side. Returns
+which ones to keep. -/
+meta def cancel (c : Context) (comm : Bool) (as bs : Array Term) :
+    StateRefT Nat MetaM (Array Bool × Array Bool) := do
+  let mut keepA := as.map fun _ => true
+  let mut keepB := bs.map fun _ => true
+  let mut left := min as.size bs.size - 1
+  if comm then
+    -- first look for operands that are written in the same way, which is cheaper
+    for eq in [fun a b => return same a.2 b.2, isLaw c] do
+      for i in [0:as.size] do
+        if left == 0 then break
+        unless keepA[i]! do continue
+        for j in [0:bs.size] do
+          if keepB[j]! then
+            if ← eq as[i]! bs[j]! then
+              keepA := keepA.set! i false
+              keepB := keepB.set! j false
+              left := left - 1
+              break
+  else
+    for back in [false, true] do
+      for k in [0:left] do
+        let i := if back then as.size - 1 - k else k
+        let j := if back then bs.size - 1 - k else k
+        unless ← isLaw c as[i]! bs[j]! do break
+        keepA := keepA.set! i false
+        keepB := keepB.set! j false
+        left := left - 1
+  return (keepA, keepB)
+
+/-- Find the smallest part of an equation that is to blame if it is not a law. -/
+meta partial def find (c : Context) (a b : Term) : StateRefT Nat MetaM (Term × Term) := do
+  checkSystem "reflect"
+  let (.node r xs ts, .node r' ys us) := (a.2, b.2) | return (a, b)
+  unless r == r' do return (a, b)
+  let (assoc, comm) ← assocComm c r
+  if assoc then
+    let (keepA, keepB) ← cancel c comm (operands r a) (operands r b)
+    let some a' ← (keepOperands c r a).run' keepA.toList | return (a, b)
+    let some b' ← (keepOperands c r b).run' keepB.toList | return (a, b)
+    -- if one operand is left on each side, then the difference is inside
+    if keepA.count true == 1 && keepB.count true == 1 then find c a' b' else return (a', b')
+  else
+    let mut different := #[]
+    for p in (xs.zip ts).zip (ys.zip us) do
+      unless ← isLaw c p.1 p.2 do different := different.push p
+    let #[(a', b')] := different | return (a, b)
+    find c a' b'
+
+/-- The operations and atoms in a tree. -/
+meta partial def nodes (a : Term) : Array Term :=
+  match a.2 with
+  | .node _ xs ts => #[a] ++ (xs.zip ts).flatMap nodes
+  | _ => #[a]
+
+/-- Write an operation of a ring in the notation of the given terms, if it occurs there. -/
+meta def mkOp (c : Context) (ops : Array Lazy.Op) (terms : Array Term) (op : Lazy.Op)
+    (ys : Array Expr) : MetaM (Option Expr) := do
+  let some r := ops.idxOf? op | return none
+  let rule := c.rules[r]!
+  let uses := terms.filterMap fun
+    | (e, .node r' xs _) => if r == r' then some (e.consumeMData, xs) else none
+    | _ => none
+  let direct? := uses.find? fun (e, xs) =>
+    e.getAppNumArgs ≥ xs.size && e.getBoundedAppArgs xs.size == xs
+  if let some (e, xs) := direct? <|> uses[0]? then return some (← replaceOperands rule e xs ys)
+  -- a zero or one that does not occur is written as a numeral, if it has one
+  let numeral? : Option Nat := match op with
+    | .zero => some 0
+    | .one => some 1
+    | _ => none
+  if let some n := numeral? then
+    if let some e ← observing? (mkNumeral c.α n) then
+      if (← rule.match? e).isSome then return some e
+  return rule.forms.head?.map (·.beta ys)
+
+/-- What is left of an equation when everything is multiplied out and the terms that the two sides
+have in common are removed. This is only for theories with the operations of a ring, and only if
+there is something to multiply out and the result is not longer. -/
+meta def difference? (c : Context) (a b : Term) : MetaM (Option Expr) := do
+  unless c.thy.lazy do return none
+  let ops ← lazyOps c.thy c.rules
+  unless Lazy.hasSumFactor ops a.2 || Lazy.hasSumFactor ops b.2 do return none
+  let (_, _, _, .notLaw d) ← Lazy.search c.thy.comm ops a.2 b.2 | return none
+  let terms := nodes a ++ nodes b
+  let length := terms.countP fun (_, t) => match t with
+    | .node _ xs _ => xs.isEmpty
+    | _ => true
+  let length' := d.foldl (init := 0) fun n m k => n + k.natAbs * max m.length 1
+  if length' > length then return none
+  let mkOp := mkOp c ops terms
+  let combine (op unit : Lazy.Op) (es : List Expr) : MetaM (Option Expr) := do
+    let e :: es := es | mkOp unit #[]
+    es.foldlM (init := some e) fun
+      | some e, e' => mkOp op #[e, e']
+      | none, _ => return none
+  let side (sign : Int) : MetaM (Option Expr) := do
+    let mut es := #[]
+    for (m, k) in d do
+      let some e ← combine .mul .one (m.map fun i => c.atoms[i/2]!) | return none
+      es := es ++ Array.replicate (sign * k).toNat e
+    combine .add .zero es.toList
+  -- a side with nothing left goes to the right
+  let sign := if d.any fun _ k => k > 0 then 1 else -1
+  let some l ← side sign | return none
+  let some r ← side (-sign) | return none
+  return some (← mkEq l r)
+
+end Blame
+
+/-- The part of a message that explains why an equation is not a law. -/
+meta def notLaw (c : Context) (a b : Expr) (ta tb : Tree) : MetaM MessageData := do
+  let msg := m!"it is not a law of {.ofConstName c.thy.cls} for the atoms\
+    {indentExpr (← mkListLit c.α c.atoms.toList)}"
+  let ((a', ta'), (b', tb')) ← (Blame.find c (a, ta) (b, tb)).run' Blame.maxComparisons
+  let whole := a' == a && b' == b
+  let mut msg := msg
+  unless whole do msg := m!"{msg}\nit would follow from{indentExpr (← mkEq a' b')}"
+  if let some d ← Blame.difference? c (a', ta') (b', tb') then
+    -- without negation, sums need not be cancellative
+    let relation := match whole, (← lazyOps c.thy c.rules).contains .neg with
+      | true, true => "it is equivalent to"
+      | true, false => "it would follow from"
+      | false, true => "which is equivalent to"
+      | false, false => "which would follow from"
+    msg := m!"{msg}\n{relation}{indentExpr d}"
+  return msg
+
+/-- Prove `a = b` in a theory, or explain why not if the normal forms are different. -/
 meta def proveIn (thy : Theory) (u : Level) (α s inst a b : Expr) (lazy? : Option Bool) :
-    MetaM (Except Expr Expr) := do
+    MetaM (Except MessageData Expr) := do
   let rules ← (← instancesOf thy.reflect).filterMapM (readRule? thy u α s)
   let readBoth : StateRefT (Array Expr) MetaM (Tree × Tree) :=
     return (← read rules a, ← read rules b)
   let ((ta, tb), atoms) ← readBoth.run #[]
   let c : Context := { thy, u, α, s, inst, rules, atoms }
-  let notLaw : MetaM (Except Expr Expr) := return .error (← mkListLit α atoms.toList)
   if thy.lazy && lazy? != some false then
     let ops ← lazyOps thy rules
     -- without commutativity, the kernel is usually faster at multiplying out than the search
     if lazy? == some true ||
       (thy.comm && (Lazy.hasSumFactor ops ta || Lazy.hasSumFactor ops tb)) then
-      let (coarse, ta, tb, outcome) ← Lazy.search thy.comm ops ta tb
+      let (coarse, ta', tb', outcome) ← Lazy.search thy.comm ops ta tb
       match outcome with
       | .law opened =>
-        if let some h ← (compare { c with coarse } opened a b ta tb).run' {} then return .ok h
-      | .notLaw => return ← notLaw
+        if let some h ← (compare { c with coarse } opened a b ta' tb').run' {} then return .ok h
+      | .notLaw _ => return .error (← notLaw c a b ta tb)
       | .tooLong => trace[reflect] "the polynomials are too long, everything is broken up"
-  let some h ← (compare c {} a b ta tb).run' {} | notLaw
+  let some h ← (compare c {} a b ta tb).run' {} | return .error (← notLaw c a b ta tb)
   return .ok h
 
 /-- Remove the theories that follow from another one in the list. -/
@@ -349,8 +558,7 @@ meta def prove (s a b : Expr) (using? : Option Name) (lazy? : Option Bool) : Met
   for (thy, inst) in thys do
     match ← proveIn thy u α s inst a b lazy? with
     | .ok h => return h
-    | .error xs =>
-      msgs := msgs.push m!"it is not a law of {.ofConstName thy.cls} for the atoms{indentExpr xs}"
+    | .error msg => msgs := msgs.push msg
   throwError "`reflect` can't prove{indentExpr (← mkEq a b)}\n\
     {MessageData.joinSep msgs.toList "\n"}"
 
@@ -372,7 +580,10 @@ satisfy.
 
 Both sides are interpreted as normal forms over their atoms, the subterms that are not built with
 the operations of `s`. If the normal forms are models of the theory, then the tactic is complete: it
-only fails if the equation is not a law of the theory.
+only fails if the equation is not a law of the theory. The error message then shows a smaller
+equation that is not a law either, and from which this one would follow, if there is one. In
+semirings, rigs and rings, it also shows what is left when everything is multiplied out, if that is
+not longer.
 
 `reflect s using T` uses the theory `T`.
 

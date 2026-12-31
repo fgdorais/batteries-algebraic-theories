@@ -189,6 +189,8 @@ error: `reflect` can't prove
   x * y + 1 * 0 = y * x + 1 * 0
 it is not a law of Lawless for the atoms
   [x, y]
+it would follow from
+  x * y = y * x
 -/
 #guard_msgs in
 example (x y : Int) : x * y + 1 * 0 = y * x + 1 * 0 := by
