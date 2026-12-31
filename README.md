@@ -254,6 +254,11 @@ Declarations are in the `Equational` namespace, apart from a few signatures such
 | [`ListFunctor`](BatteriesEquational/ListFunctor.lean) | What the free models share as functors on lists. |
 | [`Reflection`](BatteriesEquational/Reflection.lean) | The free models and the tactics. |
 
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to build and test the
+library, and for its conventions.
+
 ## Acknowledgements
 
 This library was developed in [lean4-exp](https://github.com/fgdorais/lean4-exp), which has its
