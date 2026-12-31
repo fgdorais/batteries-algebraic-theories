@@ -9,6 +9,7 @@ Equational.CancelCategory.instDOpRightCancelOp	5480082770563175044
 Equational.CancelCategory.mk
 Equational.CancelCategory.rec
 Equational.CancelCategory.recOn
+Equational.CancelCategory.toCancelMonoid	5373719774671981284
 Equational.CancelCategory.toCancelSemicategory	15442488151893397396
 Equational.CancelCategory.toCategory	3109817949382039091
 Equational.CancelCommMonoid
@@ -76,6 +77,7 @@ Equational.CancelSemicategory.instDOpRightCancelOp	8749136925810240096
 Equational.CancelSemicategory.mk
 Equational.CancelSemicategory.rec
 Equational.CancelSemicategory.recOn
+Equational.CancelSemicategory.toCancelSemigroup	16928066097079858710
 Equational.CancelSemicategory.toSemicategory	1314385491087601118
 Equational.CancelSemigroup
 Equational.CancelSemigroup.casesOn
@@ -122,6 +124,7 @@ Equational.Category.instSemicategory	15539196912216123001
 Equational.Category.mk
 Equational.Category.rec
 Equational.Category.recOn
+Equational.Category.toMonoid	10312581193708240239
 Equational.Category.toSemicategory	15539196912216123001
 Equational.CategoryHom
 Equational.CategoryHom.casesOn
@@ -1039,6 +1042,7 @@ Equational.Groupoid.instDOpRightInvOpInvId	2836539377984258899
 Equational.Groupoid.mk
 Equational.Groupoid.rec
 Equational.Groupoid.recOn
+Equational.Groupoid.toGroup	4587493948111942144
 Equational.GroupoidSig
 Equational.GroupoidSig.casesOn
 Equational.GroupoidSig.ctorIdx
@@ -1918,6 +1922,7 @@ Equational.Semicategory.instDOpAssocOp	7520588733217028182
 Equational.Semicategory.mk
 Equational.Semicategory.rec
 Equational.Semicategory.recOn
+Equational.Semicategory.toSemigroup	12671805040884512044
 Equational.SemicategoryHom
 Equational.SemicategoryHom.casesOn
 Equational.SemicategoryHom.dop_hom	17608132482173758789
