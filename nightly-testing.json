@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/batteries-equational",
  "branch": "nightly-testing",
- "sha": "58094cba1561079810dc673207553e50d58dafea",
- "run": "https://github.com/fgdorais/batteries-equational/actions/runs/52868544908",
- "time": "2026-12-31T00:15:15+00:00",
+ "sha": "b5b3347c4471334b293ea45ebcfcc111c4076311",
+ "run": "https://github.com/fgdorais/batteries-equational/actions/runs/52878343161",
+ "time": "2026-12-31T01:26:31+00:00",
  "toolchain": "leanprover/lean4:nightly-2026-12-29",
  "packages": [
   {
@@ -33,6 +33,7 @@
   "BatteriesEquational.Reflection.CommSemiring",
   "BatteriesEquational.Reflection.Group",
   "BatteriesEquational.Reflection.Index",
+  "BatteriesEquational.Reflection.Lazy",
   "BatteriesEquational.Reflection.Monoid",
   "BatteriesEquational.Reflection.NCPolynomial",
   "BatteriesEquational.Reflection.Polynomial",
@@ -72,6 +73,7 @@
   "BatteriesEquationalTest.Reflection.CommSemigroup",
   "BatteriesEquationalTest.Reflection.CommSemiring",
   "BatteriesEquationalTest.Reflection.Group",
+  "BatteriesEquationalTest.Reflection.Lazy",
   "BatteriesEquationalTest.Reflection.Monoid",
   "BatteriesEquationalTest.Reflection.NCPolynomial",
   "BatteriesEquationalTest.Reflection.NewTheories",
@@ -89,8 +91,8 @@
   "BatteriesEquationalTest.Reflection.UnitalSemiring"
  ],
  "declarations": {
-  "count": 3907,
-  "sha256": "21aa13482fd45ff81cb3570588ee404329e2dd8e8fdcfae1e4aad9378d273536",
+  "count": 4058,
+  "sha256": "3adfdf3e619ba88aa76f2debff6dbdec88aded450443082bf9c22c5fa7ef6755",
   "file": "nightly-testing.decls.txt"
  }
 }
