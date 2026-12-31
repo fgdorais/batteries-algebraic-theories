@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/batteries-equational",
  "branch": "main",
- "sha": "877400463116a3decf6d01a4094f6a2de96c11b4",
- "run": "https://github.com/fgdorais/batteries-equational/actions/runs/53049882354",
- "time": "2026-12-31T22:41:00+00:00",
+ "sha": "1e4fb497b6fc0beb1a70022e548611c25935740d",
+ "run": "https://github.com/fgdorais/batteries-equational/actions/runs/53054415033",
+ "time": "2026-12-31T23:20:13+00:00",
  "toolchain": "leanprover/lean4:v4.38.0-rc2",
  "packages": [
   {
