@@ -16,7 +16,8 @@ Every contribution must meet these.
   you adapt code from elsewhere, then its license must allow it, and the file must credit the source.
 - **Axioms.** Proofs may use only the three standard axioms of Lean: `propext`, `Classical.choice`
   and `Quot.sound`. This rules out `sorry`, `native_decide` and new axioms. The command
-  `#print axioms` shows which axioms a theorem uses.
+  `lake check` checks this for the whole project, and `#print axioms` shows which axioms a theorem
+  uses.
 - **Dependencies.** Batteries is the only dependency.
 
 ## Building and testing
@@ -26,11 +27,13 @@ With [elan](https://github.com/leanprover/elan) installed, Lake downloads the ri
 ```sh
 lake build --wfail   # build the library and the tests; warnings count as errors
 lake lint            # run Batteries' linter
+lake check           # check the axioms, and check all proofs again in the kernel
 ```
 
 The tests are examples that are checked when they are built, so the first command also runs them.
-Every pull request is built this way. The linter does not run automatically, so please run it
-yourself.
+Every pull request is built this way. The other two do not run automatically, so please
+run them yourself. `lake check` takes a minute or two. It works on macOS, and on Linux with
+`bubblewrap` installed.
 
 ## Pull requests
 
