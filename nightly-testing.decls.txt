@@ -1077,75 +1077,42 @@ Equational.HomOp.mk
 Equational.HomOp.rec
 Equational.HomOp.recOn
 Equational.Index
-Equational.Index
 Equational.Index.Map
 Equational.Index.Map.sig
 Equational.Index.Over
 Equational.Index.Over.sig
 Equational.Index.Over.tail
 Equational.Index.below
-Equational.Index.below
-Equational.Index.brecOn
 Equational.Index.brecOn
 Equational.Index.brecOn.eq	17351517471575639056
-Equational.Index.brecOn.eq	17351517471575639056
-Equational.Index.brecOn.go
 Equational.Index.brecOn.go
 Equational.Index.casesOn
-Equational.Index.casesOn
-Equational.Index.cast
 Equational.Index.cast
 Equational.Index.cast_cast	12148802800769460175
-Equational.Index.cast_cast	12148802800769460175
-Equational.Index.cast_head	17346643647194379702
 Equational.Index.cast_head	17346643647194379702
 Equational.Index.cast_self	15535503105995335174
-Equational.Index.cast_self	15535503105995335174
-Equational.Index.cast_tail	2786502766775729502
 Equational.Index.cast_tail	2786502766775729502
 Equational.Index.ctorElim
-Equational.Index.ctorElim
-Equational.Index.ctorElimType
 Equational.Index.ctorElimType
 Equational.Index.ctorIdx
-Equational.Index.ctorIdx
-Equational.Index.equiv
 Equational.Index.equiv
 Equational.Index.head
-Equational.Index.head
-Equational.Index.head.elim
 Equational.Index.head.elim
 Equational.Index.head.noConfusion
-Equational.Index.head.noConfusion
-Equational.Index.head.sizeOf_spec	3904575606933150135
 Equational.Index.head.sizeOf_spec	3904575606933150135
 Equational.Index.instDecidableEq
-Equational.Index.instDecidableEq
-Equational.Index.noConfusion
 Equational.Index.noConfusion
 Equational.Index.noConfusionType
-Equational.Index.noConfusionType
-Equational.Index.rec
 Equational.Index.rec
 Equational.Index.recOn
-Equational.Index.recOn
-Equational.Index.tail
 Equational.Index.tail
 Equational.Index.tail.elim
-Equational.Index.tail.elim
-Equational.Index.tail.inj	10991597226542415933
 Equational.Index.tail.inj	10991597226542415933
 Equational.Index.tail.injEq	10507222438788994304
-Equational.Index.tail.injEq	10507222438788994304
-Equational.Index.tail.noConfusion
 Equational.Index.tail.noConfusion
 Equational.Index.tail.sizeOf_spec	6198726820328523741
-Equational.Index.tail.sizeOf_spec	6198726820328523741
-Equational.Index.val
 Equational.Index.val
 Equational.Index.val_head	8273389935382882965
-Equational.Index.val_head	8273389935382882965
-Equational.Index.val_tail	14507404776977769648
 Equational.Index.val_tail	14507404776977769648
 Equational.Internal.MPoly
 Equational.Internal.MPoly.const
