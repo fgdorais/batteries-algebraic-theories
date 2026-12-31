@@ -4,9 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import BatteriesEquational.Theories.Basic
-public import BatteriesEquational.Theories.Group
-public import BatteriesEquational.Theories.Semiring
 public import BatteriesEquational.Theories.Rig
 public import BatteriesEquational.Theories.UnitalSemiring
 

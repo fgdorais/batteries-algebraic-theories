@@ -4,11 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import BatteriesEquational.Theories.Basic
 public import BatteriesEquational.Theories.Group
-public import BatteriesEquational.Theories.Monoid
-public import BatteriesEquational.Theories.Semigroup
-public import BatteriesEquational.Theories.UnitalRig
+public import BatteriesEquational.Theories.Rig
 
 namespace Equational
 variable {α} (s : RingSig α)

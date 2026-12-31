@@ -7,7 +7,6 @@ module
 import Batteries.Linter.Misc
 public meta import BatteriesEquational.Reflection.Tactic
 public import BatteriesEquational.Categories
-public import BatteriesEquational.Reflection.Index
 public import BatteriesEquational.Theories.Group
 
 namespace Equational

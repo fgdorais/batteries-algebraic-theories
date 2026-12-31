@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import BatteriesEquational.Index
 public import BatteriesEquational.Morphisms
-public import BatteriesEquational.Reflection.Index
 public import BatteriesEquational.Theories.Category
 
 /-! Categories of types and of lists. The free models used for reflection are functors on lists. -/

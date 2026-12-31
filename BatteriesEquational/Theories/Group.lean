@@ -4,9 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import BatteriesEquational.Theories.Basic
-public import BatteriesEquational.Theories.Monoid
 public import BatteriesEquational.Theories.Groupoid
+public import BatteriesEquational.Theories.Monoid
 
 namespace Equational
 variable {α} (s : GroupSig α)

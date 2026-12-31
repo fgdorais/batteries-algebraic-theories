@@ -6,6 +6,7 @@ module
 
 public import BatteriesEquational.Categories
 public import BatteriesEquational.Identities
+public import BatteriesEquational.Index
 public import BatteriesEquational.Instances
 public import BatteriesEquational.Morphisms
 public import BatteriesEquational.Reflection

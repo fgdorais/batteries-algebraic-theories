@@ -6,10 +6,10 @@ module
 
 import Batteries.Linter.Misc
 public meta import BatteriesEquational.Reflection.Tactic
-public import Batteries.Data.Nat.Basic
+import Batteries.Data.Nat.Basic
 public import BatteriesEquational.Categories
 public import BatteriesEquational.Theories.Group
-public import BatteriesEquational.Reflection.CommMonoid
+import BatteriesEquational.Reflection.CommMonoid
 
 namespace Equational.CommGroup
 

@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import BatteriesEquational.Index
 public import BatteriesEquational.Morphisms
-public import BatteriesEquational.Reflection.Index
 public import BatteriesEquational.Theories.UnitalRig
 
 /-! Polynomials over a unital commutative rig, in nested Horner form.

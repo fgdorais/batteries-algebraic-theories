@@ -4,8 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import BatteriesEquational.Signatures
-public import BatteriesEquational.Identities
 public import BatteriesEquational.Theories
 
 open Equational
