@@ -4,6 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+/-! Classes for single identities, such as associativity or the existence of inverses. The theories
+are built from them, and lemmas can ask for just the identities that they use. The classes whose
+name starts with `D` are about the composition of arrows, where the operation has dependent types.
+-/
+
 namespace Equational
 
 section Hom

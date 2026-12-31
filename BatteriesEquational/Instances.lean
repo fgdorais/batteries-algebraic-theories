@@ -6,6 +6,9 @@ module
 
 public import BatteriesEquational.Theories
 
+/-! The natural numbers, the integers and the rational numbers as rigs and rings. The notation for
+their operations is in the namespace `Equational.Notation`. -/
+
 open Equational
 
 /-- The unital rig signature of the natural numbers. -/

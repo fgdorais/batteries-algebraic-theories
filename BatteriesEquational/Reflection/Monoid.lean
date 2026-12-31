@@ -9,8 +9,11 @@ public meta import BatteriesEquational.Reflection.Tactic
 public import BatteriesEquational.Theories.Monoid
 public import BatteriesEquational.Reflection.Semigroup
 
+/-! The free monoid is the free semigroup with an identity added. -/
+
 namespace Equational.Monoid
 
+/-- The free monoid: the elements of the free semigroup and an identity, the empty word. -/
 public inductive Expr {α} (xs : List α)
 | ofSemigroup : Semigroup.Expr xs → Expr xs
 | id : Expr xs
@@ -32,8 +35,10 @@ public instance instDecidableEq : DecidableEq (Expr xs)
 | ofSemigroup a => ofSemigroup (a.map f)
 | id => id
 
+/-- The same word, with one more generator available in front of the list. -/
 @[expose] public def lift (x : α) {xs : List α} : Expr xs → Expr (x :: xs) := map Index.tail
 
+/-- The product of two words, by concatenation. -/
 @[expose] public def op : Expr xs → Expr xs → Expr xs
 | ofSemigroup a, ofSemigroup b => ofSemigroup (Semigroup.Expr.op a b)
 | id, b => b
@@ -69,6 +74,7 @@ end EvalAt
 section Eval
 variable (s : MonoidSig α)
 
+/-- Evaluation at the values in the list. -/
 public def eval {xs : List α} : Expr xs → α := evalAt s Index.val
 
 public theorem eval_eq_evalAt {xs : List α} (a : Expr xs) : eval s a = evalAt s Index.val a := by
@@ -101,6 +107,7 @@ end Eval
 section Completeness
 variable (xs : List α)
 
+/-- The signature of the free monoid. -/
 @[expose] public def sig : MonoidSig (Expr xs) where
   op := Expr.op
   id := Expr.id
@@ -231,7 +238,9 @@ end Functor
 
 end Expr
 
+/-- `Reflect s x xs` gives a normal form for `x` over the atoms `xs`. -/
 public class Reflect (s : MonoidSig α) (x : α) (xs : List α) where
+  /-- The normal form. -/
   expr : Expr xs
   eval_eq : expr.eval s = x
 
@@ -241,6 +250,7 @@ public protected theorem Reflect.eq {α} (s : MonoidSig α) (x xs) [inst : Refle
 namespace Reflect
 variable {α} (s : MonoidSig α) [Monoid s]
 
+/-- `Var s x xs` finds the atom `x` in the list `xs`. -/
 public class Var (x : α) (xs : List α) extends Reflect s x xs
 
 public instance (priority:=low) instVarLift (x y : α) (xs : List α) [Var s y xs] :

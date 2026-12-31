@@ -7,6 +7,9 @@ module
 public import BatteriesEquational.Theories.Category
 public import BatteriesEquational.Theories.Semigroup
 
+/-! Monoids, with their commutative and cancellative variants. A monoid is a category with one
+object. -/
+
 namespace Equational
 variable {α} (s : MonoidSig α)
 

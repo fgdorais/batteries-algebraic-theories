@@ -9,10 +9,14 @@ import Batteries.Linter.Misc
 public meta import BatteriesEquational.Reflection.Tactic
 public import BatteriesEquational.Theories.Semigroup
 
+/-! The free semigroup consists of the nonempty words in the generators. -/
+
 namespace Equational
 
 namespace Semigroup
 
+/-- The free semigroup: nonempty words in the generators, one for each position of the list. A word
+is a single generator, or a shorter word followed by a generator. -/
 public inductive Expr {α} (xs : List α)
 | var : Index xs → Expr xs
 | app : Expr xs → Index xs → Expr xs
@@ -38,8 +42,10 @@ public instance instDecidableEq : DecidableEq (Expr xs)
 | var i => var (f i)
 | app a i => app (map f a) (f i)
 
+/-- The same word, with one more generator available in front of the list. -/
 @[expose] public def lift (x : α) : Expr xs → Expr (x :: xs) := map Index.tail
 
+/-- The product of two words, by concatenation. -/
 @[expose] public def op : Expr xs → Expr xs → Expr xs
 | a, var i => app a i
 | a, app b i => app (op a b) i
@@ -68,6 +74,7 @@ end EvalAt
 section Eval
 variable (s : SemigroupSig α)
 
+/-- Evaluation at the values in the list. -/
 public def eval {xs : List α} : Expr xs → α := evalAt s Index.val
 
 public theorem eval_eq_evalAt {xs : List α} (a : Expr xs) : eval s a = evalAt s Index.val a := by
@@ -96,6 +103,7 @@ end Eval
 section Completeness
 variable (xs : List α)
 
+/-- The signature of the free semigroup. -/
 @[expose] public def sig : SemigroupSig (Expr xs) where
   op := Expr.op
 
@@ -222,7 +230,9 @@ end Functor
 
 end Expr
 
+/-- `Reflect s x xs` gives a normal form for `x` over the atoms `xs`. -/
 public class Reflect (s : SemigroupSig α) (x : α) (xs : List α) where
+  /-- The normal form. -/
   expr : Expr xs
   eval_eq : expr.eval s = x
 
@@ -232,6 +242,7 @@ public protected theorem Reflect.eq (s : SemigroupSig α) (x xs) [inst : Reflect
 namespace Reflect
 variable (s : SemigroupSig α) [Semigroup s]
 
+/-- `Var s x xs` finds the atom `x` in the list `xs`. -/
 public class Var (x : α) (xs : List α) extends Reflect s x xs
 
 public instance (priority:=low) instVarLift (x y : α) (xs : List α) [Var s y xs] :
