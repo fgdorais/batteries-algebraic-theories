@@ -194,13 +194,18 @@ meta def proveIn (thy : Theory) (u : Level) (α s inst a b : Expr) : MetaM (Exce
   let pf := mkAppN (mkConst thy.thm [u]) #[α, s, inst, xs, a, b, build rules xs vars ta, build rules xs vars tb]
   let .forallE _ eq _ _ ← whnfCore (← inferType pf) | throwError "`reflect` can't use {.ofConstName thy.thm}"
   let dec ← synthInstance (mkApp (mkConst ``Decidable) eq)
+  -- the kernel compares the normal forms once, when it checks this lemma
+  let lem? ← try
+      let h := mkApp3 (mkConst ``of_decide_eq_true) eq dec (mkApp2 (mkConst ``Eq.refl [1]) (mkConst ``Bool) (mkConst ``Bool.true))
+      -- an asynchronous check would not report the failure here
+      some <$> withOptions (Elab.async.set · false) (mkAuxTheorem eq h)
+    catch _ => pure none
+  if let some lem := lem? then return .ok (.app pf lem)
   let value ← ofExceptKernelException <|
     Kernel.whnf (← getEnv) (← getLCtx) (← instantiateMVars (mkApp2 (mkConst ``Decidable.decide) eq dec))
-  if value.isConstOf ``Bool.false then return .error xs
-  unless value.isConstOf ``Bool.true do
+  unless value.isConstOf ``Bool.false do
     throwError "`reflect` could not compare the normal forms of the two sides of{indentExpr (← mkEq a b)}"
-  return .ok <| .app pf <| mkApp3 (mkConst ``of_decide_eq_true) eq dec <|
-    mkApp2 (mkConst ``Eq.refl [1]) (mkConst ``Bool) (mkConst ``Bool.true)
+  return .error xs
 
 /-- Remove the theories that follow from another one in the list. -/
 meta def strongest (sigTy : Expr) (thys : Array (Theory × Expr)) : MetaM (Array (Theory × Expr)) := do
