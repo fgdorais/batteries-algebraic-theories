@@ -13,3 +13,11 @@ public import BatteriesEquational.Morphisms
 public import BatteriesEquational.Reflection
 public import BatteriesEquational.Signatures
 public import BatteriesEquational.Theories
+
+/-! Algebraic theories: signatures, laws, homomorphisms, free models, and tactics that decide
+equations with them.
+
+A *signature* is the data of the operations, such as `s : GroupSig α`. A *theory* is a class of
+propositions about a signature, such as `Group s`. After `open Equational`, `eq_group s` proves the
+equations that hold in all groups, and there are similar tactics for semigroups, monoids, semirings,
+rigs and rings. The tactic `reflect s` works for all of these, and for new theories. -/

@@ -113,6 +113,9 @@ variable {α} (xs : List α)
   add := Expr.add
   mul := Expr.mul
 
+/-- The free semiring is a semiring. So if the two sides of an equation have different normal forms,
+then the equation fails here, and it is not a law of semirings. This is why `reflect` is complete.
+-/
 public instance : Semiring (sig xs) where
   add_assoc _ _ _ := Expr.eq (op_assoc (Rig.Expr.sig xs).add ..)
   add_comm _ _ := Expr.eq (op_comm (Rig.Expr.sig xs).add ..)
@@ -349,6 +352,9 @@ public instance instMul (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y 
 
 end Reflect
 
+/-- If `a` and `b` have the same normal form over the atoms `xs`, then they are equal in the
+semiring `s`. For example, `Semiring.reflect s [x, y] rfl` proves an equation with the atoms `x` and
+`y`. The tactic `eq_semiring s` finds the atoms by itself. -/
 @[reflect lazy, nolint unusedArguments] public theorem reflect {α} (s : SemiringSig α)
     [Semiring s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] :
     Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by

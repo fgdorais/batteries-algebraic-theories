@@ -111,6 +111,9 @@ public protected theorem op_assoc : ∀ (a b c : Expr xs), op (op a b) c = op a 
 | _, _, var _ => rfl
 | a, b, app c k => by simp [op, Expr.op_assoc a b c]
 
+/-- The free semigroup is a semigroup. So if the two sides of an equation have different normal
+forms, then the equation fails here, and it is not a law of semigroups. This is why `reflect` is
+complete. -/
 public instance : Semigroup (Expr.sig xs) where
   op_assoc := Expr.op_assoc xs
 
@@ -154,6 +157,7 @@ public protected theorem op_right_cancel {xs : List α} :
 | var _, _, _, h => by injection h
 | app a _, _, _, h => by injection h with h; exact Expr.op_right_cancel a h
 
+/-- The free semigroup is cancellative, so `reflect` is complete for cancellative semigroups too. -/
 public instance : CancelSemigroup (Expr.sig xs) where
   op_left_cancel := Expr.op_left_cancel
   op_right_cancel := Expr.op_right_cancel
@@ -261,6 +265,9 @@ public instance instOp (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y x
 
 end Reflect
 
+/-- If `a` and `b` have the same normal form over the atoms `xs`, then they are equal in the
+semigroup `s`. For example, `Semigroup.reflect s [x, y] rfl` proves an equation with the atoms `x`
+and `y`. The tactic `eq_semigroup s` finds the atoms by itself. -/
 @[reflect, nolint unusedArguments] public theorem reflect {α} (s : SemigroupSig α) [Semigroup s]
     (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] :
     Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by

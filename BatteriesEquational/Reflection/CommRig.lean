@@ -76,6 +76,9 @@ variable {α} (xs : List α)
   mul := Expr.mul
   zero := Expr.zero
 
+/-- The free commutative rig is a commutative rig. So if the two sides of an equation have different
+normal forms, then the equation fails here, and it is not a law of commutative rigs. This is why
+`reflect` is complete. -/
 public instance : CommRig (sig xs) where
   add_assoc _ _ _ := Expr.eq (op_assoc (UnitalCommRig.Expr.sig xs).add ..)
   add_comm _ _ := Expr.eq (op_comm (UnitalCommRig.Expr.sig xs).add ..)
@@ -90,6 +93,8 @@ public instance : RigHom (sig xs) (UnitalCommRig.Expr.sig xs).toRigSig val where
   mul_hom _ _ := rfl
   zero_hom := rfl
 
+/-- The free commutative rig is cancellative, so `reflect` is complete for cancellative commutative
+rigs too. -/
 public instance : CancelCommRig (sig xs) :=
   have : OpRightCancel (sig xs).add :=
     ⟨fun a _ _ h => Expr.eq (op_right_cancel (UnitalCommRig.Expr.sig xs).add a.val
@@ -335,6 +340,9 @@ public instance instMul (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y 
 
 end Reflect
 
+/-- If `a` and `b` have the same normal form over the atoms `xs`, then they are equal in the
+commutative rig `s`. For example, `CommRig.reflect s [x, y] rfl` proves an equation with the atoms
+`x` and `y`. The tactic `eq_rig +comm s` finds the atoms by itself. -/
 @[reflect lazy, nolint unusedArguments] public theorem reflect {α} (s : RigSig α) [CommRig s]
     (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] :
     Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by

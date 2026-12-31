@@ -13,9 +13,8 @@ public import BatteriesEquational.Reflection.UnitalRing
 import all BatteriesEquational.Reflection.AdjoinOne
 import all BatteriesEquational.Reflection.Polynomial
 
-/-! The free ring consists of the elements of the free unital ring without constant
-term. To evaluate in a ring, a one is adjoined to it, and the result has no constant term
-either. -/
+/-! The free ring consists of the elements of the free unital ring without constant term.
+To evaluate in a ring, a one is adjoined to it, and the result has no constant term either. -/
 
 namespace Equational.Ring
 
@@ -82,6 +81,8 @@ variable {α} (xs : List α)
   zero := Expr.zero
   neg := Expr.neg
 
+/-- The free ring is a ring. So if the two sides of an equation have different normal forms, then
+the equation fails here, and it is not a law of rings. This is why `reflect` is complete. -/
 public instance : Ring (sig xs) where
   add_assoc _ _ _ := Expr.eq (op_assoc (UnitalRing.Expr.sig xs).toUnitalRigSig.add ..)
   add_comm _ _ := Expr.eq (op_comm (UnitalRing.Expr.sig xs).toUnitalRigSig.add ..)
@@ -373,6 +374,9 @@ public instance instMul (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y 
 
 end Reflect
 
+/-- If `a` and `b` have the same normal form over the atoms `xs`, then they are equal in the ring
+`s`. For example, `Ring.reflect s [x, y] rfl` proves an equation with the atoms `x` and `y`. The
+tactic `eq_ring s` finds the atoms by itself. -/
 @[reflect lazy, nolint unusedArguments] public theorem reflect {α} (s : RingSig α) [Ring s]
     (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] :
     Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by

@@ -151,6 +151,9 @@ public theorem op_right_id {α} : ∀ {xs : List α} (a : Expr xs), Expr.op a Ex
   op := Expr.op
   id := Expr.id
 
+/-- The free commutative monoid is a commutative monoid. So if the two sides of an equation have
+different normal forms, then the equation fails here, and it is not a law of commutative monoids.
+This is why `reflect` is complete. -/
 public instance {α} (xs : List α) : CommMonoid (sig xs) where
   op_assoc := op_assoc
   op_comm := op_comm
@@ -164,6 +167,8 @@ public theorem op_right_cancel {α} :
   injection h with h _ _ h'
   rw [Nat.add_right_cancel h, op_right_cancel a h']
 
+/-- The free commutative monoid is cancellative, so `reflect` is complete for cancellative
+commutative monoids too. -/
 public instance {α} (xs : List α) : CancelCommMonoid (sig xs) where
   op_right_cancel := op_right_cancel
 
@@ -300,6 +305,9 @@ public instance instOp (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y x
 
 end Reflect
 
+/-- If `a` and `b` have the same normal form over the atoms `xs`, then they are equal in the
+commutative monoid `s`. For example, `CommMonoid.reflect s [x, y] rfl` proves an equation with the
+atoms `x` and `y`. The tactic `eq_monoid +comm s` finds the atoms by itself. -/
 @[reflect, nolint unusedArguments] public theorem reflect {α} (s : MonoidSig α) [CommMonoid s]
     (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] :
     Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by

@@ -110,6 +110,9 @@ variable {α} (xs : List α)
 @[expose] public def sig : SemigroupSig (Expr xs) where
   op := Expr.op
 
+/-- The free commutative semigroup is a commutative semigroup. So if the two sides of an equation
+have different normal forms, then the equation fails here, and it is not a law of commutative
+semigroups. This is why `reflect` is complete. -/
 public instance : CommSemigroup (sig xs) where
   op_assoc a b c := Expr.eq (CommMonoid.Expr.op_assoc a.val b.val c.val)
   op_comm a b := Expr.eq (CommMonoid.Expr.op_comm a.val b.val)
@@ -117,6 +120,8 @@ public instance : CommSemigroup (sig xs) where
 public instance : SemigroupHom (sig xs) (CommMonoid.Expr.sig xs).toSemigroupSig val where
   op_hom _ _ := rfl
 
+/-- The free commutative semigroup is cancellative, so `reflect` is complete for cancellative
+commutative semigroups too. -/
 public instance : CancelCommSemigroup (sig xs) where
   op_right_cancel a _ _ h := Expr.eq (CommMonoid.Expr.op_right_cancel a.val (congrArg val h))
 
@@ -315,6 +320,9 @@ public instance instOp (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y x
 
 end Reflect
 
+/-- If `a` and `b` have the same normal form over the atoms `xs`, then they are equal in the
+commutative semigroup `s`. For example, `CommSemigroup.reflect s [x, y] rfl` proves an equation with
+the atoms `x` and `y`. The tactic `eq_semigroup +comm s` finds the atoms by itself. -/
 @[reflect, nolint unusedArguments] public theorem reflect {α} (s : SemigroupSig α)
     [CommSemigroup s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] :
     Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by

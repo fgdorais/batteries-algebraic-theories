@@ -36,7 +36,9 @@ deriving Inhabited
 meta structure Rule where
   /-- The instance. -/
   inst : Expr
+  /-- What to pass for the arguments of the instance. -/
   args : Array Arg
+  /-- The number of subterms. -/
   arity : Nat
   /-- The forms in which the operation may appear, as functions of the subterms, such as
   `fun x y => s.op x y` and `fun x y => Int.add x y`. -/
