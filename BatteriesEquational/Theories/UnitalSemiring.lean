@@ -7,6 +7,8 @@ module
 public import BatteriesEquational.Theories.Monoid
 public import BatteriesEquational.Theories.Semiring
 
+/-! Unital semirings, which have a one and need not have a zero, and their commutative variant. -/
+
 namespace Equational
 variable {α} (s : UnitalSemiringSig α)
 

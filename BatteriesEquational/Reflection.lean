@@ -28,3 +28,5 @@ public import BatteriesEquational.Reflection.UnitalCommSemiring
 public import BatteriesEquational.Reflection.UnitalRig
 public import BatteriesEquational.Reflection.UnitalRing
 public import BatteriesEquational.Reflection.UnitalSemiring
+
+/-! The free models of the theories and the tactics that use them to prove equations. -/

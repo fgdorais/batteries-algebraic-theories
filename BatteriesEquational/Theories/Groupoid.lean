@@ -6,6 +6,8 @@ module
 
 public import BatteriesEquational.Theories.Category
 
+/-! Groupoids. The laws for groups are proved here, since a group is a groupoid with one object. -/
+
 namespace Equational
 variable {α} {β : α → α → Sort _}
 

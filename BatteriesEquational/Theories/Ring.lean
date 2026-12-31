@@ -7,6 +7,8 @@ module
 public import BatteriesEquational.Theories.Group
 public import BatteriesEquational.Theories.Rig
 
+/-! Rings and commutative rings. They need not have a one. -/
+
 namespace Equational
 variable {α} (s : RingSig α)
 

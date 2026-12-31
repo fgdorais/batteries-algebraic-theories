@@ -9,8 +9,13 @@ public meta import BatteriesEquational.Reflection.Tactic
 public import BatteriesEquational.ListFunctor
 public import BatteriesEquational.Theories.Monoid
 
+/-! The free commutative monoid consists of the lists of exponents, one natural number for each
+generator. -/
+
 namespace Equational.CommMonoid
 
+/-- The free commutative monoid: a natural number for each position of the list, the exponent of
+that generator. -/
 public inductive Expr {α : Type _} : List α → Type _
 | nil : Expr []
 | cons (n : Nat) {x : α} {xs : List α} : Expr xs → Expr (x :: xs)
@@ -25,12 +30,15 @@ public instance instDecidableEq {α} : {xs : List α} → DecidableEq (Expr xs)
   | isFalse h, _ => isFalse fun | rfl => h rfl
   | _, isFalse h => isFalse fun | rfl => h rfl
 
+/-- Add a generator in front, with exponent zero. -/
 public abbrev lift {α} (x : α) {xs : List α} : Expr xs → Expr (x :: xs) := cons 0
 
+/-- The identity: every exponent is zero. -/
 @[expose] public protected def id {α} : {xs : List α} → Expr xs
 | [] => nil
 | _::_ => cons 0 Expr.id
 
+/-- The product of two elements, which adds the exponents. -/
 @[expose] public protected def op {α} : {xs : List α} → Expr xs → Expr xs → Expr xs
 | [], _, _ => nil
 | _::_, cons m a, cons n b => cons (m + n) (Expr.op a b)
@@ -92,6 +100,7 @@ end EvalAt
 section Eval
 variable (s : MonoidSig α)
 
+/-- Evaluation at the values in the list. -/
 public def eval {xs : List α} : Expr xs → α := evalAt s Index.val
 
 public theorem eval_eq_evalAt {xs : List α} (a : Expr xs) : eval s a = evalAt s Index.val a := by
@@ -137,6 +146,7 @@ public theorem op_right_id {α} : ∀ {xs : List α} (a : Expr xs), Expr.op a Ex
 | [], nil => by simp only [Expr.op]
 | _::_, cons n a => by simp only [Expr.id, Expr.op, Nat.add_zero, op_right_id a]
 
+/-- The signature of the free commutative monoid. -/
 @[expose] public def sig {α} (xs : List α) : MonoidSig (Expr xs) where
   op := Expr.op
   id := Expr.id
@@ -255,7 +265,9 @@ end Functor
 
 end Expr
 
+/-- `Reflect s x xs` gives a normal form for `x` over the atoms `xs`. -/
 public class Reflect {α} (s : MonoidSig α) (x : α) (xs : List α) where
+  /-- The normal form. -/
   expr : Expr xs
   eval_eq : expr.eval s = x
 
@@ -265,6 +277,7 @@ public protected theorem Reflect.eq {α} (s : MonoidSig α) (x xs) [inst : Refle
 namespace Reflect
 variable {α} (s : MonoidSig α) [CommMonoid s]
 
+/-- `Var s x xs` finds the atom `x` in the list `xs`. -/
 public class Var (x : α) (xs : List α) extends Reflect s x xs
 
 public instance (priority:=low) instVarLift (x y : α) (xs : List α) [Var s y xs] :

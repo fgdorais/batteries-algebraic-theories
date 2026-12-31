@@ -6,6 +6,8 @@ module
 
 public import BatteriesEquational.Theories.Semigroup
 
+/-! Semirings and commutative semirings. They need not have a zero or a one. -/
+
 namespace Equational
 variable {α} (s : SemiringSig α)
 

@@ -6,6 +6,8 @@ module
 
 public import Batteries.Logic.Equiv
 
+/-! Positions in a list, and bijections between the positions of lists of the same length. -/
+
 namespace Equational
 
 /-- Positions in a list. The reflection procedures use these to refer to atoms. -/

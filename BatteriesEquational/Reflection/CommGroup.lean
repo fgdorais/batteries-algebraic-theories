@@ -11,8 +11,14 @@ public import BatteriesEquational.ListFunctor
 public import BatteriesEquational.Theories.Group
 import BatteriesEquational.Reflection.CommMonoid
 
+/-! The free commutative group consists of the lists of exponents, one integer for each generator.
+Its laws are proved by writing each element as a difference of two elements of the free commutative
+monoid. -/
+
 namespace Equational.CommGroup
 
+/-- The free commutative group: an integer for each position of the list, the exponent of that
+generator. -/
 public inductive Expr {α : Type _} : List α → Type _
 | nil : Expr []
 | cons (n : Int) {x : α} {xs : List α} : Expr xs → Expr (x :: xs)
@@ -54,8 +60,10 @@ public instance instDecidableEq {α} : {xs : List α} → DecidableEq (Expr xs)
   | isFalse h, _ => isFalse fun | rfl => h rfl
   | _, isFalse h => isFalse fun | rfl => h rfl
 
+/-- Add a generator in front, with exponent zero. -/
 public abbrev lift {α} (x : α) {xs : List α} : Expr xs → Expr (x :: xs) := cons 0
 
+/-- The identity: every exponent is zero. -/
 @[expose] public protected def id {α} : {xs : List α} → Expr xs
 | [] => nil
 | _::_ => cons 0 Expr.id
@@ -65,10 +73,12 @@ public abbrev lift {α} (x : α) {xs : List α} : Expr xs → Expr (x :: xs) := 
 | _::_, .head => cons 1 Expr.id
 | _::_, .tail i => cons 0 (var i)
 
+/-- The inverse of an element, which negates the exponents. -/
 @[expose] public protected def inv {α} : {xs : List α} → Expr xs → Expr xs
 | [], _ => nil
 | _::_, cons n a => cons (-n) (Expr.inv a)
 
+/-- The product of two elements, which adds the exponents. -/
 @[expose] public protected def op {α} : {xs : List α} → Expr xs → Expr xs → Expr xs
 | [], _, _ => nil
 | _::_, cons m a, cons n b => cons (m + n) (Expr.op a b)
@@ -273,6 +283,7 @@ end EvalAt
 section Eval
 variable {α} (s : GroupSig α)
 
+/-- Evaluation at the values in the list. -/
 public def eval {xs : List α} : Expr xs → α := evalAt s Index.val
 
 public theorem eval_eq_evalAt {xs : List α} (a : Expr xs) : eval s a = evalAt s Index.val a := by
@@ -336,6 +347,7 @@ public theorem op_right_inv {α} : ∀ {xs : List α} (a : Expr xs), Expr.op a (
 | [], nil => by simp only [Expr.id, Expr.op]
 | _::_, cons n a => by simp only [Expr.id, Expr.op, Expr.inv, Int.add_right_neg, op_right_inv a]
 
+/-- The signature of the free commutative group. -/
 @[expose] public def sig {α} (xs : List α) : GroupSig (Expr xs) where
   op := Expr.op
   id := Expr.id
@@ -450,7 +462,9 @@ end Functor
 
 end Expr
 
+/-- `Reflect s x xs` gives a normal form for `x` over the atoms `xs`. -/
 public class Reflect {α} (s : GroupSig α) (x : α) (xs : List α) where
+  /-- The normal form. -/
   expr : Expr xs
   eval_eq : expr.eval s = x
 
@@ -460,6 +474,7 @@ public protected theorem Reflect.eq {α} (s : GroupSig α) (x xs) [inst : Reflec
 namespace Reflect
 variable {α} (s : GroupSig α) [CommGroup s]
 
+/-- `Var s x xs` finds the atom `x` in the list `xs`. -/
 public class Var (x : α) (xs : List α) extends Reflect s x xs
 
 public instance (priority:=low) instVarLift (x y : α) (xs : List α) [Var s y xs] :

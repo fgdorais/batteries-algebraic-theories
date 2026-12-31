@@ -6,6 +6,9 @@ module
 
 public import BatteriesEquational.Theories.Semicategory
 
+/-! Semigroups, with their commutative and cancellative variants. A semigroup is a semicategory with
+one object. -/
+
 namespace Equational
 variable {α} (s : SemigroupSig α)
 

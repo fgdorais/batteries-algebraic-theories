@@ -4,6 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+/-! Signatures: the operations of a structure, without their laws. A signature is an ordinary
+argument, not an instance, so one type can have several structures of the same kind. -/
+
 namespace Equational
 
 /-- The signature of semigroups: a binary operation. -/
