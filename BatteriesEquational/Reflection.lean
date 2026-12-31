@@ -29,4 +29,22 @@ public import BatteriesEquational.Reflection.UnitalRig
 public import BatteriesEquational.Reflection.UnitalRing
 public import BatteriesEquational.Reflection.UnitalSemiring
 
-/-! The free models of the theories and the tactics that use them to prove equations. -/
+/-! The free models of the theories and the tactics that use them to prove equations.
+
+There is a free model for each of the eighteen theories of semigroups, monoids, groups, semirings,
+rigs and rings, with or without a one, commutative or not. They all have the same interface. For
+groups, it is:
+* `Group.Expr xs` is the free group on the positions of the list `xs`, and its elements are normal
+  forms with decidable equality. `Group.Expr.sig xs` is its signature.
+* `Group.Expr.evalAt s f` is the homomorphism to the group `s` with the values `f` on the
+  generators. By `Group.Expr.hom_eq_evalAt`, it is the only one, which is the universal property.
+  `Group.Expr.eval s` is the case where the values are the elements of `xs`.
+* `Group.Expr.map` makes the free group a functor on lists, and `Group.Expr.equiv` is the
+  isomorphism between free groups with the same number of generators.
+* `Group.reflect` proves an equation in `s` by comparing normal forms. It is sound because `eval` is
+  a homomorphism, and complete because `Group.Expr.sig xs` is itself a group: an equation between
+  different normal forms fails there.
+
+The tactics find the atoms `xs` and apply these theorems. `eq_semigroup`, `eq_monoid`, `eq_group`,
+`eq_semiring`, `eq_rig` and `eq_ring` each use one kind of theory. `reflect` works for every theory
+marked with `@[reflect]`, including new ones. -/

@@ -474,6 +474,8 @@ variable (xs : List α)
   inv := Expr.inv
   id := Expr.id
 
+/-- The free group is a group. So if the two sides of an equation have different normal forms, then
+the equation fails here, and it is not a law of groups. This is why `reflect` is complete. -/
 public instance : Group (sig xs) where
   op_assoc (a b c) := by
     apply Expr.eq; simp only [op_word_eq_rapp]; exact Word.rapp_assoc c.isReduced
@@ -667,6 +669,9 @@ public class Var (x : α) (xs : List α) extends Reflect s x xs
 
 end Reflect
 
+/-- If `a` and `b` have the same normal form over the atoms `xs`, then they are equal in the group
+`s`. For example, `Group.reflect s [x, y] rfl` proves an equation with the atoms `x` and `y`. The
+tactic `eq_group s` finds the atoms by itself. -/
 @[reflect, nolint unusedArguments] public theorem reflect {α} (s : GroupSig α) [Group s]
     (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] :
     Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by

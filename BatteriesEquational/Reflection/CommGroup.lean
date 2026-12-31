@@ -353,6 +353,9 @@ public theorem op_right_inv {α} : ∀ {xs : List α} (a : Expr xs), Expr.op a (
   id := Expr.id
   inv := Expr.inv
 
+/-- The free commutative group is a commutative group. So if the two sides of an equation have
+different normal forms, then the equation fails here, and it is not a law of commutative groups.
+This is why `reflect` is complete. -/
 public instance {α} (xs : List α) : CommGroup (sig xs) where
   op_assoc := op_assoc
   op_comm := op_comm
@@ -502,6 +505,9 @@ public instance instId {xs : List α} : Reflect s (no_index s.id) xs where
 
 end Reflect
 
+/-- If `a` and `b` have the same normal form over the atoms `xs`, then they are equal in the
+commutative group `s`. For example, `CommGroup.reflect s [x, y] rfl` proves an equation with the
+atoms `x` and `y`. The tactic `eq_group +comm s` finds the atoms by itself. -/
 @[reflect, nolint unusedArguments] public theorem reflect {α} (s : GroupSig α) [CommGroup s]
     (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] :
     Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by

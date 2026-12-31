@@ -13,8 +13,7 @@ public import BatteriesEquational.Theories.UnitalRig
 This module is internal: it only serves to construct free unital commutative rigs and rings. The
 definitions that normal forms are computed with are public, because `reflect` could not compute with
 them in other modules otherwise. Everything else is private, and modules of this library get it with
-`import all`. Use the `Expr` types
-instead. -/
+`import all`. Use the `Expr` types instead. -/
 
 namespace Equational
 

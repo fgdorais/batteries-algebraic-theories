@@ -13,9 +13,8 @@ public import BatteriesEquational.Reflection.UnitalRig
 import all BatteriesEquational.Reflection.AdjoinOne
 import all BatteriesEquational.Reflection.Polynomial
 
-/-! The free rig consists of the elements of the free unital rig without constant
-term. To evaluate in a rig, a one is adjoined to it, and the result has no constant term
-either. -/
+/-! The free rig consists of the elements of the free unital rig without constant term.
+To evaluate in a rig, a one is adjoined to it, and the result has no constant term either. -/
 
 namespace Equational.Rig
 
@@ -77,6 +76,8 @@ variable {α} (xs : List α)
   mul := Expr.mul
   zero := Expr.zero
 
+/-- The free rig is a rig. So if the two sides of an equation have different normal forms, then the
+equation fails here, and it is not a law of rigs. This is why `reflect` is complete. -/
 public instance : Rig (sig xs) where
   add_assoc _ _ _ := Expr.eq (op_assoc (UnitalRig.Expr.sig xs).add ..)
   add_comm _ _ := Expr.eq (op_comm (UnitalRig.Expr.sig xs).add ..)
@@ -92,6 +93,7 @@ public instance : RigHom (sig xs) (UnitalRig.Expr.sig xs).toRigSig val where
   mul_hom _ _ := rfl
   zero_hom := rfl
 
+/-- The free rig is cancellative, so `reflect` is complete for cancellative rigs too. -/
 public instance : CancelRig (sig xs) :=
   have : OpRightCancel (sig xs).add :=
     ⟨fun a _ _ h => Expr.eq (op_right_cancel (UnitalRig.Expr.sig xs).add a.val (congrArg val h))⟩
@@ -333,6 +335,9 @@ public instance instMul (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y 
 
 end Reflect
 
+/-- If `a` and `b` have the same normal form over the atoms `xs`, then they are equal in the rig
+`s`. For example, `Rig.reflect s [x, y] rfl` proves an equation with the atoms `x` and `y`. The
+tactic `eq_rig s` finds the atoms by itself. -/
 @[reflect lazy, nolint unusedArguments] public theorem reflect {α} (s : RigSig α) [Rig s]
     (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] :
     Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
