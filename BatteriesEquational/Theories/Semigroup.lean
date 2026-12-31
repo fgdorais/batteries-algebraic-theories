@@ -120,4 +120,23 @@ public instance toCancelSemigroup : CancelSemigroup s := CancelSemigroup.infer s
 
 end CancelCommSemigroup
 
+section Arrows
+variable {β : α → α → Sort _}
+
+-- The signature is not indexed, so that the instances are also found from the operation alone.
+
+/-- The arrows of a semicategory from an object to itself form a semigroup. -/
+public instance Semicategory.toSemigroup (s : SemicategorySig β) [Semicategory s] (a : α) :
+    Semigroup (no_index (s.toSemigroupSig a)) where
+  op_assoc := dop_assoc s.op (a:=a) (b:=a) (c:=a) (d:=a)
+
+/-- The arrows of a cancellative semicategory from an object to itself form a cancellative
+semigroup. -/
+public instance CancelSemicategory.toCancelSemigroup (s : SemicategorySig β)
+    [CancelSemicategory s] (a : α) : CancelSemigroup (no_index (s.toSemigroupSig a)) where
+  op_left_cancel := dop_left_cancel s.op (a:=a) (b:=a) (c:=a)
+  op_right_cancel := dop_right_cancel s.op (a:=a) (b:=a) (c:=a)
+
+end Arrows
+
 end Equational

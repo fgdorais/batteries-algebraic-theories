@@ -107,4 +107,22 @@ public instance toCancelMonoid : CancelMonoid s := CancelMonoid.infer _
 
 end CancelCommMonoid
 
+section Arrows
+variable {β : α → α → Sort _}
+
+/-- The arrows of a category from an object to itself form a monoid. -/
+public instance Category.toMonoid (s : CategorySig β) [Category s] (a : α) :
+    Monoid (no_index (s.toMonoidSig a)) where
+  op_assoc := dop_assoc s.op (a:=a) (b:=a) (c:=a) (d:=a)
+  op_left_id := dop_left_id s.op (a:=a) (b:=a)
+  op_right_id := dop_right_id s.op (a:=a) (b:=a)
+
+/-- The arrows of a cancellative category from an object to itself form a cancellative monoid. -/
+public instance CancelCategory.toCancelMonoid (s : CategorySig β) [CancelCategory s] (a : α) :
+    CancelMonoid (no_index (s.toMonoidSig a)) where
+  op_left_cancel := dop_left_cancel s.op (a:=a) (b:=a) (c:=a)
+  op_right_cancel := dop_right_cancel s.op (a:=a) (b:=a) (c:=a)
+
+end Arrows
+
 end Equational
