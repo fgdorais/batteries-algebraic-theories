@@ -23,6 +23,7 @@ import BatteriesEquationalTest.Reflection.Ring
 import BatteriesEquationalTest.Reflection.Semigroup
 import BatteriesEquationalTest.Reflection.Semiring
 import BatteriesEquationalTest.Reflection.Tactic
+import BatteriesEquationalTest.Reflection.Tough
 import BatteriesEquationalTest.Reflection.UnitalCommRig
 import BatteriesEquationalTest.Reflection.UnitalCommRing
 import BatteriesEquationalTest.Reflection.UnitalCommSemiring
