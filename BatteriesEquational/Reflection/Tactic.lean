@@ -327,7 +327,7 @@ public meta section
 
 namespace Equational
 
-/-- An option of `reflect`: `+lazy` or `-lazy`. In a macro, `$s` alone is not an option but a term. -/
+/-- An option such as `+lazy` or `-lazy`, of `reflect` or of a tactic based on it. In a macro, `$s` alone is not an option but a term. -/
 def reflectOption := leading_parser (withAnonymousAntiquot := false)
   Parser.ppSpace >> (Parser.symbol "+" <|> Parser.symbol "-") >> Parser.checkNoWsBefore >> Parser.ident
 

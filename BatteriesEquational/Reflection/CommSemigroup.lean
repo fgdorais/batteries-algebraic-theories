@@ -312,12 +312,4 @@ end Reflect
   intro h
   rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
 
-public meta section
-
-/-- `comm_semigroup s` proves an equation that holds in all commutative semigroups, where `s` is the signature.
-It is `reflect s using CommSemigroup`, and it is available after `open CommSemigroup`. -/
-scoped macro "comm_semigroup " s:term : tactic => `(tactic| reflect $s using CommSemigroup)
-
-end
-
 end Equational.CommSemigroup

@@ -292,12 +292,4 @@ end Reflect
   intro h
   rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
 
-public meta section
-
-/-- `unital_comm_ring s` proves an equation that holds in all unital commutative rings, where `s` is the signature.
-It is `reflect s using UnitalCommRing`, and it is available after `open UnitalCommRing`. -/
-scoped macro "unital_comm_ring" opts:reflectOption* ppSpace s:term : tactic => `(tactic| reflect $[$opts:reflectOption]* $s using UnitalCommRing)
-
-end
-
 end Equational.UnitalCommRing

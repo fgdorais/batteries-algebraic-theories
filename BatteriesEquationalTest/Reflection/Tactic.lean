@@ -142,16 +142,15 @@ example (s : GroupSig α) [CommGroup s] : s.op a b = s.op b a := by
 
 end Tactic
 
-/-! Each theory has its own tactic, which uses only the laws of that theory. -/
+/-! The theories have their own tactics, which can be told not to use commutativity. -/
 
-section Scoped
+section Theories
 variable {α : Type _} (a b c : α)
 
 section Semigroup
-open Semigroup
 
 example (s : MonoidSig α) [CommMonoid s] : s.op (s.op a b) c = s.op a (s.op b c) := by
-  semigroup s.toSemigroupSig
+  eq_semigroup -comm s.toSemigroupSig
 
 /--
 error: `reflect` can't prove
@@ -161,15 +160,14 @@ it is not a law of Semigroup for the atoms
 -/
 #guard_msgs in
 example (s : SemigroupSig α) [CommSemigroup s] : s.op a b = s.op b a := by
-  semigroup s
+  eq_semigroup -comm s
 
 end Semigroup
 
 section CommSemigroup
-open CommSemigroup
 
 example (s : MonoidSig α) [CommMonoid s] : s.op (s.op a b) c = s.op c (s.op b a) := by
-  comm_semigroup s.toSemigroupSig
+  eq_semigroup +comm s.toSemigroupSig
 
 /--
 error: `reflect` can't prove
@@ -179,15 +177,14 @@ it is not a law of CommSemigroup for the atoms
 -/
 #guard_msgs in
 example (s : SemigroupSig α) [CommSemigroup s] : s.op a a = a := by
-  comm_semigroup s
+  eq_semigroup +comm s
 
 end CommSemigroup
 
 section Monoid
-open Monoid
 
 example (s : MonoidSig α) [CommMonoid s] : s.op (s.op a s.id) b = s.op a b := by
-  monoid s
+  eq_monoid -comm s
 
 /--
 error: `reflect` can't prove
@@ -197,15 +194,14 @@ it is not a law of Monoid for the atoms
 -/
 #guard_msgs in
 example (s : MonoidSig α) [CommMonoid s] : s.op a b = s.op b a := by
-  monoid s
+  eq_monoid -comm s
 
 end Monoid
 
 section CommMonoid
-open CommMonoid
 
 example (s : MonoidSig α) [CommMonoid s] : s.op (s.op a s.id) b = s.op b a := by
-  comm_monoid s
+  eq_monoid +comm s
 
 /--
 error: `reflect` can't prove
@@ -215,15 +211,14 @@ it is not a law of CommMonoid for the atoms
 -/
 #guard_msgs in
 example (s : MonoidSig α) [CommMonoid s] : s.op a a = a := by
-  comm_monoid s
+  eq_monoid +comm s
 
 end CommMonoid
 
 section Group
-open Group
 
 example (s : GroupSig α) [CommGroup s] : s.op (s.op a b) (s.inv b) = a := by
-  group s
+  eq_group -comm s
 
 /--
 error: `reflect` can't prove
@@ -233,15 +228,14 @@ it is not a law of Group for the atoms
 -/
 #guard_msgs in
 example (s : GroupSig α) [CommGroup s] : s.op a b = s.op b a := by
-  group s
+  eq_group -comm s
 
 end Group
 
 section CommGroup
-open CommGroup
 
 example (s : GroupSig α) [CommGroup s] : s.op (s.op a b) (s.inv a) = b := by
-  comm_group s
+  eq_group +comm s
 
 /--
 error: `reflect` can't prove
@@ -251,8 +245,8 @@ it is not a law of CommGroup for the atoms
 -/
 #guard_msgs in
 example (s : GroupSig α) [CommGroup s] : s.op a a = a := by
-  comm_group s
+  eq_group +comm s
 
 end CommGroup
 
-end Scoped
+end Theories

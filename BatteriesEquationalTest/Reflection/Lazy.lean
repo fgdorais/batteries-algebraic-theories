@@ -137,11 +137,9 @@ example (s : UnitalRingSig α) [UnitalRing s] : s.mul (s.add a b) (s.add c d) = 
 
 /-! The tactics of the theories take the same options. -/
 
-open Ring in
-example (s : RingSig α) [Ring s] : s.mul (s.add a b) c = s.mul (s.add b a) c := by ring +lazy s
+example (s : RingSig α) [Ring s] : s.mul (s.add a b) c = s.mul (s.add b a) c := by eq_ring +lazy s
 
-open UnitalCommRing in
-example (s : UnitalRingSig α) [UnitalCommRing s] : s.mul (s.add a b) c = s.mul c (s.add b a) := by unital_comm_ring -lazy s
+example (s : UnitalRingSig α) [UnitalCommRing s] : s.mul (s.add a b) c = s.mul c (s.add b a) := by eq_ring +unit +comm -lazy s
 
 /-! In a macro, `$s` alone is the signature. -/
 

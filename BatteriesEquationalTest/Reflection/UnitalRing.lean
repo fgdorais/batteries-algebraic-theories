@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 import BatteriesEquational.Instances
+import BatteriesEquational.Reflection.EqTactics
 import BatteriesEquational.Reflection.UnitalCommRing
 import BatteriesEquational.Reflection.UnitalRing
 
@@ -32,8 +33,7 @@ example : ∼a = ∼𝟙 ⋆ a := by reflect s
 example : (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) = ((d ⊹ b ⊹ c ⊹ a) ⋆ (a ⊹ d ⊹ c ⊹ b)) ⋆ (a ⊹ b ⊹ c ⊹ d) := by
   reflect s
 
-open UnitalRing in
-example : (a ⊹ b) ⋆ (c ⊹ d) = (a ⋆ c ⊹ b ⋆ d) ⊹ (b ⋆ c ⊹ a ⋆ d) := by unital_ring s
+example : (a ⊹ b) ⋆ (c ⊹ d) = (a ⋆ c ⊹ b ⋆ d) ⊹ (b ⋆ c ⊹ a ⋆ d) := by eq_ring +unit s
 
 /--
 error: `reflect` can't prove

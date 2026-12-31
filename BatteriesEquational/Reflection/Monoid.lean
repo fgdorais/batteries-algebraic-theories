@@ -255,12 +255,4 @@ end Reflect
   intro h
   rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
 
-public meta section
-
-/-- `monoid s` proves an equation that holds in all monoids, where `s` is the signature.
-It is `reflect s using Monoid`, and it is available after `open Monoid`. -/
-scoped macro "monoid " s:term : tactic => `(tactic| reflect $s using Monoid)
-
-end
-
 end Equational.Monoid
