@@ -82,7 +82,8 @@ instance adjoinZero_commRig [CommSemiring s] : CommRig (adjoinZero s) :=
   CommRig.infer _
 
 /-- A homomorphism of semirings extends to the rigs with a zero. -/
-theorem adjoinZero_map (h : β → γ) [hh : SemiringHom s t h] : RigHom (adjoinZero s) (adjoinZero t) (Option.map h) where
+theorem adjoinZero_map (h : β → γ) [hh : SemiringHom s t h] :
+    RigHom (adjoinZero s) (adjoinZero t) (Option.map h) where
   add_hom
   | none, _ => rfl
   | some _, none => rfl
@@ -94,7 +95,8 @@ theorem adjoinZero_map (h : β → γ) [hh : SemiringHom s t h] : RigHom (adjoin
   zero_hom := rfl
 
 /-- A homomorphism to a rig extends to the rig with a zero. -/
-theorem adjoinZero_extend (u : RigSig γ) [Rig u] (h : β → γ) [hh : SemiringHom s u.toSemiringSig h] :
+theorem adjoinZero_extend (u : RigSig γ) [Rig u] (h : β → γ)
+    [hh : SemiringHom s u.toSemiringSig h] :
     RigHom (adjoinZero s) u (Option.elim · u.zero h) where
   add_hom
   | none, _ => (op_left_id u.add _).symm
@@ -125,7 +127,8 @@ instance adjoinZeroUnital_unitalRig [UnitalSemiring s] : UnitalRig (adjoinZeroUn
   | none => rfl
   | some x => congrArg some (op_right_id s.mul x)
 
-instance adjoinZeroUnital_unitalCommRig [UnitalCommSemiring s] : UnitalCommRig (adjoinZeroUnital s) where
+instance adjoinZeroUnital_unitalCommRig [UnitalCommSemiring s] :
+    UnitalCommRig (adjoinZeroUnital s) where
   toCommRig := adjoinZero_commRig s.toSemiringSig
   mul_right_id
   | none => rfl
@@ -138,7 +141,8 @@ theorem adjoinZeroUnital_map (h : β → γ) [hh : UnitalSemiringHom s t h] :
   one_hom := congrArg some hh.one_hom
 
 /-- A homomorphism to a unital rig extends to the rig with a zero. -/
-theorem adjoinZeroUnital_extend (u : UnitalRigSig γ) [UnitalRig u] (h : β → γ) [hh : UnitalSemiringHom s u.toUnitalSemiringSig h] :
+theorem adjoinZeroUnital_extend (u : UnitalRigSig γ) [UnitalRig u] (h : β → γ)
+    [hh : UnitalSemiringHom s u.toUnitalSemiringSig h] :
     UnitalRigHom (adjoinZeroUnital s) u (Option.elim · u.zero h) where
   toRigHom := adjoinZero_extend s.toSemiringSig u.toRigSig h
   one_hom := hh.one_hom
@@ -164,7 +168,8 @@ instance : UnitalCommRig boolSig where
   mul_right_distrib := by unfold boolSig; decide
   mul_right_zero := Bool.and_false
 
-instance adjoinZero_isSome {β : Type _} (s : SemiringSig β) : RigHom (adjoinZero s) boolSig.toRigSig Option.isSome where
+instance adjoinZero_isSome {β : Type _} (s : SemiringSig β) :
+    RigHom (adjoinZero s) boolSig.toRigSig Option.isSome where
   add_hom
   | none, none => rfl
   | none, some _ => rfl
@@ -177,12 +182,14 @@ instance adjoinZero_isSome {β : Type _} (s : SemiringSig β) : RigHom (adjoinZe
   | some _, some _ => rfl
   zero_hom := rfl
 
-instance adjoinZeroUnital_isSome {β : Type _} (s : UnitalSemiringSig β) : UnitalRigHom (adjoinZeroUnital s) boolSig Option.isSome where
+instance adjoinZeroUnital_isSome {β : Type _} (s : UnitalSemiringSig β) :
+    UnitalRigHom (adjoinZeroUnital s) boolSig Option.isSome where
   toRigHom := adjoinZero_isSome s.toSemiringSig
   one_hom := rfl
 
-theorem Poly.evalAt_bool {α : Type _} [DecidableEq α] {s : UnitalRigSig α} (c : α → Bool) [UnitalRigHom s boolSig c]
-    (hc : ∀ a, c a = false → a = s.zero) (p : Poly s) : Poly.evalAt boolSig c true p = false → p = .zero := by
+theorem Poly.evalAt_bool {α : Type _} [DecidableEq α] {s : UnitalRigSig α} (c : α → Bool)
+    [UnitalRigHom s boolSig c] (hc : ∀ a, c a = false → a = s.zero) (p : Poly s) :
+    Poly.evalAt boolSig c true p = false → p = .zero := by
   induction p using Poly.ind with
   | h0 => intro _; rfl
   | h a p ih =>
@@ -192,15 +199,21 @@ theorem Poly.evalAt_bool {α : Type _} [DecidableEq α] {s : UnitalRigSig α} (c
     intro ⟨h₁, h₂⟩
     rw [hc a h₁, ih h₂, Poly.scons_zero_zero]
 
-theorem MPoly.evalAt_bool {α ι : Type _} [DecidableEq α] {s : UnitalRigSig α} [UnitalCommRig s] (c : α → Bool) [UnitalRigHom s boolSig c]
-    (hc : ∀ a, c a = false → a = s.zero) : ∀ {xs : List ι} (a : MPoly s xs), MPoly.evalAt boolSig c (fun _ => true) a = false → a = (MPoly.sig s xs).zero
+theorem MPoly.evalAt_bool {α ι : Type _} [DecidableEq α] {s : UnitalRigSig α} [UnitalCommRig s]
+    (c : α → Bool) [UnitalRigHom s boolSig c] (hc : ∀ a, c a = false → a = s.zero) :
+    ∀ {xs : List ι} (a : MPoly s xs),
+      MPoly.evalAt boolSig c (fun _ => true) a = false → a = (MPoly.sig s xs).zero
 | [], a => hc a
-| _::xs, a => Poly.evalAt_bool (s:=MPoly.sig s xs) (MPoly.evalAt boolSig c fun _ => true) (MPoly.evalAt_bool c hc) a
+| _::xs, a =>
+  Poly.evalAt_bool (s:=MPoly.sig s xs) (MPoly.evalAt boolSig c fun _ => true)
+    (MPoly.evalAt_bool c hc) a
 
 /-- Whether an element of the free unital commutative rig is not zero. -/
-def neZero {α : Type _} {xs : List α} : UnitalCommRig.Expr xs → Bool := UnitalCommRig.Expr.evalAt boolSig fun _ => true
+def neZero {α : Type _} {xs : List α} : UnitalCommRig.Expr xs → Bool :=
+  UnitalCommRig.Expr.evalAt boolSig fun _ => true
 
-theorem neZero_eq_true {α : Type _} {xs : List α} {a : UnitalCommRig.Expr xs} (h : a ≠ .zero) : neZero a = true := by
+theorem neZero_eq_true {α : Type _} {xs : List α} {a : UnitalCommRig.Expr xs} (h : a ≠ .zero) :
+    neZero a = true := by
   rw [← Bool.not_eq_false]
   refine fun h' => h (MPoly.evalAt_bool _ ?_ a h')
   intro n hn
@@ -208,22 +221,26 @@ theorem neZero_eq_true {α : Type _} {xs : List α} {a : UnitalCommRig.Expr xs} 
   | zero => rfl
   | succ n => exact absurd (hn.symm.trans (Bool.or_true _)) (by decide)
 
-theorem ne_zero {α : Type _} {xs : List α} {a : UnitalCommRig.Expr xs} (h : neZero a = true) : a ≠ .zero := by
+theorem ne_zero {α : Type _} {xs : List α} {a : UnitalCommRig.Expr xs} (h : neZero a = true) :
+    a ≠ .zero := by
   rintro rfl
   rw [neZero, UnitalCommRig.Expr.evalAt_zero] at h
   exact absurd h (by decide)
 
 theorem NCPoly.Raw.eval_bool {α ι : Type _} {s : UnitalRigSig α} {xs : List ι} (c : α → Bool)
-    (hc : ∀ a, c a = false → a = s.zero) : {p : Raw α xs} → {n : Nat} → NF s p n → eval boolSig c (fun _ => true) p = false → p = const s.zero
+    (hc : ∀ a, c a = false → a = s.zero) : {p : Raw α xs} → {n : Nat} → NF s p n →
+      eval boolSig c (fun _ => true) p = false → p = const s.zero
 | .const a, _, _, h => congrArg _ (hc a h)
 | .cons _ p _, _, ⟨_, hp, hn, _⟩, h =>
   have h : ((eval boolSig c (fun _ => true) p && true) || _) = false := h
   absurd (eval_bool c hc hn ((Bool.and_true _).symm.trans (Bool.or_eq_false_iff.1 h).1)) hp
 
 /-- Whether an element of the free unital rig is not zero. -/
-def ncNeZero {α : Type _} {xs : List α} : UnitalRig.Expr xs → Bool := UnitalRig.Expr.evalAt boolSig fun _ => true
+def ncNeZero {α : Type _} {xs : List α} : UnitalRig.Expr xs → Bool :=
+  UnitalRig.Expr.evalAt boolSig fun _ => true
 
-theorem ncNeZero_eq_true {α : Type _} {xs : List α} {a : UnitalRig.Expr xs} (h : a ≠ .zero) : ncNeZero a = true := by
+theorem ncNeZero_eq_true {α : Type _} {xs : List α} {a : UnitalRig.Expr xs} (h : a ≠ .zero) :
+    ncNeZero a = true := by
   rw [← Bool.not_eq_false]
   refine fun h' => h (NCPoly.eq (NCPoly.Raw.eval_bool _ ?_ a.nf h'))
   intro n hn
@@ -231,7 +248,8 @@ theorem ncNeZero_eq_true {α : Type _} {xs : List α} {a : UnitalRig.Expr xs} (h
   | zero => rfl
   | succ n => exact absurd (hn.symm.trans (Bool.or_true _)) (by decide)
 
-theorem nc_ne_zero {α : Type _} {xs : List α} {a : UnitalRig.Expr xs} (h : ncNeZero a = true) : a ≠ .zero := by
+theorem nc_ne_zero {α : Type _} {xs : List α} {a : UnitalRig.Expr xs} (h : ncNeZero a = true) :
+    a ≠ .zero := by
   rintro rfl
   rw [ncNeZero, UnitalRig.Expr.evalAt_zero] at h
   exact absurd h (by decide)

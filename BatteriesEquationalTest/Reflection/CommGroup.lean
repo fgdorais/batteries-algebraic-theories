@@ -36,14 +36,16 @@ example (s : GroupSig β) [CommGroup s] (xs : List α) (f : Index xs → β) :
     GroupHom (Expr.sig xs) s (Expr.evalAt s f) := inferInstance
 
 /-- Homomorphisms that agree on the generators are equal. -/
-example (s : GroupSig β) (xs : List α) (g h : Expr xs → β) [GroupHom (Expr.sig xs) s g] [GroupHom (Expr.sig xs) s h]
+example (s : GroupSig β) (xs : List α) (g h : Expr xs → β) [GroupHom (Expr.sig xs) s g]
+    [GroupHom (Expr.sig xs) s h]
     (w : ∀ i, g (.var i) = h (.var i)) : g = h := by
   funext a
   rw [Expr.hom_eq_evalAt s g a, Expr.hom_eq_evalAt s h a]
   simp only [w]
 
 /-- Evaluation at two integers, whatever the list is. -/
-example (a b : α) (m n : Int) : Expr.evalAt (xs:=[a,b]) Int.sig.toAddGroupSig (fun | .head => m | .tail .head => n)
+example (a b : α) (m n : Int) :
+    Expr.evalAt (xs:=[a,b]) Int.sig.toAddGroupSig (fun | .head => m | .tail .head => n)
     (.op (.var .head) (.inv (.var (.tail .head)))) = m + -n := by
   simp only [Expr.evalAt_op, Expr.evalAt_inv, Expr.evalAt_var]
   rfl
@@ -62,9 +64,12 @@ example (xs : List α) (ys : List β) (f : Index.Map xs ys) :
     GroupHom (Expr.sig xs) (Expr.sig ys) (Expr.map f) := inferInstance
 
 /-- If two generators go to the same one, then their exponents are added. -/
-example (a b : α) (c : β) : Expr.map (xs:=[a,b]) (ys:=[c]) (fun _ => .head) (.cons 2 (.cons (-3) .nil)) = .cons (-1) .nil := by
+example (a b : α) (c : β) :
+    Expr.map (xs:=[a,b]) (ys:=[c]) (fun _ => .head) (.cons 2 (.cons (-3) .nil)) =
+      .cons (-1) .nil := by
   have : (.cons 2 (.cons (-3) .nil) : Expr [a,b]) =
-      .op (.op (.var .head) (.var .head)) (.inv (.op (.op (.var (.tail .head)) (.var (.tail .head))) (.var (.tail .head)))) := rfl
+      .op (.op (.var .head) (.var .head))
+        (.inv (.op (.op (.var (.tail .head)) (.var (.tail .head))) (.var (.tail .head)))) := rfl
   simp only [this, Expr.map_op, Expr.map_inv, Expr.map_var]
   rfl
 

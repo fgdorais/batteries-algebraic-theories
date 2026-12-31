@@ -23,7 +23,9 @@ example : (a ⊹ b) ⋆ (a ⊹ b) = a ⋆ a ⊹ (a ⋆ b ⊹ b ⋆ a) ⊹ b ⋆ 
 
 example : a ⋆ 𝟘 ⊹ b = b := by reflect s
 
-example : (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) = ((d ⊹ b ⊹ c ⊹ a) ⋆ (a ⊹ d ⊹ c ⊹ b)) ⋆ (a ⊹ b ⊹ c ⊹ d) := by
+example :
+    (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) =
+      ((d ⊹ b ⊹ c ⊹ a) ⋆ (a ⊹ d ⊹ c ⊹ b)) ⋆ (a ⊹ b ⊹ c ⊹ d) := by
   reflect s
 
 example : (a ⊹ b) ⋆ (c ⊹ d) = (a ⋆ c ⊹ b ⋆ d) ⊹ (b ⋆ c ⊹ a ⋆ d) := by eq_rig s
@@ -67,14 +69,16 @@ example (s : RigSig β) [Rig s] (xs : List α) (f : Index xs → β) :
     RigHom (Expr.sig xs) s (Expr.evalAt s f) := inferInstance
 
 /-- Homomorphisms that agree on the generators are equal. -/
-example (s : RigSig β) [Rig s] (xs : List α) (g h : Expr xs → β) [RigHom (Expr.sig xs) s g] [RigHom (Expr.sig xs) s h]
+example (s : RigSig β) [Rig s] (xs : List α) (g h : Expr xs → β) [RigHom (Expr.sig xs) s g]
+    [RigHom (Expr.sig xs) s h]
     (w : ∀ i, g (.var i) = h (.var i)) : g = h := by
   funext a
   rw [Expr.hom_eq_evalAt s g a, Expr.hom_eq_evalAt s h a]
   simp only [w]
 
 /-- Evaluation at two natural numbers, whatever the list is. -/
-example (a b : α) (m n : Nat) : Expr.evalAt (xs:=[a,b]) Nat.sig.toRigSig (fun | .head => m | .tail .head => n)
+example (a b : α) (m n : Nat) :
+    Expr.evalAt (xs:=[a,b]) Nat.sig.toRigSig (fun | .head => m | .tail .head => n)
     (.mul (.var .head) (.add (.var (.tail .head)) (.var .head))) = m * (n + m) := by
   simp only [Expr.evalAt_mul, Expr.evalAt_add, Expr.evalAt_var]
   rfl
@@ -91,7 +95,8 @@ example (xs : List α) : CancelRig (Expr.sig xs) := inferInstance
 
 /-- An equation that holds in all cancellative rigs holds in all rigs. -/
 example (xs : List α) (a b : Expr xs)
-    (h : ∀ (s : RigSig (Expr xs)) [CancelRig s] (f : Index xs → Expr xs), a.evalAt s f = b.evalAt s f)
+    (h : ∀ (s : RigSig (Expr xs)) [CancelRig s] (f : Index xs → Expr xs),
+      a.evalAt s f = b.evalAt s f)
     {β : Type _} (s : RigSig β) (f : Index xs → β) : a.evalAt s f = b.evalAt s f := by
   have h := h (Expr.sig xs) .var
   rw [Expr.evalAt_sig_var, Expr.evalAt_sig_var] at h
@@ -111,7 +116,8 @@ example (xs ys : List α) (f : Index.Map xs ys) :
     RigHom (Expr.sig xs) (Expr.sig ys) (Expr.map f) := inferInstance
 
 /-- If two generators go to the same one, then their product goes to its square. -/
-example (a b c : α) : Expr.map (xs:=[a,b]) (ys:=[c]) (fun _ => .head) (.mul (.var .head) (.var (.tail .head))) =
+example (a b c : α) :
+    Expr.map (xs:=[a,b]) (ys:=[c]) (fun _ => .head) (.mul (.var .head) (.var (.tail .head))) =
     .mul (.var .head) (.var .head) := by
   simp only [Expr.map_mul, Expr.map_var]
 

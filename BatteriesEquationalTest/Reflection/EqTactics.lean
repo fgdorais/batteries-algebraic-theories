@@ -16,24 +16,34 @@ open Equational
 section Grid
 variable {α : Type _} (a b c : α)
 
-example (s : SemigroupSig α) [Semigroup s] : s.op (s.op a b) c = s.op a (s.op b c) := by eq_semigroup s
-example (s : SemigroupSig α) [CommSemigroup s] : s.op (s.op a b) c = s.op c (s.op b a) := by eq_semigroup +comm s
+example (s : SemigroupSig α) [Semigroup s] : s.op (s.op a b) c = s.op a (s.op b c) := by
+  eq_semigroup s
+example (s : SemigroupSig α) [CommSemigroup s] : s.op (s.op a b) c = s.op c (s.op b a) := by
+  eq_semigroup +comm s
 example (s : MonoidSig α) [Monoid s] : s.op (s.op a s.id) c = s.op a c := by eq_monoid s
 example (s : MonoidSig α) [CommMonoid s] : s.op (s.op a s.id) c = s.op c a := by eq_monoid +comm s
 example (s : GroupSig α) [Group s] : s.op (s.op a b) (s.inv b) = a := by eq_group s
 example (s : GroupSig α) [CommGroup s] : s.op (s.op a b) (s.inv a) = b := by eq_group +comm s
-example (s : SemiringSig α) [Semiring s] : s.mul (s.add a b) c = s.add (s.mul b c) (s.mul a c) := by eq_semiring s
-example (s : SemiringSig α) [CommSemiring s] : s.mul (s.add a b) c = s.add (s.mul c b) (s.mul a c) := by eq_semiring +comm s
-example (s : UnitalSemiringSig α) [UnitalSemiring s] : s.mul (s.add a s.one) c = s.add c (s.mul a c) := by eq_semiring +unit s
-example (s : UnitalSemiringSig α) [UnitalCommSemiring s] : s.mul (s.add a s.one) c = s.add c (s.mul c a) := by eq_semiring +unit +comm s
+example (s : SemiringSig α) [Semiring s] : s.mul (s.add a b) c = s.add (s.mul b c) (s.mul a c) := by
+  eq_semiring s
+example (s : SemiringSig α) [CommSemiring s] :
+    s.mul (s.add a b) c = s.add (s.mul c b) (s.mul a c) := by eq_semiring +comm s
+example (s : UnitalSemiringSig α) [UnitalSemiring s] :
+    s.mul (s.add a s.one) c = s.add c (s.mul a c) := by eq_semiring +unit s
+example (s : UnitalSemiringSig α) [UnitalCommSemiring s] :
+    s.mul (s.add a s.one) c = s.add c (s.mul c a) := by eq_semiring +unit +comm s
 example (s : RigSig α) [Rig s] : s.mul (s.add a s.zero) c = s.mul a c := by eq_rig s
 example (s : RigSig α) [CommRig s] : s.mul (s.add a s.zero) c = s.mul c a := by eq_rig +comm s
-example (s : UnitalRigSig α) [UnitalRig s] : s.mul (s.add a s.one) c = s.add c (s.mul a c) := by eq_rig +unit s
-example (s : UnitalRigSig α) [UnitalCommRig s] : s.mul (s.add a s.one) c = s.add c (s.mul c a) := by eq_rig +comm +unit -lazy s
+example (s : UnitalRigSig α) [UnitalRig s] : s.mul (s.add a s.one) c = s.add c (s.mul a c) := by
+  eq_rig +unit s
+example (s : UnitalRigSig α) [UnitalCommRig s] : s.mul (s.add a s.one) c = s.add c (s.mul c a) := by
+  eq_rig +comm +unit -lazy s
 example (s : RingSig α) [Ring s] : s.mul (s.neg a) c = s.neg (s.mul a c) := by eq_ring s
 example (s : RingSig α) [CommRing s] : s.mul (s.neg a) c = s.neg (s.mul c a) := by eq_ring +comm s
 example (s : UnitalRingSig α) [UnitalRing s] : s.mul (s.neg s.one) c = s.neg c := by eq_ring +unit s
-example (s : UnitalRingSig α) [UnitalCommRing s] : s.mul (s.neg a) (s.add c s.one) = s.add (s.neg a) (s.neg (s.mul c a)) := by eq_ring +unit +comm +lazy s
+example (s : UnitalRingSig α) [UnitalCommRing s] :
+    s.mul (s.neg a) (s.add c s.one) = s.add (s.neg a) (s.neg (s.mul c a)) := by
+  eq_ring +unit +comm +lazy s
 
 end Grid
 
@@ -43,7 +53,8 @@ section Concrete
 
 example (x y : Int) : (x + y) * (x - y) + 1 = x * x - y * y + 1 := by eq_ring +comm +unit Int.sig
 example (x y : Int) : (x + y) * (x - y) = x * x - y * y := by eq_ring +comm Int.sig
-example (x y : Int) : (x + y) * (x + y) = x * x + 2 * 0 + (x * y + y * x + y * y) := by eq_rig Int.sig
+example (x y : Int) : (x + y) * (x + y) = x * x + 2 * 0 + (x * y + y * x + y * y) := by
+  eq_rig Int.sig
 example (x y : Int) : (x + y) * x = y * x + x * x := by eq_semiring Int.sig
 example (x y : Int) : (x + 1) * y = y + x * y := by eq_rig +unit Int.sig
 example (x y : Int) : (x + 1) * y = y + x * y := by eq_semiring +unit Int.sig
@@ -141,7 +152,8 @@ example (x y : Int) : x + y = y + x := by eq_monoid Int.sig
 
 end Errors
 
-/-! The signature must be on the same line or indented, so that the next tactic is not read as one. -/
+/-! The signature must be on the same line or indented, so that the next tactic is not read as one.
+-/
 
 section Layout
 

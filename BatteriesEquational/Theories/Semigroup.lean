@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import BatteriesEquational.Theories.Basic
 public import BatteriesEquational.Theories.Semicategory
 
 namespace Equational
@@ -56,7 +55,8 @@ public protected theorem op_right_comm (x y z) : (x ⋆ y) ⋆ z = (x ⋆ z) ⋆
   _ = (x ⋆ z) ⋆ y := by rw [op_assoc (.⋆.) x z y]
 public instance : OpRightComm (no_index s.op) := ⟨CommSemigroup.op_right_comm⟩
 
-public theorem op_cross_comm (x₁ x₂ y₁ y₂) : (x₁ ⋆ x₂) ⋆ (y₁ ⋆ y₂) = (x₁ ⋆ y₁) ⋆ (x₂ ⋆ y₂) := calc
+public protected theorem op_cross_comm (x₁ x₂ y₁ y₂) :
+    (x₁ ⋆ x₂) ⋆ (y₁ ⋆ y₂) = (x₁ ⋆ y₁) ⋆ (x₂ ⋆ y₂) := calc
   _ = x₁ ⋆ (x₂ ⋆ (y₁ ⋆ y₂)) := by rw [op_assoc (.⋆.) x₁ x₂ (y₁ ⋆ y₂)]
   _ = x₁ ⋆ (y₁ ⋆ (x₂ ⋆ y₂)) := by rw [op_left_comm (.⋆.) x₂ y₁ y₂]
   _ = (x₁ ⋆ y₁) ⋆ (x₂ ⋆ y₂) := by rw [op_assoc (.⋆.) x₁ y₁ (x₂ ⋆ y₂)]
@@ -65,12 +65,13 @@ public instance : OpCrossComm (no_index s.op) := ⟨CommSemigroup.op_cross_comm�
 end CommSemigroup
 
 /-- Cancellative semigroups: the operation is cancellative on both sides. -/
-public class CancelSemigroup extends Semigroup s where
+public class CancelSemigroup : Prop extends Semigroup s where
   protected op_left_cancel (x) {y z} : x ⋆ y = x ⋆ z → y = z
   protected op_right_cancel (x) {y z} : y ⋆ x = z ⋆ x → y = z
 
 /-- Derive `CancelSemigroup s` from instances of its axioms. -/
-public protected abbrev CancelSemigroup.infer [OpAssoc s.op] [OpLeftCancel s.op] [OpRightCancel s.op] : CancelSemigroup s where
+public protected abbrev CancelSemigroup.infer [OpAssoc s.op] [OpLeftCancel s.op]
+    [OpRightCancel s.op] : CancelSemigroup s where
   op_assoc := op_assoc _
   op_left_cancel := op_left_cancel _
   op_right_cancel := op_right_cancel _
@@ -90,11 +91,12 @@ end CancelSemigroup
 
 /-- Cancellative commutative semigroups. Right cancellation is enough, since left cancellation
 follows. -/
-public class CancelCommSemigroup extends CommSemigroup s where
+public class CancelCommSemigroup : Prop extends CommSemigroup s where
   protected op_right_cancel (x) {y z} : y ⋆ x = z ⋆ x → y = z
 
 /-- Derive `CancelCommSemigroup s` from instances of its axioms. -/
-public protected abbrev CancelCommSemigroup.infer [OpAssoc s.op] [OpComm s.op] [OpRightCancel s.op] : CancelCommSemigroup s where
+public protected abbrev CancelCommSemigroup.infer [OpAssoc s.op] [OpComm s.op]
+    [OpRightCancel s.op] : CancelCommSemigroup s where
   op_assoc := op_assoc _
   op_comm := op_comm _
   op_right_cancel := op_right_cancel _
@@ -105,7 +107,7 @@ variable {s} [self : CancelCommSemigroup s]
 local instance : OpRightCancel (no_index s.op) := ⟨CancelCommSemigroup.op_right_cancel⟩
 
 public protected theorem op_left_cancel (x) {y z} (h : x ⋆ y = x ⋆ z) : y = z :=
-  op_right_cancel (.⋆.) x $ calc
+  op_right_cancel (.⋆.) x <| calc
   _ = x ⋆ y := by rw [op_comm (.⋆.) x y]
   _ = x ⋆ z := by rw [h]
   _ = z ⋆ x := by rw [op_comm (.⋆.) x z]

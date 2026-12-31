@@ -7,7 +7,6 @@ module
 import Batteries.Linter.Misc
 public meta import BatteriesEquational.Reflection.Tactic
 public import BatteriesEquational.Categories
-public import BatteriesEquational.Reflection.Index
 public import BatteriesEquational.Theories.Group
 
 namespace Equational
@@ -291,8 +290,8 @@ private theorem rapp_raux_compat (h : w.isReduced) : rapp (raux u v) w = raux u 
 private theorem raux_rapp_compat (h : w.isReduced) : raux (rapp v u) w = raux u (raux v w) := by
   induction v generalizing u w with
   | id => rfl
-  | pos j v ih => rw [raux, rapp, ←ih (isReduced_rneg h), raux_rpos_left h]
-  | neg j v ih => rw [raux, rapp, ←ih (isReduced_rpos h), raux_rneg_left h]
+  | pos j v ih => rw [raux, rapp, ← ih (isReduced_rneg h), raux_rpos_left h]
+  | neg j v ih => rw [raux, rapp, ← ih (isReduced_rpos h), raux_rneg_left h]
 
 private theorem rinv_raux (h : w.isReduced) : rinv (raux w v) = raux v w := by
   rw [rinv, raux_raux_compat isReduced_id, rapp_id h]
@@ -300,9 +299,10 @@ private theorem rinv_raux (h : w.isReduced) : rinv (raux w v) = raux v w := by
 private theorem rinv_rinv (h : w.isReduced) : rinv (rinv w) = w := rinv_raux (v:=id) h
 
 private theorem rapp_eq (hv : v.isReduced) (hw : w.isReduced) : rapp v w  = raux (rinv v) w :=
-  show rapp v w = raux (rinv v) (rapp id w) by rw [←rapp_raux_compat hw, ←rinv_eq, rinv_rinv hv]
+  show rapp v w = raux (rinv v) (rapp id w) by rw [← rapp_raux_compat hw, ← rinv_eq, rinv_rinv hv]
 
-private theorem raux_eq (h : w.isReduced) : raux v w = rapp (rinv v) w := (rapp_raux_compat (v:=id) h).symm
+private theorem raux_eq (h : w.isReduced) : raux v w = rapp (rinv v) w :=
+  (rapp_raux_compat (v:=id) h).symm
 
 private theorem raux_self : raux w w = id := by
   induction w with
@@ -321,17 +321,21 @@ public def evalAt : Word xs → β
 
 public theorem evalAt_id : evalAt s f (id (xs:=xs)) = s.id := by rfl
 
-public theorem evalAt_pos (i : Index xs) (a : Word xs) : evalAt s f (pos i a) = s.op (f i) (evalAt s f a) := by rfl
+public theorem evalAt_pos (i : Index xs) (a : Word xs) :
+    evalAt s f (pos i a) = s.op (f i) (evalAt s f a) := by rfl
 
-public theorem evalAt_neg (i : Index xs) (a : Word xs) : evalAt s f (neg i a) = s.op (s.inv (f i)) (evalAt s f a) := by rfl
+public theorem evalAt_neg (i : Index xs) (a : Word xs) :
+    evalAt s f (neg i a) = s.op (s.inv (f i)) (evalAt s f a) := by rfl
 
-public theorem evalAt_lift {x : α} (f : Index (x :: xs) → β) (a : Word xs) : evalAt s f (lift x a) = evalAt s (fun i => f i.tail) a := by
+public theorem evalAt_lift {x : α} (f : Index (x :: xs) → β) (a : Word xs) :
+    evalAt s f (lift x a) = evalAt s (fun i => f i.tail) a := by
   induction a with
   | id => rfl
   | pos i a ih => rw [lift, evalAt_pos, evalAt_pos, ih]
   | neg i a ih => rw [lift, evalAt_neg, evalAt_neg, ih]
 
-public theorem evalAt_rpos [Group s] (i : Index xs) (a : Word xs) : evalAt s f (rpos i a) = s.op (f i) (evalAt s f a) := by
+public theorem evalAt_rpos [Group s] (i : Index xs) (a : Word xs) :
+    evalAt s f (rpos i a) = s.op (f i) (evalAt s f a) := by
   match a with
   | id => rfl
   | pos j a => rfl
@@ -339,45 +343,53 @@ public theorem evalAt_rpos [Group s] (i : Index xs) (a : Word xs) : evalAt s f (
     match (inferInstance : Decidable (i = j)) with
     | isTrue rfl =>
       simp only [rpos]
-      rw [ite_eq_left trivial, evalAt_neg, ←op_assoc s.op, op_right_inv s.op, op_left_id s.op]
+      rw [ite_eq_left trivial, evalAt_neg, ← op_assoc s.op, op_right_inv s.op, op_left_id s.op]
     | isFalse hne =>
       simp only [rpos]
       rw [ite_eq_right hne, evalAt_pos]
 
-public theorem evalAt_rneg [Group s] (i : Index xs) (a : Word xs) : evalAt s f (rneg i a) = s.op (s.inv (f i)) (evalAt s f a) := by
+public theorem evalAt_rneg [Group s] (i : Index xs) (a : Word xs) :
+    evalAt s f (rneg i a) = s.op (s.inv (f i)) (evalAt s f a) := by
   match a with
   | id => rfl
   | pos j a =>
     match (inferInstance : Decidable (i = j)) with
     | isTrue rfl =>
       simp only [rneg]
-      rw [ite_eq_left trivial, evalAt_pos, ←op_assoc s.op, op_left_inv s.op, op_left_id s.op]
+      rw [ite_eq_left trivial, evalAt_pos, ← op_assoc s.op, op_left_inv s.op, op_left_id s.op]
     | isFalse hne =>
       simp only [rneg]
       rw [ite_eq_right hne, evalAt_neg]
   | neg j a => rfl
 
-private theorem evalAt_rapp [Group s] (a b : Word xs) : evalAt s f (rapp a b) = s.op (evalAt s f a) (evalAt s f b) := by
+private theorem evalAt_rapp [Group s] (a b : Word xs) :
+    evalAt s f (rapp a b) = s.op (evalAt s f a) (evalAt s f b) := by
   induction a with
   | id => rw [rapp, evalAt_id, op_left_id s.op]
   | pos i a ih => rw [rapp, evalAt_pos, evalAt_rpos, ih, op_assoc s.op]
   | neg i a ih => rw [rapp, evalAt_neg, evalAt_rneg, ih, op_assoc s.op]
 
-public theorem evalAt_raux [Group s] (a b : Word xs) : evalAt s f (raux a b) = s.op (s.inv (evalAt s f a)) (evalAt s f b) := by
+public theorem evalAt_raux [Group s] (a b : Word xs) :
+    evalAt s f (raux a b) = s.op (s.inv (evalAt s f a)) (evalAt s f b) := by
   induction a generalizing b with
   | id => rw [raux, evalAt_id, inv_id s.inv, op_left_id s.op]
   | pos i a ih => rw [raux, evalAt_pos, ih, evalAt_rneg, inv_op s.inv, op_assoc s.op]
-  | neg i a ih => rw [raux, evalAt_neg, ih, evalAt_rpos, inv_op s.inv, op_assoc s.op, inv_invol s.inv]
+  | neg i a ih =>
+    rw [raux, evalAt_neg, ih, evalAt_rpos, inv_op s.inv, op_assoc s.op, inv_invol s.inv]
 
-public theorem evalAt_rinv [Group s] (a : Word xs) : evalAt s f (rinv a) = s.inv (evalAt s f a) := by
+public theorem evalAt_rinv [Group s] (a : Word xs) :
+    evalAt s f (rinv a) = s.inv (evalAt s f a) := by
   rw [rinv, evalAt_raux, evalAt_id, op_right_id s.op]
 
 public theorem hom_evalAt {γ : Type _} (t : GroupSig γ) (h : β → γ) [GroupHom s t h] (a : Word xs) :
     h (evalAt s f a) = evalAt t (fun i => h (f i)) a := by
   induction a with
   | id => exact id_hom (s:=s.toMonoidSig) (t:=t.toMonoidSig) (h:=h)
-  | pos i a ih => rw [evalAt_pos, evalAt_pos, op_hom (s:=s.toSemigroupSig) (t:=t.toSemigroupSig) (h:=h), ih]
-  | neg i a ih => rw [evalAt_neg, evalAt_neg, op_hom (s:=s.toSemigroupSig) (t:=t.toSemigroupSig) (h:=h), inv_hom (s:=s) (t:=t) (h:=h), ih]
+  | pos i a ih =>
+    rw [evalAt_pos, evalAt_pos, op_hom (s:=s.toSemigroupSig) (t:=t.toSemigroupSig) (h:=h), ih]
+  | neg i a ih =>
+    rw [evalAt_neg, evalAt_neg, op_hom (s:=s.toSemigroupSig) (t:=t.toSemigroupSig) (h:=h),
+      inv_hom (s:=s) (t:=t) (h:=h), ih]
 
 end EvalAt
 
@@ -437,7 +449,8 @@ variable (xs : List α)
   id := Expr.id
 
 public instance : Group (sig xs) where
-  op_assoc (a b c) := by apply Expr.eq; simp only [op_word_eq_rapp]; exact Word.rapp_assoc c.isReduced
+  op_assoc (a b c) := by
+    apply Expr.eq; simp only [op_word_eq_rapp]; exact Word.rapp_assoc c.isReduced
   op_right_id (a) := by apply Expr.eq; exact Word.rinv_rinv a.isReduced
   op_right_inv (a) := by apply Expr.eq; exact Word.raux_self
 
@@ -449,19 +462,23 @@ variable {β : Type _} (s : GroupSig β)
 /-- Evaluation with any values for the generators. -/
 public def evalAt (f : Index xs → β) : Expr xs → β | ⟨a,_⟩ => Word.evalAt s f a
 
-@[simp] public theorem evalAt_lift {x : α} (f : Index (x :: xs) → β) (a : Expr xs) : evalAt s f (Expr.lift x a) = evalAt s (fun i => f i.tail) a := by
+@[simp] public theorem evalAt_lift {x : α} (f : Index (x :: xs) → β) (a : Expr xs) :
+    evalAt s f (Expr.lift x a) = evalAt s (fun i => f i.tail) a := by
   simp only [Expr.lift, evalAt]; rw [Word.evalAt_lift]
 
 @[simp] public theorem evalAt_id (f : Index xs → β) : evalAt s f Expr.id = s.id := by
   simp only [Expr.id, evalAt]; rw [Word.evalAt_id]
 
-@[simp] public theorem evalAt_var [Group s] (f : Index xs → β) (i : Index xs) : evalAt s f (Expr.var i) = f i := by
+@[simp] public theorem evalAt_var [Group s] (f : Index xs → β) (i : Index xs) :
+    evalAt s f (Expr.var i) = f i := by
   simp only [Expr.pos, Expr.id, evalAt]; rw [Word.evalAt_rpos, Word.evalAt_id, op_right_id s.op]
 
-@[simp] public theorem evalAt_inv [Group s] (f : Index xs → β) (a : Expr xs) : evalAt s f (Expr.inv a) = s.inv (evalAt s f a) := by
+@[simp] public theorem evalAt_inv [Group s] (f : Index xs → β) (a : Expr xs) :
+    evalAt s f (Expr.inv a) = s.inv (evalAt s f a) := by
   simp only [Expr.inv, evalAt]; rw [Word.evalAt_rinv]
 
-@[simp] public theorem evalAt_op [Group s] (f : Index xs → β) (a b : Expr xs) : evalAt s f (Expr.op a b) = s.op (evalAt s f a) (evalAt s f b) := by
+@[simp] public theorem evalAt_op [Group s] (f : Index xs → β) (a b : Expr xs) :
+    evalAt s f (Expr.op a b) = s.op (evalAt s f a) (evalAt s f b) := by
   simp only [Expr.op, evalAt]; rw [Word.evalAt_raux, Word.evalAt_rinv, inv_invol s.inv]
 
 end EvalAt
@@ -485,7 +502,8 @@ public theorem eval_eq_evalAt (a : Expr xs) : eval s a = evalAt s Index.val a :=
 @[simp] public theorem eval_inv [Group s] (a : Expr xs) : eval s (Expr.inv a) = s.inv (eval s a) :=
   evalAt_inv s Index.val a
 
-@[simp] public theorem eval_op [Group s] (a b : Expr xs) : eval s (Expr.op a b) = s.op (eval s a) (eval s b) :=
+@[simp] public theorem eval_op [Group s] (a b : Expr xs) :
+    eval s (Expr.op a b) = s.op (eval s a) (eval s b) :=
   evalAt_op s Index.val a b
 
 end Eval
@@ -503,7 +521,8 @@ public theorem hom_evalAt (h : β → γ) [GroupHom s t h] (f : Index xs → β)
     h (evalAt s f a) = evalAt t (fun i => h (f i)) a :=
   Word.hom_evalAt s f t h a.word
 
-private theorem evalAt_sig_var_word (w : Word xs) : (Word.evalAt (sig xs) Expr.var w).word = Word.rapp w Word.id := by
+private theorem evalAt_sig_var_word (w : Word xs) :
+    (Word.evalAt (sig xs) Expr.var w).word = Word.rapp w Word.id := by
   induction w with
   | id => rfl
   | pos i w ih => rw [Word.evalAt_pos, op_word_eq_rapp, ih]; rfl
@@ -514,7 +533,8 @@ private theorem evalAt_sig_var_word (w : Word xs) : (Word.evalAt (sig xs) Expr.v
   Expr.eq <| (evalAt_sig_var_word a.word).trans (Word.rapp_id a.isReduced)
 
 /-- The universal property: a homomorphism is evaluation at its values on the generators. -/
-public theorem hom_eq_evalAt (h : Expr xs → β) [GroupHom (sig xs) s h] (a : Expr xs) : h a = evalAt s (fun i => h (Expr.var i)) a := by
+public theorem hom_eq_evalAt (h : Expr xs → β) [GroupHom (sig xs) s h] (a : Expr xs) :
+    h a = evalAt s (fun i => h (Expr.var i)) a := by
   rw [← hom_evalAt (sig xs) s h Expr.var a, evalAt_sig_var]
 
 end Universal
@@ -522,27 +542,34 @@ end Universal
 section Functor
 variable {β γ : Type _} {ys : List β} {zs : List γ}
 
-/-- Send each generator to its image. A generator cancels against the inverse of one with the same image. -/
-@[expose] public def map (f : Index.Map xs ys) : Expr xs → Expr ys := evalAt (sig ys) fun i => Expr.var (f i)
+/-- Send each generator to its image. A generator cancels against the inverse of one with the same
+image. -/
+@[expose] public def map (f : Index.Map xs ys) : Expr xs → Expr ys :=
+  evalAt (sig ys) fun i => Expr.var (f i)
 
-@[simp] public theorem map_var (f : Index.Map xs ys) (i : Index xs) : map f (Expr.var i) = Expr.var (f i) :=
+@[simp] public theorem map_var (f : Index.Map xs ys) (i : Index xs) :
+    map f (Expr.var i) = Expr.var (f i) :=
   evalAt_var (sig ys) ..
 
 public instance (f : Index.Map xs ys) : GroupHom (sig xs) (sig ys) (map f) :=
   inferInstanceAs (GroupHom (sig xs) (sig ys) (evalAt (sig ys) fun i => Expr.var (f i)))
 
-public theorem map_op (f : Index.Map xs ys) (a b : Expr xs) : map f (Expr.op a b) = Expr.op (map f a) (map f b) :=
+public theorem map_op (f : Index.Map xs ys) (a b : Expr xs) :
+    map f (Expr.op a b) = Expr.op (map f a) (map f b) :=
   evalAt_op (sig ys) ..
 
-public theorem map_inv (f : Index.Map xs ys) (a : Expr xs) : map f (Expr.inv a) = Expr.inv (map f a) :=
+public theorem map_inv (f : Index.Map xs ys) (a : Expr xs) :
+    map f (Expr.inv a) = Expr.inv (map f a) :=
   evalAt_inv (sig ys) ..
 
-public theorem evalAt_map (s : GroupSig γ) [Group s] (g : Index ys → γ) (f : Index.Map xs ys) (a : Expr xs) :
+public theorem evalAt_map (s : GroupSig γ) [Group s] (g : Index ys → γ) (f : Index.Map xs ys)
+    (a : Expr xs) :
     evalAt s g (map f a) = evalAt s (fun i => g (f i)) a := by
   simp only [map, hom_evalAt (sig ys) s (evalAt s g), evalAt_var]
 
 /-- Evaluation is natural: a map that keeps the values does not change the result. -/
-public theorem eval_map (s : GroupSig α) [Group s] {xs ys : List α} (f : Index.Over xs ys) (a : Expr xs) :
+public theorem eval_map (s : GroupSig α) [Group s] {xs ys : List α} (f : Index.Over xs ys)
+    (a : Expr xs) :
     eval s (map f.val a) = eval s a := by
   simp only [eval_eq_evalAt, evalAt_map, f.property]
 
@@ -554,7 +581,8 @@ public instance (x : α) : GroupHom (sig xs) (sig (x :: xs)) (Expr.lift x) := by
 
 public theorem map_id (a : Expr xs) : map id a = a := evalAt_sig_var a
 
-public theorem map_map (g : Index.Map ys zs) (f : Index.Map xs ys) (a : Expr xs) : map g (map f a) = map (g ∘ f) a :=
+public theorem map_map (g : Index.Map ys zs) (f : Index.Map xs ys) (a : Expr xs) :
+    map g (map f a) = map (g ∘ f) a :=
   evalAt_map (sig zs) ..
 
 /-- The free group is a functor on lists. -/
@@ -586,14 +614,16 @@ public class Reflect (s : GroupSig α) (x : α) (xs : List α) where
   expr : Expr xs
   eval_eq : expr.eval s = x
 
-public protected theorem Reflect.eq (s : GroupSig α) (x xs) [inst : Reflect s x xs] : inst.expr.eval s = x := inst.eval_eq
+public protected theorem Reflect.eq (s : GroupSig α) (x xs) [inst : Reflect s x xs] :
+    inst.expr.eval s = x := inst.eval_eq
 
 namespace Reflect
 variable (s : GroupSig α) [Group s]
 
 public class Var (x : α) (xs : List α) extends Reflect s x xs
 
-@[simp] public instance (priority:=low) instVarLift (x y : α) (xs : List α) [Var s y xs] : Var s y (x :: xs) where
+@[simp] public instance (priority:=low) instVarLift (x y : α) (xs : List α) [Var s y xs] :
+    Var s y (x :: xs) where
   expr := Expr.lift x (expr s y)
   eval_eq := by simp [eval_eq]
 
@@ -605,19 +635,23 @@ public class Var (x : α) (xs : List α) extends Reflect s x xs
   expr := Expr.id
   eval_eq := by simp
 
-@[simp] public instance instInv (x : α) {xs : List α} [Reflect s x xs] : Reflect s (no_index (s.inv x)) xs where
+@[simp] public instance instInv (x : α) {xs : List α} [Reflect s x xs] :
+    Reflect s (no_index (s.inv x)) xs where
   expr := Expr.inv (expr s x)
   eval_eq := by simp [eval_eq]
 
-@[simp] public instance instOp (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y xs] : Reflect s (no_index (s.op x y)) xs where
+@[simp] public instance instOp (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y xs] :
+    Reflect s (no_index (s.op x y)) xs where
   expr := Expr.op (expr s x) (expr s y)
   eval_eq := by simp [eval_eq]
 
 end Reflect
 
-@[reflect, nolint unusedArguments] public theorem reflect {α} (s : GroupSig α) [Group s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
+@[reflect, nolint unusedArguments] public theorem reflect {α} (s : GroupSig α) [Group s]
+    (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] :
+    Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
   intro h
-  rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
+  rw [← Reflect.eq s a xs, ← Reflect.eq s b xs, h]
 
 end Group
 

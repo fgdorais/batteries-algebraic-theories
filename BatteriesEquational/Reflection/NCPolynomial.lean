@@ -4,26 +4,26 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import BatteriesEquational.Index
 public import BatteriesEquational.Morphisms
-public import BatteriesEquational.Reflection.Index
 public import BatteriesEquational.Theories.UnitalRig
 import BatteriesEquational.Reflection.CommMonoid
 
 /-! Noncommutative polynomials over a unital rig, as Horner trees.
 
-Every polynomial is `c + Σ pₓ * x` in exactly one way, where `c` is its constant term and `x` runs over
-the variables, so a normal form is a tree that branches over the variables. The polynomial `pₓ` is the
-*derivative* at `x`: it collects the words that end in `x`, with that `x` removed. This is Brzozowski's
-derivative of formal languages, and it has a product rule:
+Every polynomial is `c + Σ pₓ * x` in exactly one way, where `c` is its constant term and `x` runs
+over the variables, so a normal form is a tree that branches over the variables. The polynomial `pₓ`
+is the *derivative* at `x`: it collects the words that end in `x`, with that `x` removed. This is
+Brzozowski's derivative of formal languages, and it has a product rule:
 
   `deriv x (p * q) = p * deriv x q + deriv x p * constTerm q`
 
-Polynomials with the same constant term and the same derivatives are equal (`NCPoly.ext`), and the laws
-follow by induction on derivatives (`NCPoly.ind`). The coefficients commute with the variables, but not
-necessarily with each other.
+Polynomials with the same constant term and the same derivatives are equal (`NCPoly.ext`), and the
+laws follow by induction on derivatives (`NCPoly.ind`). The coefficients commute with the variables,
+but not necessarily with each other.
 
-This module is internal: it only serves to construct free unital rigs and rings. As for `MPoly`, only
-what normal forms are computed with is public. Use the `Expr` types instead. -/
+This module is internal: it only serves to construct free unital rigs and rings. As for `MPoly`,
+only what normal forms are computed with is public. Use the `Expr` types instead. -/
 
 namespace Equational.Internal
 
@@ -40,15 +40,16 @@ theorem pos_inj {ι : Type _} : {xs : List ι} → {i j : Index xs} → pos i = 
 
 /-- Trees: `cons x p q` is `p * x + q`. -/
 public inductive Raw (α : Type _) {ι : Type _} (xs : List ι) where
-  /-- A constant. -/
-  | const (c : α)
-  /-- `p * x + q` -/
-  | cons (x : Index xs) (p q : Raw α xs)
+/-- A constant. -/
+| const (c : α)
+/-- `p * x + q` -/
+| cons (x : Index xs) (p q : Raw α xs)
 
 namespace Raw
 
 /- Not derived: that would ask for `DecidableEq ι`, which is not needed. -/
-public instance instDecidableEq {α ι : Type _} [DecidableEq α] {xs : List ι} : DecidableEq (Raw α xs)
+public instance instDecidableEq {α ι : Type _} [DecidableEq α] {xs : List ι} :
+    DecidableEq (Raw α xs)
 | const a, const b =>
   match (inferInstance : Decidable (a = b)) with
   | isTrue h => isTrue (by rw [h])
@@ -91,12 +92,13 @@ theorem NF.mono : {p : Raw α xs} → {m n : Nat} → m ≤ n → NF s p n → N
 | const _, _, _, _, _ => trivial
 | cons .., _, _, h, ⟨a, b⟩ => ⟨Nat.le_trans h a, b⟩
 
-theorem deriv_lt {x : Index xs} : {p : Raw α xs} → {n : Nat} → NF s p n → pos x < n → deriv s x p = const s.zero
+theorem deriv_lt {x : Index xs} :
+    {p : Raw α xs} → {n : Nat} → NF s p n → pos x < n → deriv s x p = const s.zero
 | const _, _, _, _ => rfl
 | cons y p q, n, ⟨h, _, _, hq⟩, l => by
-  have : x ≠ y := by rintro rfl; omega
+  have : x ≠ y := by rintro rfl; lia
   rw [deriv, ite_eq_right this]
-  exact deriv_lt hq (by omega)
+  exact deriv_lt hq (by lia)
 
 theorem deriv_nf (x : Index xs) : {p : Raw α xs} → {n : Nat} → NF s p n → NF s (deriv s x p) 0
 | const _, _, _ => trivial
@@ -106,7 +108,8 @@ theorem deriv_nf (x : Index xs) : {p : Raw α xs} → {n : Nat} → NF s p n →
   · exact deriv_nf x hq
 
 /-- Uniqueness of normal forms. -/
-protected theorem ext {p q : Raw α xs} {m n : Nat} (hp : NF s p m) (hq : NF s q n) (e : constTerm p = constTerm q) (d : ∀ x, deriv s x p = deriv s x q) : p = q := by
+protected theorem ext {p q : Raw α xs} {m n : Nat} (hp : NF s p m) (hq : NF s q n)
+    (e : constTerm p = constTerm q) (d : ∀ x, deriv s x p = deriv s x q) : p = q := by
   induction p generalizing q m n with
   | const a =>
     cases q with
@@ -122,16 +125,16 @@ protected theorem ext {p q : Raw α xs} {m n : Nat} (hp : NF s p m) (hq : NF s q
         apply pos_inj
         apply Nat.le_antisymm
         · refine Nat.le_of_not_lt fun h => ?_
-          have hne : y ≠ x := by rintro rfl; omega
+          have hne : y ≠ x := by rintro rfl; lia
           have := d y
           simp only [deriv, ite_true, ite_eq_right hne] at this
-          rw [deriv_lt hp' (by omega)] at this
+          rw [deriv_lt hp' (by lia)] at this
           exact hq0 this.symm
         · refine Nat.le_of_not_lt fun h => ?_
-          have hne : x ≠ y := by rintro rfl; omega
+          have hne : x ≠ y := by rintro rfl; lia
           have := d x
           simp only [deriv, ite_true, ite_eq_right hne] at this
-          rw [deriv_lt hq' (by omega)] at this
+          rw [deriv_lt hq' (by lia)] at this
           exact hp0 this
       subst hxy
       have h1 := d x
@@ -139,7 +142,7 @@ protected theorem ext {p q : Raw α xs} {m n : Nat} (hp : NF s p m) (hq : NF s q
       subst h1
       rw [ih hp' hq' e fun z => ?_]
       by_cases hz : z = x
-      · subst hz; rw [deriv_lt hp' (by omega), deriv_lt hq' (by omega)]
+      · subst hz; rw [deriv_lt hp' (by lia), deriv_lt hq' (by lia)]
       · have := d z; simpa only [deriv, ite_eq_right hz] using this
 
 end Uniqueness
@@ -148,7 +151,8 @@ section Ops
 variable {α ι : Type _} {xs : List ι} (s : UnitalRigSig α) [DecidableEq α]
 
 /-- `p * x + q`, without a zero branch. -/
-@[expose] public def mk (x : Index xs) (p q : Raw α xs) : Raw α xs := if p = const s.zero then q else cons x p q
+@[expose] public def mk (x : Index xs) (p q : Raw α xs) : Raw α xs :=
+  if p = const s.zero then q else cons x p q
 
 /-- Add a constant on the left. -/
 @[expose] public def addConst (a : α) : Raw α xs → Raw α xs
@@ -156,7 +160,8 @@ variable {α ι : Type _} {xs : List ι} (s : UnitalRigSig α) [DecidableEq α]
 | cons x p q => cons x p (addConst a q)
 
 /-- Add `p * x + p'`, given the functions that add `p` and `p'`. -/
-@[expose] public def addCons (x : Index xs) (p : Raw α xs) (f f' : Raw α xs → Raw α xs) : Raw α xs → Raw α xs
+@[expose] public def addCons (x : Index xs) (p : Raw α xs) (f f' : Raw α xs → Raw α xs) :
+    Raw α xs → Raw α xs
 | const b => cons x p (f' (const b))
 | cons y q q' =>
   if pos x < pos y then cons x p (f' (cons y q q'))
@@ -183,15 +188,17 @@ end Ops
 section Rules
 variable {α ι : Type _} {xs : List ι} {s : UnitalRigSig α} [DecidableEq α]
 
-theorem mk_nf {x : Index xs} {p q : Raw α xs} {n} (h : n ≤ pos x) (hp : NF s p 0) (hq : NF s q (pos x + 1)) : NF s (mk s x p q) n := by
+theorem mk_nf {x : Index xs} {p q : Raw α xs} {n} (h : n ≤ pos x) (hp : NF s p 0)
+    (hq : NF s q (pos x + 1)) : NF s (mk s x p q) n := by
   rw [mk]; split
-  · exact hq.mono (by omega)
+  · exact hq.mono (by lia)
   · next h0 => exact ⟨h, h0, hp, hq⟩
 
-theorem deriv_mk {x : Index xs} {p q : Raw α xs} (hq : NF s q (pos x + 1)) (z) : deriv s z (mk s x p q) = if z = x then p else deriv s z q := by
+theorem deriv_mk {x : Index xs} {p q : Raw α xs} (hq : NF s q (pos x + 1)) (z) :
+    deriv s z (mk s x p q) = if z = x then p else deriv s z q := by
   rw [mk]; split
   · next h0 => split
-               · next h => subst h; rw [h0, deriv_lt hq (by omega)]
+               · next h => subst h; rw [h0, deriv_lt hq (by lia)]
                · rfl
   · rfl
 
@@ -237,9 +244,10 @@ theorem add_nf {p : Raw α xs} : ∀ {q : Raw α xs} {n}, NF s p n → NF s q n 
         · next h => subst h; exact mk_nf hp.1 (ih hp.2.2.1 hq.2.2.1) (ih' hp.2.2.2 hq.2.2.2)
         · next h h' =>
           have : pos y ≠ pos x := fun e => h' (pos_inj e).symm
-          exact ⟨hq.1, hq.2.1, hq.2.2.1, jh' ⟨by omega, hp.2⟩ hq.2.2.2⟩
+          exact ⟨hq.1, hq.2.1, hq.2.2.1, jh' ⟨by lia, hp.2⟩ hq.2.2.2⟩
 
-theorem constTerm_add (p : Raw α xs) : ∀ q, constTerm (add s p q) = s.add (constTerm p) (constTerm q) := by
+theorem constTerm_add (p : Raw α xs) :
+    ∀ q, constTerm (add s p q) = s.add (constTerm p) (constTerm q) := by
   induction p with
   | const a => exact constTerm_addConst a
   | cons x p p' _ ih' =>
@@ -263,7 +271,8 @@ theorem constTerm_mulConst (c) : (p : Raw α xs) → constTerm (mulConst s c p) 
 | const _ => rfl
 | cons _ _ q => (constTerm_mk ..).trans (constTerm_mulConst c q)
 
-theorem mul_nf {p : Raw α xs} (hp : NF s p 0) : {q : Raw α xs} → {n : Nat} → NF s q n → NF s (mul s p q) 0
+theorem mul_nf {p : Raw α xs} (hp : NF s p 0) :
+    {q : Raw α xs} → {n : Nat} → NF s q n → NF s (mul s p q) 0
 | const c, _, _ => mulConst_nf c hp
 | cons .., _, ⟨_, _, h3, h4⟩ => add_nf (mk_nf (Nat.zero_le _) (mul_nf hp h3) trivial) (mul_nf hp h4)
 
@@ -280,7 +289,9 @@ theorem add_zero : (p : Raw α xs) → add s p (const s.zero) = p
 | const _ => congrArg const (op_right_id s.add _)
 | cons x p q => congrArg (cons x p) (add_zero q)
 
-theorem deriv_add {p : Raw α xs} (z) : ∀ {q : Raw α xs} {m n}, NF s p m → NF s q n → deriv s z (add s p q) = add s (deriv s z p) (deriv s z q) := by
+theorem deriv_add {p : Raw α xs} (z) :
+    ∀ {q : Raw α xs} {m n}, NF s p m → NF s q n →
+      deriv s z (add s p q) = add s (deriv s z p) (deriv s z q) := by
   induction p with
   | const a => intro q m n _ _; exact (deriv_addConst a z q).trans (zero_add _).symm
   | cons x p p' _ ih' =>
@@ -288,7 +299,8 @@ theorem deriv_add {p : Raw α xs} (z) : ∀ {q : Raw α xs} {m n}, NF s p m → 
     induction q with
     | const b =>
       intro m n hp _
-      show deriv s z (cons x p (add s p' (const b))) = add s (deriv s z (cons x p p')) (const s.zero)
+      show deriv s z (cons x p (add s p' (const b))) =
+        add s (deriv s z (cons x p p')) (const s.zero)
       rw [add_zero]; simp only [deriv]
       split
       · rfl
@@ -320,10 +332,11 @@ theorem deriv_add {p : Raw α xs} (z) : ∀ {q : Raw α xs} {m n}, NF s p m → 
           split
           · next e =>
             subst e
-            rw [deriv_lt (p:=cons x p p') (n:=pos x) ⟨Nat.le_refl _, hp.2⟩ (by omega), zero_add]
+            rw [deriv_lt (p:=cons x p p') (n:=pos x) ⟨Nat.le_refl _, hp.2⟩ (by lia), zero_add]
           · exact jh' hp hq.2.2.2
 
-theorem deriv_mulConst (c z) : {p : Raw α xs} → {n : Nat} → NF s p n → deriv s z (mulConst s c p) = mulConst s c (deriv s z p)
+theorem deriv_mulConst (c z) :
+    {p : Raw α xs} → {n : Nat} → NF s p n → deriv s z (mulConst s c p) = mulConst s c (deriv s z p)
 | const _, _, _ => congrArg const (op_left_nil s.mul c).symm
 | cons x p q, _, ⟨_, _, _, h4⟩ => by
   rw [mulConst, deriv_mk (mulConst_nf c h4), deriv]
@@ -335,16 +348,20 @@ theorem mulConst_zero : (p : Raw α xs) → mulConst s s.zero p = const s.zero
 | const _ => congrArg const (op_right_nil s.mul _)
 | cons x p q => by rw [mulConst, mulConst_zero p, mulConst_zero q, mk, ite_eq_left rfl]
 
-theorem constTerm_mul (p : Raw α xs) : (q : Raw α xs) → constTerm (mul s p q) = s.mul (constTerm p) (constTerm q)
+theorem constTerm_mul (p : Raw α xs) :
+    (q : Raw α xs) → constTerm (mul s p q) = s.mul (constTerm p) (constTerm q)
 | const c => constTerm_mulConst c p
-| cons x q q' => by rw [mul, constTerm_add, constTerm_mk, constTerm_mul p q', constTerm, constTerm]; exact op_left_id s.add _
+| cons x q q' => by
+  rw [mul, constTerm_add, constTerm_mk, constTerm_mul p q', constTerm, constTerm]
+  exact op_left_id s.add _
 
 theorem deriv_mul {p : Raw α xs} (hp : NF s p 0) (z) : {q : Raw α xs} → {n : Nat} → NF s q n →
     deriv s z (mul s p q) = add s (mul s p (deriv s z q)) (mulConst s (constTerm q) (deriv s z p))
 | const c, _, _ => by
   rw [mul, deriv_mulConst c z hp, deriv, mul, mulConst_zero, zero_add]; rfl
 | cons y q q', _, ⟨_, _, h3, h4⟩ => by
-  rw [mul, deriv_add z (mk_nf (n:=0) (Nat.zero_le _) (mul_nf hp h3) (nf_const _ _)) (mul_nf hp h4), deriv_mk (nf_const _ _), deriv_mul hp z h4, deriv.eq_def s z (cons y q q')]
+  rw [mul, deriv_add z (mk_nf (n:=0) (Nat.zero_le _) (mul_nf hp h3) (nf_const _ _)) (mul_nf hp h4),
+    deriv_mk (nf_const _ _), deriv_mul hp z h4, deriv.eq_def s z (cons y q q')]
   dsimp only
   split
   · next e => subst e; rw [deriv_lt h4 (Nat.lt_succ_self _), mul, mulConst_zero, zero_add]; rfl
@@ -353,7 +370,8 @@ theorem deriv_mul {p : Raw α xs} (hp : NF s p 0) (z) : {q : Raw α xs} → {n :
 end Laws
 
 section EvalDef
-variable {α ι : Type _} {xs : List ι} {β : Type _} (t : UnitalRigSig β) (c : α → β) (f : Index xs → β)
+variable {α ι : Type _} {xs : List ι} {β : Type _} (t : UnitalRigSig β) (c : α → β)
+  (f : Index xs → β)
 
 /-- Evaluation, where `c` sends the coefficients to `β`. -/
 def eval : Raw α xs → β
@@ -363,9 +381,11 @@ def eval : Raw α xs → β
 end EvalDef
 
 section EvalAddConst
-variable {α ι : Type _} {xs : List ι} {s : UnitalRigSig α} {β : Type _} (t : UnitalRigSig β) [UnitalRig t] (c : α → β) [hc : UnitalRigHom s t c] (f : Index xs → β)
+variable {α ι : Type _} {xs : List ι} {s : UnitalRigSig α} {β : Type _} (t : UnitalRigSig β)
+  [UnitalRig t] (c : α → β) [hc : UnitalRigHom s t c] (f : Index xs → β)
 
-theorem eval_addConst (a) : (p : Raw α xs) → (addConst s a p).eval t c f = t.add (c a) (p.eval t c f)
+theorem eval_addConst (a) :
+    (p : Raw α xs) → (addConst s a p).eval t c f = t.add (c a) (p.eval t c f)
 | .const b => hc.add_hom a b
 | .cons x p q => by
   show t.add _ (eval t c f (addConst s a q)) = t.add _ (t.add _ _)
@@ -374,16 +394,19 @@ theorem eval_addConst (a) : (p : Raw α xs) → (addConst s a p).eval t c f = t.
 end EvalAddConst
 
 section Eval
-variable {α ι : Type _} {xs : List ι} {s : UnitalRigSig α} [DecidableEq α] {β : Type _} (t : UnitalRigSig β) [UnitalRig t] (c : α → β) [hc : UnitalRigHom s t c] (f : Index xs → β)
+variable {α ι : Type _} {xs : List ι} {s : UnitalRigSig α} [DecidableEq α] {β : Type _}
+  (t : UnitalRigSig β) [UnitalRig t] (c : α → β) [hc : UnitalRigHom s t c] (f : Index xs → β)
 
-theorem eval_mk (x : Index xs) (p q : Raw α xs) : (mk s x p q).eval t c f = t.add (t.mul (p.eval t c f) (f x)) (q.eval t c f) := by
+theorem eval_mk (x : Index xs) (p q : Raw α xs) :
+    (mk s x p q).eval t c f = t.add (t.mul (p.eval t c f) (f x)) (q.eval t c f) := by
   rw [mk]; split
   · next h =>
     have : (const s.zero : Raw α xs).eval t c f = t.zero := hc.zero_hom
     rw [h, this, op_left_nil t.mul, op_left_id t.add]
   · rfl
 
-theorem eval_add (p : Raw α xs) : ∀ q, (add s p q).eval t c f = t.add (p.eval t c f) (q.eval t c f) := by
+theorem eval_add (p : Raw α xs) :
+    ∀ q, (add s p q).eval t c f = t.add (p.eval t c f) (q.eval t c f) := by
   induction p with
   | const a => exact eval_addConst t c f a
   | cons x p p' ih ih' =>
@@ -411,21 +434,26 @@ theorem eval_add (p : Raw α xs) : ∀ q, (add s p q).eval t c f = t.add (p.eval
 end Eval
 
 section EvalMul
-variable {α ι : Type _} {xs : List ι} {s : UnitalRigSig α} [DecidableEq α] {β : Type _} (t : UnitalRigSig β) [UnitalRig t] (c : α → β) [hc : UnitalRigHom s t c] (f : Index xs → β)
+variable {α ι : Type _} {xs : List ι} {s : UnitalRigSig α} [DecidableEq α] {β : Type _}
+  (t : UnitalRigSig β) [UnitalRig t] (c : α → β) [hc : UnitalRigHom s t c] (f : Index xs → β)
   (central : ∀ a x, t.mul (c a) x = t.mul x (c a))
 include central
 
 /- The only place where the coefficients have to commute with everything. -/
-theorem eval_mulConst (a) : (p : Raw α xs) → (mulConst s a p).eval t c f = t.mul (p.eval t c f) (c a)
+theorem eval_mulConst (a) :
+    (p : Raw α xs) → (mulConst s a p).eval t c f = t.mul (p.eval t c f) (c a)
 | .const b => hc.mul_hom b a
 | .cons x p q => by
-  rw [mulConst, eval_mk, eval_mulConst a p, eval_mulConst a q, eval, op_right_distrib t.mul, op_assoc t.mul, central, op_assoc t.mul]
+  rw [mulConst, eval_mk, eval_mulConst a p, eval_mulConst a q, eval, op_right_distrib t.mul,
+    op_assoc t.mul, central, op_assoc t.mul]
 
-theorem eval_mul (p : Raw α xs) : (q : Raw α xs) → (mul s p q).eval t c f = t.mul (p.eval t c f) (q.eval t c f)
+theorem eval_mul (p : Raw α xs) :
+    (q : Raw α xs) → (mul s p q).eval t c f = t.mul (p.eval t c f) (q.eval t c f)
 | .const b => eval_mulConst t c f central b p
 | .cons x q q' => by
   have : (const s.zero : Raw α xs).eval t c f = t.zero := hc.zero_hom
-  rw [mul, eval_add, eval_mk, eval_mul p q, eval_mul p q', this, eval, op_left_distrib t.mul, op_right_id t.add, op_assoc t.mul]
+  rw [mul, eval_add, eval_mk, eval_mul p q, eval_mul p q', this, eval, op_left_distrib t.mul,
+    op_right_id t.add, op_assoc t.mul]
 
 end EvalMul
 
@@ -440,10 +468,12 @@ variable {α ι : Type _} {xs : List ι} {s : UnitalRigSig α}
 theorem lift_nf (y : ι) : {p : Raw α xs} → {n : Nat} → NF s p n → NF s (lift y p) (n + 1)
 | const _, _, _ => trivial
 | cons x p q, _, ⟨h1, h2, h3, h4⟩ =>
-  ⟨Nat.succ_le_succ h1, fun h => h2 (by cases p with | const => exact congrArg const (const.inj h) | cons => cases h),
+  ⟨Nat.succ_le_succ h1,
+    fun h => h2 (by cases p with | const => exact congrArg const (const.inj h) | cons => cases h),
     (lift_nf y h3).mono (Nat.zero_le _), lift_nf y h4⟩
 
-theorem eval_lift {β : Type _} (t : UnitalRigSig β) (c : α → β) (y : ι) (f : Index (y :: xs) → β) : (p : Raw α xs) → (lift y p).eval t c f = p.eval t c (fun i => f i.tail)
+theorem eval_lift {β : Type _} (t : UnitalRigSig β) (c : α → β) (y : ι) (f : Index (y :: xs) → β) :
+    (p : Raw α xs) → (lift y p).eval t c f = p.eval t c (fun i => f i.tail)
 | const _ => rfl
 | cons x p q => by simp only [lift, eval, eval_lift t c y f p, eval_lift t c y f q]
 
@@ -451,7 +481,8 @@ theorem constTerm_lift (y : ι) : (p : Raw α xs) → (lift y p).constTerm = p.c
 | const _ => rfl
 | cons _ _ q => constTerm_lift y q
 
-theorem deriv_lift_tail (y : ι) (z) : (p : Raw α xs) → (lift y p).deriv s z.tail = (p.deriv s z).lift y
+theorem deriv_lift_tail (y : ι) (z) :
+    (p : Raw α xs) → (lift y p).deriv s z.tail = (p.deriv s z).lift y
 | const _ => rfl
 | cons x p q => by
   simp only [lift, deriv, deriv_lift_tail y z q, Index.tail.injEq]
@@ -490,7 +521,8 @@ public instance instDecidableEq [DecidableEq α] : DecidableEq (NCPoly s xs)
 def constTerm (p : NCPoly s xs) : α := p.val.constTerm
 
 /-- The derivative: the words that end in `x`, without that `x`. -/
-def deriv (x : Index xs) (p : NCPoly s xs) : NCPoly s xs := ⟨p.val.deriv s x, by exact Raw.deriv_nf x p.nf⟩
+def deriv (x : Index xs) (p : NCPoly s xs) : NCPoly s xs :=
+  ⟨p.val.deriv s x, by exact Raw.deriv_nf x p.nf⟩
 
 /-- Constants. -/
 @[expose] public def const (c : α) : NCPoly s xs := ⟨.const c, by exact trivial⟩
@@ -498,12 +530,15 @@ def deriv (x : Index xs) (p : NCPoly s xs) : NCPoly s xs := ⟨p.val.deriv s x, 
 @[simp] theorem constTerm_const (c) : constTerm (const c : NCPoly s xs) = c := rfl
 @[simp] theorem deriv_const (z c) : deriv z (const c : NCPoly s xs) = const s.zero := rfl
 
-protected theorem ext {p q : NCPoly s xs} (e : constTerm p = constTerm q) (d : ∀ x, deriv x p = deriv x q) : p = q :=
+protected theorem ext {p q : NCPoly s xs} (e : constTerm p = constTerm q)
+    (d : ∀ x, deriv x p = deriv x q) : p = q :=
   NCPoly.eq <| Raw.ext p.nf q.nf e fun x => congrArg val (d x)
 
 /-- Induction on derivatives. -/
-theorem ind {P : NCPoly s xs → Prop} (h0 : P (const s.zero)) (h : ∀ p, (∀ x, P (deriv x p)) → P p) (p : NCPoly s xs) : P p := by
-  suffices H : ∀ (p : Raw α xs) (n) (hp : p.NF s n) (x), P ⟨p.deriv s x, Raw.deriv_nf x hp⟩ from h p (H p.val 0 p.nf)
+theorem ind {P : NCPoly s xs → Prop} (h0 : P (const s.zero))
+    (h : ∀ p, (∀ x, P (deriv x p)) → P p) (p : NCPoly s xs) : P p := by
+  suffices H : ∀ (p : Raw α xs) (n) (hp : p.NF s n) (x), P ⟨p.deriv s x, Raw.deriv_nf x hp⟩ from
+    h p (H p.val 0 p.nf)
   intro p
   induction p with
   | const c => intro _ _ _; exact h0
@@ -518,11 +553,15 @@ theorem ind {P : NCPoly s xs → Prop} (h0 : P (const s.zero)) (h : ∀ p, (∀ 
       exact ih' _ hp.2.2.2 x
 
 /-- The same polynomial with one more variable. -/
-@[expose] public def lift (y : ι) (p : NCPoly s xs) : NCPoly s (y :: xs) := ⟨p.val.lift y, by exact (Raw.lift_nf y p.nf).mono (Nat.zero_le _)⟩
+@[expose] public def lift (y : ι) (p : NCPoly s xs) : NCPoly s (y :: xs) :=
+  ⟨p.val.lift y, by exact (Raw.lift_nf y p.nf).mono (Nat.zero_le _)⟩
 
-theorem constTerm_lift (y : ι) (p : NCPoly s xs) : constTerm (lift y p) = constTerm p := Raw.constTerm_lift ..
-theorem deriv_lift_tail (y : ι) (z) (p : NCPoly s xs) : deriv (.tail z) (lift y p) = lift y (deriv z p) := NCPoly.eq (Raw.deriv_lift_tail ..)
-theorem deriv_lift_head (y : ι) (p : NCPoly s xs) : deriv .head (lift y p) = const s.zero := NCPoly.eq (Raw.deriv_lift_head ..)
+theorem constTerm_lift (y : ι) (p : NCPoly s xs) : constTerm (lift y p) = constTerm p :=
+  Raw.constTerm_lift ..
+theorem deriv_lift_tail (y : ι) (z) (p : NCPoly s xs) :
+    deriv (.tail z) (lift y p) = lift y (deriv z p) := NCPoly.eq (Raw.deriv_lift_tail ..)
+theorem deriv_lift_head (y : ι) (p : NCPoly s xs) : deriv .head (lift y p) = const s.zero :=
+  NCPoly.eq (Raw.deriv_lift_head ..)
 theorem lift_const (y : ι) (c) : lift y (const c : NCPoly s xs) = const c := rfl
 
 end Basic
@@ -531,16 +570,20 @@ section Ops
 variable {α ι : Type _} {s : UnitalRigSig α} {xs : List ι} [DecidableEq α]
 
 /-- Addition. -/
-@[expose] public def add (p q : NCPoly s xs) : NCPoly s xs := ⟨p.val.add s q.val, by exact Raw.add_nf p.nf q.nf⟩
+@[expose] public def add (p q : NCPoly s xs) : NCPoly s xs :=
+  ⟨p.val.add s q.val, by exact Raw.add_nf p.nf q.nf⟩
 
 /-- Multiplication by a constant on the right. -/
-@[expose] public def mulConst (c : α) (p : NCPoly s xs) : NCPoly s xs := ⟨p.val.mulConst s c, by exact Raw.mulConst_nf c p.nf⟩
+@[expose] public def mulConst (c : α) (p : NCPoly s xs) : NCPoly s xs :=
+  ⟨p.val.mulConst s c, by exact Raw.mulConst_nf c p.nf⟩
 
 /-- Multiplication. -/
-@[expose] public def mul (p q : NCPoly s xs) : NCPoly s xs := ⟨p.val.mul s q.val, by exact Raw.mul_nf p.nf q.nf⟩
+@[expose] public def mul (p q : NCPoly s xs) : NCPoly s xs :=
+  ⟨p.val.mul s q.val, by exact Raw.mul_nf p.nf q.nf⟩
 
 /-- The variable at a position. -/
-@[expose] public def var (x : Index xs) : NCPoly s xs := ⟨.mk s x (.const s.one) (.const s.zero), by exact Raw.mk_nf (Nat.zero_le _) trivial trivial⟩
+@[expose] public def var (x : Index xs) : NCPoly s xs :=
+  ⟨.mk s x (.const s.one) (.const s.zero), by exact Raw.mk_nf (Nat.zero_le _) trivial trivial⟩
 
 /-- The signature of noncommutative polynomials. -/
 @[expose] public def sig (s : UnitalRigSig α) (xs : List ι) : UnitalRigSig (NCPoly s xs) where
@@ -549,12 +592,15 @@ variable {α ι : Type _} {s : UnitalRigSig α} {xs : List ι} [DecidableEq α]
   zero := NCPoly.const s.zero
   one := NCPoly.const s.one
 
-@[simp] theorem constTerm_add (p q : NCPoly s xs) : constTerm (add p q) = s.add (constTerm p) (constTerm q) := Raw.constTerm_add ..
-@[simp] theorem constTerm_mulConst (c) (p : NCPoly s xs) : constTerm (mulConst c p) = s.mul (constTerm p) c := Raw.constTerm_mulConst ..
+@[simp] theorem constTerm_add (p q : NCPoly s xs) :
+    constTerm (add p q) = s.add (constTerm p) (constTerm q) := Raw.constTerm_add ..
+@[simp] theorem constTerm_mulConst (c) (p : NCPoly s xs) :
+    constTerm (mulConst c p) = s.mul (constTerm p) c := Raw.constTerm_mulConst ..
 @[simp] theorem constTerm_var (x) : constTerm (var x : NCPoly s xs) = s.zero := Raw.constTerm_mk ..
 theorem mul_const (p : NCPoly s xs) (c) : mul p (const c) = mulConst c p := rfl
 
-theorem deriv_var (z x) : deriv z (var x : NCPoly s xs) = if z = x then const s.one else const s.zero := by
+theorem deriv_var (z x) :
+    deriv z (var x : NCPoly s xs) = if z = x then const s.one else const s.zero := by
   apply NCPoly.eq; refine (Raw.deriv_mk (Raw.nf_const _ _) z).trans ?_; split <;> rfl
 
 end Ops
@@ -562,46 +608,68 @@ end Ops
 section Laws
 variable {α ι : Type _} {s : UnitalRigSig α} {xs : List ι} [DecidableEq α] [UnitalRig s]
 
-@[simp] theorem constTerm_mul (p q : NCPoly s xs) : constTerm (mul p q) = s.mul (constTerm p) (constTerm q) := Raw.constTerm_mul ..
-@[simp] theorem deriv_add (z) (p q : NCPoly s xs) : deriv z (add p q) = add (deriv z p) (deriv z q) := NCPoly.eq (Raw.deriv_add z p.nf q.nf)
-@[simp] theorem deriv_mulConst (z c) (p : NCPoly s xs) : deriv z (mulConst c p) = mulConst c (deriv z p) := NCPoly.eq (Raw.deriv_mulConst c z p.nf)
+@[simp] theorem constTerm_mul (p q : NCPoly s xs) :
+    constTerm (mul p q) = s.mul (constTerm p) (constTerm q) := Raw.constTerm_mul ..
+@[simp] theorem deriv_add (z) (p q : NCPoly s xs) :
+    deriv z (add p q) = add (deriv z p) (deriv z q) := NCPoly.eq (Raw.deriv_add z p.nf q.nf)
+@[simp] theorem deriv_mulConst (z c) (p : NCPoly s xs) :
+    deriv z (mulConst c p) = mulConst c (deriv z p) := NCPoly.eq (Raw.deriv_mulConst c z p.nf)
 /-- The product rule. -/
-@[simp] theorem deriv_mul (z) (p q : NCPoly s xs) : deriv z (mul p q) = add (mul p (deriv z q)) (mulConst (constTerm q) (deriv z p)) := NCPoly.eq (Raw.deriv_mul p.nf z q.nf)
+@[simp] theorem deriv_mul (z) (p q : NCPoly s xs) :
+    deriv z (mul p q) = add (mul p (deriv z q)) (mulConst (constTerm q) (deriv z p)) :=
+  NCPoly.eq (Raw.deriv_mul p.nf z q.nf)
 @[simp] theorem zero_add (p : NCPoly s xs) : add (const s.zero) p = p := NCPoly.eq (Raw.zero_add _)
 @[simp] theorem add_zero (p : NCPoly s xs) : add p (const s.zero) = p := NCPoly.eq (Raw.add_zero _)
-@[simp] theorem mulConst_zero (p : NCPoly s xs) : mulConst s.zero p = const s.zero := NCPoly.eq (Raw.mulConst_zero _)
-@[simp] theorem zero_mulConst (c) : mulConst c (const s.zero : NCPoly s xs) = const s.zero := NCPoly.eq (congrArg Raw.const (op_left_nil s.mul c))
+@[simp] theorem mulConst_zero (p : NCPoly s xs) : mulConst s.zero p = const s.zero :=
+  NCPoly.eq (Raw.mulConst_zero _)
+@[simp] theorem zero_mulConst (c) : mulConst c (const s.zero : NCPoly s xs) = const s.zero :=
+  NCPoly.eq (congrArg Raw.const (op_left_nil s.mul c))
 @[simp] theorem mul_zero (p : NCPoly s xs) : mul p (const s.zero) = const s.zero := mulConst_zero p
 
 theorem add_comm (p q : NCPoly s xs) : add p q = add q p := by
   induction p using ind generalizing q with
   | h0 => simp
-  | h p ih => exact NCPoly.ext (by simp only [constTerm_add]; exact op_comm s.add ..) fun x => by simp only [deriv_add, ih]
+  | h p ih =>
+    refine NCPoly.ext ?_ fun x => by simp only [deriv_add, ih]
+    · simp only [constTerm_add]; exact op_comm s.add ..
 
 theorem add_assoc (p q r : NCPoly s xs) : add (add p q) r = add p (add q r) := by
   induction p using ind generalizing q r with
   | h0 => simp
-  | h p ih => exact NCPoly.ext (by simp only [constTerm_add]; exact op_assoc s.add ..) fun x => by simp only [deriv_add, ih]
+  | h p ih =>
+    refine NCPoly.ext ?_ fun x => by simp only [deriv_add, ih]
+    · simp only [constTerm_add]; exact op_assoc s.add ..
 
-theorem mulConst_add (c) (p q : NCPoly s xs) : mulConst c (add p q) = add (mulConst c p) (mulConst c q) := by
+theorem mulConst_add (c) (p q : NCPoly s xs) :
+    mulConst c (add p q) = add (mulConst c p) (mulConst c q) := by
   induction p using ind generalizing q with
   | h0 => simp
-  | h p ih => exact NCPoly.ext (by simp only [constTerm_add, constTerm_mulConst]; exact op_right_distrib s.mul ..) fun x => by simp only [deriv_add, deriv_mulConst, ih]
+  | h p ih =>
+    refine NCPoly.ext ?_ fun x => by simp only [deriv_add, deriv_mulConst, ih]
+    · simp only [constTerm_add, constTerm_mulConst]; exact op_right_distrib s.mul ..
 
-theorem add_mulConst (a b) (p : NCPoly s xs) : mulConst (s.add a b) p = add (mulConst a p) (mulConst b p) := by
+theorem add_mulConst (a b) (p : NCPoly s xs) :
+    mulConst (s.add a b) p = add (mulConst a p) (mulConst b p) := by
   induction p using ind with
   | h0 => simp
-  | h p ih => exact NCPoly.ext (by simp only [constTerm_add, constTerm_mulConst]; exact op_left_distrib s.mul ..) fun x => by simp only [deriv_add, deriv_mulConst, ih]
+  | h p ih =>
+    refine NCPoly.ext ?_ fun x => by simp only [deriv_add, deriv_mulConst, ih]
+    · simp only [constTerm_add, constTerm_mulConst]; exact op_left_distrib s.mul ..
 
-theorem mulConst_mulConst (a b) (p : NCPoly s xs) : mulConst b (mulConst a p) = mulConst (s.mul a b) p := by
+theorem mulConst_mulConst (a b) (p : NCPoly s xs) :
+    mulConst b (mulConst a p) = mulConst (s.mul a b) p := by
   induction p using ind with
   | h0 => simp
-  | h p ih => exact NCPoly.ext (by simp only [constTerm_mulConst]; exact op_assoc s.mul ..) fun x => by simp only [deriv_mulConst, ih]
+  | h p ih =>
+    refine NCPoly.ext ?_ fun x => by simp only [deriv_mulConst, ih]
+    · simp only [constTerm_mulConst]; exact op_assoc s.mul ..
 
 theorem mulConst_one (p : NCPoly s xs) : mulConst s.one p = p := by
   induction p using ind with
   | h0 => simp
-  | h p ih => exact NCPoly.ext (by simp only [constTerm_mulConst]; exact op_right_id s.mul ..) fun x => by simp only [deriv_mulConst, ih]
+  | h p ih =>
+    refine NCPoly.ext ?_ fun x => by simp only [deriv_mulConst, ih]
+    · simp only [constTerm_mulConst]; exact op_right_id s.mul ..
 
 instance : CommMonoid (⟨⟨add⟩, const s.zero⟩ : MonoidSig (NCPoly s xs)) where
   op_assoc := add_assoc
@@ -615,21 +683,24 @@ theorem mul_add (p q r : NCPoly s xs) : mul p (add q r) = add (mul p q) (mul p r
   induction q using ind generalizing r with
   | h0 => simp
   | h q ih =>
-    refine NCPoly.ext (by simp only [constTerm_add, constTerm_mul]; exact op_left_distrib s.mul ..) fun x => ?_
+    refine NCPoly.ext ?_ fun x => ?_
+    · simp only [constTerm_add, constTerm_mul]; exact op_left_distrib s.mul ..
     simp only [deriv_add, deriv_mul, ih, constTerm_add, add_mulConst]; exact cross ..
 
 theorem add_mul (p q r : NCPoly s xs) : mul (add p q) r = add (mul p r) (mul q r) := by
   induction r using ind with
   | h0 => simp
   | h r ih =>
-    refine NCPoly.ext (by simp only [constTerm_add, constTerm_mul]; exact op_right_distrib s.mul ..) fun x => ?_
+    refine NCPoly.ext ?_ fun x => ?_
+    · simp only [constTerm_add, constTerm_mul]; exact op_right_distrib s.mul ..
     simp only [deriv_add, deriv_mul, ih, mulConst_add]; exact cross ..
 
 theorem mul_mulConst (c) (p q : NCPoly s xs) : mul p (mulConst c q) = mulConst c (mul p q) := by
   induction q using ind with
   | h0 => simp
   | h q ih =>
-    refine NCPoly.ext (by simp only [constTerm_mulConst, constTerm_mul]; exact (op_assoc s.mul ..).symm) fun x => ?_
+    refine NCPoly.ext ?_ fun x => ?_
+    · simp only [constTerm_mulConst, constTerm_mul]; exact (op_assoc s.mul ..).symm
     simp only [deriv_mulConst, deriv_mul, ih, mulConst_add, constTerm_mulConst, mulConst_mulConst]
 
 theorem mul_assoc (p q r : NCPoly s xs) : mul (mul p q) r = mul p (mul q r) := by
@@ -637,17 +708,22 @@ theorem mul_assoc (p q r : NCPoly s xs) : mul (mul p q) r = mul p (mul q r) := b
   | h0 => simp
   | h r ih =>
     refine NCPoly.ext (by simp only [constTerm_mul]; exact op_assoc s.mul ..) fun x => ?_
-    simp only [deriv_mul, ih, mulConst_add, mul_add, mul_mulConst, constTerm_mul, mulConst_mulConst, add_assoc]
+    simp only [deriv_mul, ih, mulConst_add, mul_add, mul_mulConst, constTerm_mul, mulConst_mulConst,
+      add_assoc]
 
 theorem one_mul (p : NCPoly s xs) : mul (const s.one) p = p := by
   induction p using ind with
   | h0 => simp
-  | h p ih => exact NCPoly.ext (by simp only [constTerm_mul, constTerm_const]; exact op_left_id s.mul ..) fun x => by simp [ih]
+  | h p ih =>
+    refine NCPoly.ext ?_ fun x => by simp [ih]
+    · simp only [constTerm_mul, constTerm_const]; exact op_left_id s.mul ..
 
 theorem zero_mul (p : NCPoly s xs) : mul (const s.zero) p = const s.zero := by
   induction p using ind with
   | h0 => simp
-  | h p ih => exact NCPoly.ext (by simp only [constTerm_mul, constTerm_const]; exact op_left_nil s.mul ..) fun x => by simp [ih]
+  | h p ih =>
+    refine NCPoly.ext ?_ fun x => by simp [ih]
+    · simp only [constTerm_mul, constTerm_const]; exact op_left_nil s.mul ..
 
 instance instUnitalRig : UnitalRig (sig s xs) where
   add_assoc := add_assoc
@@ -663,7 +739,8 @@ instance instUnitalRig : UnitalRig (sig s xs) where
 
 /-- A tree is made of its parts. -/
 theorem cons_eq {x : Index xs} {p q : Raw α xs} {n} (h : (Raw.cons x p q).NF s n) :
-    (⟨.cons x p q, h.mono (Nat.zero_le _)⟩ : NCPoly s xs) = add (mul ⟨p, h.2.2.1⟩ (var x)) ⟨q, h.2.2.2.mono (Nat.zero_le _)⟩ := by
+    (⟨.cons x p q, h.mono (Nat.zero_le _)⟩ : NCPoly s xs) = add (mul ⟨p, h.2.2.1⟩ (var x)) ⟨q,
+      h.2.2.2.mono (Nat.zero_le _)⟩ := by
   apply NCPoly.ext
   · simp only [constTerm_add, constTerm_mul, constTerm_var]
     exact ((congrArg (s.add · _) (op_right_nil s.mul _)).trans (op_left_id s.add _)).symm
@@ -679,7 +756,8 @@ theorem cons_eq {x : Index xs} {p q : Raw α xs} {n} (h : (Raw.cons x p q).NF s 
       exact ite_eq_right e
 
 /-- Addition cancels when it does for the coefficients. -/
-theorem add_right_cancel [OpRightCancel s.add] (r : NCPoly s xs) {p q : NCPoly s xs} (h : add p r = add q r) : p = q := by
+theorem add_right_cancel [OpRightCancel s.add] (r : NCPoly s xs) {p q : NCPoly s xs}
+    (h : add p r = add q r) : p = q := by
   induction r using ind generalizing p q with
   | h0 => rwa [add_zero, add_zero] at h
   | h r ih =>
@@ -687,7 +765,8 @@ theorem add_right_cancel [OpRightCancel s.add] (r : NCPoly s xs) {p q : NCPoly s
     · rw [← constTerm_add, ← constTerm_add, h]
     · rw [← deriv_add, ← deriv_add, h]
 
-instance instCancel [OpRightCancel s.add] : OpRightCancel (sig s xs).add := ⟨fun r _ _ => add_right_cancel r⟩
+instance instCancel [OpRightCancel s.add] : OpRightCancel (sig s xs).add :=
+  ⟨fun r _ _ => add_right_cancel r⟩
 
 theorem lift_add (y : ι) (p q : NCPoly s xs) : lift y (add p q) = add (lift y p) (lift y q) := by
   induction p using ind generalizing q with
@@ -698,7 +777,8 @@ theorem lift_add (y : ι) (p q : NCPoly s xs) : lift y (add p q) = add (lift y p
     | head => simp only [deriv_add, deriv_lift_head, add_zero]
     | tail x => simp only [deriv_add, deriv_lift_tail, ih]
 
-theorem lift_mulConst (y : ι) (c) (p : NCPoly s xs) : lift y (mulConst c p) = mulConst c (lift y p) := by
+theorem lift_mulConst (y : ι) (c) (p : NCPoly s xs) :
+    lift y (mulConst c p) = mulConst c (lift y p) := by
   induction p using ind with
   | h0 => rw [zero_mulConst, lift_const, zero_mulConst]
   | h p ih =>
@@ -731,18 +811,21 @@ instance : UnitalRigHom s (sig s xs) NCPoly.const where
 end Laws
 
 section EvalAt
-variable {α ι : Type _} {s : UnitalRigSig α} {xs : List ι} {β : Type _} (t : UnitalRigSig β) (c : α → β) (f : Index xs → β)
+variable {α ι : Type _} {s : UnitalRigSig α} {xs : List ι} {β : Type _} (t : UnitalRigSig β)
+  (c : α → β) (f : Index xs → β)
 
 /-- Evaluation, where `c` sends the coefficients to `β`. -/
 def evalAt (p : NCPoly s xs) : β := p.val.eval t c f
 
-theorem evalAt_lift (y : ι) (f : Index (y :: xs) → β) (p : NCPoly s xs) : evalAt t c f (lift y p) = evalAt t c (fun i => f i.tail) p :=
+theorem evalAt_lift (y : ι) (f : Index (y :: xs) → β) (p : NCPoly s xs) :
+    evalAt t c f (lift y p) = evalAt t c (fun i => f i.tail) p :=
   Raw.eval_lift ..
 
 end EvalAt
 
 section Hom
-variable {α ι : Type _} {s : UnitalRigSig α} {xs : List ι} [DecidableEq α] {β : Type _} (t : UnitalRigSig β) [UnitalRig t] (c : α → β) [hc : UnitalRigHom s t c] (f : Index xs → β)
+variable {α ι : Type _} {s : UnitalRigSig α} {xs : List ι} [DecidableEq α] {β : Type _}
+  (t : UnitalRigSig β) [UnitalRig t] (c : α → β) [hc : UnitalRigHom s t c] (f : Index xs → β)
 
 /-- Evaluation is a homomorphism when the coefficients commute with everything. -/
 theorem evalAt_hom (central : ∀ a x, t.mul (c a) x = t.mul x (c a)) :
@@ -760,12 +843,15 @@ theorem evalAt_var (x : Index xs) : evalAt t c f (var x : NCPoly s xs) = f x := 
 end Hom
 
 section Universal
-variable {α ι : Type _} {s : UnitalRigSig α} {xs : List ι} [DecidableEq α] [UnitalRig s] {β : Type _} (t : UnitalRigSig β) (c : α → β)
+variable {α ι : Type _} {s : UnitalRigSig α} {xs : List ι} [DecidableEq α] [UnitalRig s]
+  {β : Type _} (t : UnitalRigSig β) (c : α → β)
 
 /-- The universal property: a homomorphism is evaluation at its values on the generators. -/
-theorem hom_eq_evalAt (h : NCPoly s xs → β) [hh : UnitalRigHom (sig s xs) t h] (w : ∀ a, h (const a) = c a) (p : NCPoly s xs) :
+theorem hom_eq_evalAt (h : NCPoly s xs → β) [hh : UnitalRigHom (sig s xs) t h]
+    (w : ∀ a, h (const a) = c a) (p : NCPoly s xs) :
     h p = evalAt t c (fun i => h (var i)) p := by
-  suffices H : ∀ (p : Raw α xs) n (hp : p.NF s n), h ⟨p, hp.mono (Nat.zero_le _)⟩ = p.eval t c (fun i => h (var i)) from H p.val 0 p.nf
+  suffices H : ∀ (p : Raw α xs) n (hp : p.NF s n), h ⟨p, hp.mono (Nat.zero_le _)⟩ =
+    p.eval t c (fun i => h (var i)) from H p.val 0 p.nf
   intro p
   induction p with
   | const a => intro _ _; exact w a

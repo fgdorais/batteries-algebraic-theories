@@ -25,7 +25,9 @@ example : a ⋆ 𝟘 ⊹ b = b := by reflect s
 
 example : ∼a ⋆ ∼b = a ⋆ b := by reflect s
 
-example : (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) = ((d ⊹ b ⊹ c ⊹ a) ⋆ (a ⊹ d ⊹ c ⊹ b)) ⋆ (a ⊹ b ⊹ c ⊹ d) := by
+example :
+    (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) =
+      ((d ⊹ b ⊹ c ⊹ a) ⋆ (a ⊹ d ⊹ c ⊹ b)) ⋆ (a ⊹ b ⊹ c ⊹ d) := by
   reflect s
 
 example : (a ⊹ b) ⋆ (c ⊹ d) = (a ⋆ c ⊹ b ⋆ d) ⊹ (b ⋆ c ⊹ a ⋆ d) := by eq_ring +comm s
@@ -48,7 +50,8 @@ example (x y : Int) : (x - y) * (x*x + x*y + y*y) = x*x*x - y*y*y := by
 /-! The free commutative ring is a part of the free unital commutative ring. -/
 
 example {α : Type _} (xs : List α) :
-    RingHom (CommRing.Expr.sig xs) (UnitalCommRing.Expr.sig xs).toRingSig CommRing.Expr.val := inferInstance
+    RingHom (CommRing.Expr.sig xs) (UnitalCommRing.Expr.sig xs).toRingSig CommRing.Expr.val :=
+  inferInstance
 
 /-! The free commutative ring has the universal property. -/
 
@@ -61,14 +64,16 @@ example (s : RingSig β) [CommRing s] (xs : List α) (f : Index xs → β) :
     RingHom (Expr.sig xs) s (Expr.evalAt s f) := inferInstance
 
 /-- Homomorphisms that agree on the generators are equal. -/
-example (s : RingSig β) [CommRing s] (xs : List α) (g h : Expr xs → β) [RingHom (Expr.sig xs) s g] [RingHom (Expr.sig xs) s h]
+example (s : RingSig β) [CommRing s] (xs : List α) (g h : Expr xs → β) [RingHom (Expr.sig xs) s g]
+    [RingHom (Expr.sig xs) s h]
     (w : ∀ i, g (.var i) = h (.var i)) : g = h := by
   funext a
   rw [Expr.hom_eq_evalAt s g a, Expr.hom_eq_evalAt s h a]
   simp only [w]
 
 /-- Evaluation at two integers, whatever the list is. -/
-example (a b : α) (m n : Int) : Expr.evalAt (xs:=[a,b]) Int.sig.toRingSig (fun | .head => m | .tail .head => n)
+example (a b : α) (m n : Int) :
+    Expr.evalAt (xs:=[a,b]) Int.sig.toRingSig (fun | .head => m | .tail .head => n)
     (.mul (.var .head) (.add (.var (.tail .head)) (.neg (.var .head)))) = m * (n - m) := by
   simp only [Expr.evalAt_mul, Expr.evalAt_add, Expr.evalAt_var, Expr.evalAt_neg]
   rfl
@@ -87,7 +92,8 @@ example (xs ys : List α) (f : Index.Map xs ys) :
     RingHom (Expr.sig xs) (Expr.sig ys) (Expr.map f) := inferInstance
 
 /-- If two generators go to the same one, then their product goes to its square. -/
-example (a b c : α) : Expr.map (xs:=[a,b]) (ys:=[c]) (fun _ => .head) (.mul (.var .head) (.var (.tail .head))) =
+example (a b c : α) :
+    Expr.map (xs:=[a,b]) (ys:=[c]) (fun _ => .head) (.mul (.var .head) (.var (.tail .head))) =
     .mul (.var .head) (.var .head) := by
   simp only [Expr.map_mul, Expr.map_var]
 

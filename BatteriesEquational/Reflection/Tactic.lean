@@ -22,14 +22,14 @@ namespace Equational.Reflection
 
 /-- What to pass for an argument of an instance. -/
 meta inductive Arg where
-  /-- A fixed term, such as the signature. -/
-  | fixed (e : Expr)
-  /-- The list of atoms. -/
-  | atoms
-  /-- A subterm. -/
-  | term (i : Nat)
-  /-- The reflection of a subterm. -/
-  | sub (i : Nat)
+/-- A fixed term, such as the signature. -/
+| fixed (e : Expr)
+/-- The list of atoms. -/
+| atoms
+/-- A subterm. -/
+| term (i : Nat)
+/-- The reflection of a subterm. -/
+| sub (i : Nat)
 deriving Inhabited
 
 /-- An instance of `Reflect` for an operation. -/
@@ -98,7 +98,8 @@ meta def Rule.match? (r : Rule) (e : Expr) : MetaM (Option (Array Expr)) := do
   if r.arity == 0 then
     -- numerals are unfolded further, to recognize `0` and `1`
     let eq (t : Expr) : MetaM Bool := withNewMCtxDepth <|
-      if e.isAppOfArity ``OfNat.ofNat 3 then isDefEq t e else withReducibleAndInstances <| isDefEq t e
+      if e.isAppOfArity ``OfNat.ofNat 3 then isDefEq t e
+      else withReducibleAndInstances <| isDefEq t e
     return if ← r.forms.anyM eq then some #[] else none
   -- first without unification
   for form in r.forms do
@@ -125,7 +126,8 @@ meta def unfoldNotation? (e : Expr) : MetaM (Option Expr) := do
   unfoldDefinition? (← withReducibleAndInstances <| whnf e)
 
 /-- Read a term, adding the atoms that are not in the list yet. -/
-meta partial def read (rules : Array Rule) (e : Expr) : StateRefT (Array Expr) MetaM Tree := withIncRecDepth do
+meta partial def read (rules : Array Rule) (e : Expr) : StateRefT (Array Expr) MetaM Tree :=
+  withIncRecDepth do
   let e := e.consumeMData
   unless e.isFVar do
     if let some (i, xs) ← match? rules e then return .node i xs (← xs.mapM (read rules))
@@ -138,15 +140,18 @@ meta partial def read (rules : Array Rule) (e : Expr) : StateRefT (Array Expr) M
   return .atom atoms.size
 
 /-- The reflections of the atoms. -/
-meta def reflectAtoms (thy : Theory) (u : Level) (α s : Expr) (atoms tails : Array Expr) : MetaM (Array Expr) := do
+meta def reflectAtoms (thy : Theory) (u : Level) (α s : Expr) (atoms tails : Array Expr) :
+    MetaM (Array Expr) := do
   let xs := tails[0]!
   -- `Reflect s x xs` from an instance `Var s x xs` of a class for atoms
   let some toReflect ← (← instancesOf thy.reflect).findM? fun n => do
-      forallTelescope (← getConstInfo n).type fun _ type => return type.isAppOfArity thy.reflect 4 && (type.getArg! 2).isFVar
+      forallTelescope (← getConstInfo n).type fun _ type =>
+        return type.isAppOfArity thy.reflect 4 && (type.getArg! 2).isFVar
     | throwError "`reflect` found no instance of {.ofConstName thy.reflect} for atoms"
   let toReflect := mkConst toReflect [u]
   let varCls ← forallTelescope (← inferType toReflect) fun vars _ => do
-    let some c := (← inferType vars.back!).getAppFn.constName? | throwError "`reflect` expects a class for atoms in the type of {toReflect}"
+    let some c := (← inferType vars.back!).getAppFn.constName?
+      | throwError "`reflect` expects a class for atoms in the type of {toReflect}"
     return c
   let app (f : Expr) (args : Array Expr) : MetaM Expr := do
     -- some instances need the laws
@@ -156,9 +161,12 @@ meta def reflectAtoms (thy : Theory) (u : Level) (α s : Expr) (atoms tails : Ar
     return mkAppN e args
   let insts ← instancesOf varCls
   let isLift (n : Name) : MetaM Bool := do
-    forallTelescope (← getConstInfo n).type fun vars _ => return (← inferType vars.back!).isAppOf varCls
-  let some lift ← insts.findM? isLift | throwError "`reflect` found no instance of {.ofConstName varCls} for the tail of a list"
-  let some self ← insts.findM? fun n => return !(← isLift n) | throwError "`reflect` found no instance of {.ofConstName varCls} for the head of a list"
+    forallTelescope (← getConstInfo n).type fun vars _ =>
+      return (← inferType vars.back!).isAppOf varCls
+  let some lift ← insts.findM? isLift
+    | throwError "`reflect` found no instance of {.ofConstName varCls} for the tail of a list"
+  let some self ← insts.findM? fun n => return !(← isLift n)
+    | throwError "`reflect` found no instance of {.ofConstName varCls} for the head of a list"
   atoms.mapIdxM fun i x => do
     let mut v ← app (mkConst self [u]) #[x, tails[i+1]!]
     for k in [0:i] do
@@ -178,8 +186,8 @@ meta structure Context where
   atoms : Array Expr
   coarse : Array Lazy.Coarse := #[]
 
-/-- The atoms of a term, in the order in which they appear: `2*i` for the atom `i`, and `2*j+1` for the
-coarse atom `j` unless it is broken up. -/
+/-- The atoms of a term, in the order in which they appear: `2*i` for the atom `i`, and `2*j+1` for
+the coarse atom `j` unless it is broken up. -/
 meta partial def leaves (opened : Std.HashSet Nat) (t : Tree) (acc : Array Nat) : Array Nat :=
   let add (i : Nat) := if acc.contains i then acc else acc.push i
   match t with
@@ -189,34 +197,37 @@ meta partial def leaves (opened : Std.HashSet Nat) (t : Tree) (acc : Array Nat) 
 
 mutual
 
-/-- Build the reflection of a term. The state has the proofs that sums are equal to the first one with
-the same coarse atom. -/
-meta partial def build (c : Context) (opened : Std.HashSet Nat) (xs : Expr) (vars : Std.HashMap Nat Expr) :
+/-- Build the reflection of a term. The state has the proofs that sums are equal to the first one
+with the same coarse atom. -/
+meta partial def build (c : Context) (opened : Std.HashSet Nat) (xs : Expr)
+    (vars : Std.HashMap Nat Expr) :
     Tree → StateRefT (Std.HashMap Expr Expr) MetaM Expr
-  | .atom i => return vars[2*i]!
-  | .factor e j t => do
-    if opened.contains j then return ← build c opened xs vars t
-    let v := vars[2*j+1]!
-    let { rep, tree, .. } := c.coarse[j]!
-    if e == rep then return v
-    let h ← match (← get)[e]? with
-      | some h => pure h
-      | none =>
-        let some h ← compare c {} rep e tree t
-          | throwError "`reflect` could not compare the normal forms of the two sides of{indentExpr (← mkEq rep e)}"
-        modify (·.insert e h)
-        pure h
-    -- the normal form of `rep` is also one of `e`
-    let proj (f : Name) := mkApp5 (mkConst (c.thy.reflect ++ f) [c.u]) c.α c.s rep xs v
-    return mkAppN (mkConst (c.thy.reflect ++ `mk) [c.u]) #[c.α, c.s, e, xs, proj `expr, ← mkEqTrans (proj `eval_eq) h]
-  | .node r es ts => do
-    let ts ← ts.mapM (build c opened xs vars)
-    let r := c.rules[r]!
-    return mkAppN r.inst <| r.args.map fun
-      | .fixed e => e
-      | .atoms => xs
-      | .term i => es[i]!
-      | .sub i => ts[i]!
+| .atom i => return vars[2*i]!
+| .factor e j t => do
+  if opened.contains j then return ← build c opened xs vars t
+  let v := vars[2*j+1]!
+  let { rep, tree, .. } := c.coarse[j]!
+  if e == rep then return v
+  let h ← match (← get)[e]? with
+    | some h => pure h
+    | none =>
+      let some h ← compare c {} rep e tree t
+        | throwError "`reflect` could not compare the normal forms of the two sides \
+          of{indentExpr (← mkEq rep e)}"
+      modify (·.insert e h)
+      pure h
+  -- the normal form of `rep` is also one of `e`
+  let proj (f : Name) := mkApp5 (mkConst (c.thy.reflect ++ f) [c.u]) c.α c.s rep xs v
+  return mkAppN (mkConst (c.thy.reflect ++ `mk) [c.u]) #[c.α, c.s, e, xs, proj `expr,
+    ← mkEqTrans (proj `eval_eq) h]
+| .node r es ts => do
+  let ts ← ts.mapM (build c opened xs vars)
+  let r := c.rules[r]!
+  return mkAppN r.inst <| r.args.map fun
+    | .fixed e => e
+    | .atoms => xs
+    | .term i => es[i]!
+    | .sub i => ts[i]!
 
 /-- Prove `a = b` by comparing normal forms, where only the coarse atoms in `opened` are broken up.
 Returns `none` if they are different. -/
@@ -229,21 +240,28 @@ meta partial def compare (c : Context) (opened : Std.HashSet Nat) (a b : Expr) (
     tails.push (mkApp3 (mkConst ``List.cons [c.u]) c.α x tails.back!)
   let tails := tails.reverse
   let xs := tails[0]!
-  let vars := (ids.zip (← reflectAtoms c.thy c.u c.α c.s atoms tails)).foldl (init := {}) fun m (i, v) => m.insert i v
-  let pf := mkAppN (mkConst c.thy.thm [c.u]) #[c.α, c.s, c.inst, xs, a, b, ← build c opened xs vars ta, ← build c opened xs vars tb]
-  let .forallE _ eq _ _ ← whnfCore (← inferType pf) | throwError "`reflect` can't use {.ofConstName c.thy.thm}"
+  let vars ← reflectAtoms c.thy c.u c.α c.s atoms tails
+  let vars := (ids.zip vars).foldl (init := {}) fun m (i, v) => m.insert i v
+  let pf :=
+    mkAppN (mkConst c.thy.thm [c.u]) #[c.α, c.s, c.inst, xs, a, b, ← build c opened xs vars ta,
+      ← build c opened xs vars tb]
+  let .forallE _ eq _ _ ← whnfCore (← inferType pf)
+    | throwError "`reflect` can't use {.ofConstName c.thy.thm}"
   let dec ← synthInstance (mkApp (mkConst ``Decidable) eq)
   -- the kernel compares the normal forms once, when it checks this lemma
   let lem? ← try
-      let h := mkApp3 (mkConst ``of_decide_eq_true) eq dec (mkApp2 (mkConst ``Eq.refl [1]) (mkConst ``Bool) (mkConst ``Bool.true))
+      let refl := mkApp2 (mkConst ``Eq.refl [1]) (mkConst ``Bool) (mkConst ``Bool.true)
+      let h := mkApp3 (mkConst ``of_decide_eq_true) eq dec refl
       -- an asynchronous check would not report the failure here
       some <$> withOptions (Elab.async.set · false) (mkAuxTheorem eq h)
     catch _ => pure none
   if let some lem := lem? then return some (.app pf lem)
   let value ← ofExceptKernelException <|
-    Kernel.whnf (← getEnv) (← getLCtx) (← instantiateMVars (mkApp2 (mkConst ``Decidable.decide) eq dec))
+    Kernel.whnf (← getEnv) (← getLCtx) <|
+      ← instantiateMVars (mkApp2 (mkConst ``Decidable.decide) eq dec)
   unless value.isConstOf ``Bool.false do
-    throwError "`reflect` could not compare the normal forms of the two sides of{indentExpr (← mkEq a b)}"
+    throwError "`reflect` could not compare the normal forms of the two sides \
+      of{indentExpr (← mkEq a b)}"
   return none
 
 end
@@ -251,20 +269,27 @@ end
 /-- The operations of the rules for a lazy theory. -/
 meta def lazyOps (thy : Theory) (rules : Array Rule) : MetaM (Array Lazy.Op) :=
   rules.mapM fun r => do
-    let some op := do Lazy.Op.ofString? (← (← r.forms.head?).getLambdaBody.getAppFn.constName?).getString!
-      | throwError "`reflect` can't be lazy for {.ofConstName thy.cls}, because it does not know the operation of {r.inst}"
+    let op? := do
+      Lazy.Op.ofString? (← (← r.forms.head?).getLambdaBody.getAppFn.constName?).getString!
+    let some op := op?
+      | throwError "`reflect` can't be lazy for {.ofConstName thy.cls}, \
+        because it does not know the operation of {r.inst}"
     return op
 
 /-- Prove `a = b` in a theory, or return the atoms if the normal forms are different. -/
-meta def proveIn (thy : Theory) (u : Level) (α s inst a b : Expr) (lazy? : Option Bool) : MetaM (Except Expr Expr) := do
+meta def proveIn (thy : Theory) (u : Level) (α s inst a b : Expr) (lazy? : Option Bool) :
+    MetaM (Except Expr Expr) := do
   let rules ← (← instancesOf thy.reflect).filterMapM (readRule? thy u α s)
-  let ((ta, tb), atoms) ← (do return (← read rules a, ← read rules b) : StateRefT (Array Expr) MetaM _).run #[]
+  let readBoth : StateRefT (Array Expr) MetaM (Tree × Tree) :=
+    return (← read rules a, ← read rules b)
+  let ((ta, tb), atoms) ← readBoth.run #[]
   let c : Context := { thy, u, α, s, inst, rules, atoms }
   let notLaw : MetaM (Except Expr Expr) := return .error (← mkListLit α atoms.toList)
   if thy.lazy && lazy? != some false then
     let ops ← lazyOps thy rules
     -- without commutativity, the kernel is usually faster at multiplying out than the search
-    if lazy? == some true || (thy.comm && (Lazy.hasSumFactor ops ta || Lazy.hasSumFactor ops tb)) then
+    if lazy? == some true ||
+      (thy.comm && (Lazy.hasSumFactor ops ta || Lazy.hasSumFactor ops tb)) then
       let (coarse, ta, tb, outcome) ← Lazy.search thy.comm ops ta tb
       match outcome with
       | .law opened =>
@@ -275,12 +300,14 @@ meta def proveIn (thy : Theory) (u : Level) (α s inst a b : Expr) (lazy? : Opti
   return .ok h
 
 /-- Remove the theories that follow from another one in the list. -/
-meta def strongest (sigTy : Expr) (thys : Array (Theory × Expr)) : MetaM (Array (Theory × Expr)) := do
+meta def strongest (sigTy : Expr) (thys : Array (Theory × Expr)) :
+    MetaM (Array (Theory × Expr)) := do
   if thys.size ≤ 1 then return thys
   withLocalDeclD `s sigTy fun s => do
     let app (thy : Theory) := mkAppM thy.cls #[s]
     let implies (t t' : Theory) : MetaM Bool := do
-      withLocalDecl `inst .instImplicit (← app t) fun _ => return (← synthInstance? (← app t')).isSome
+      withLocalDecl `inst .instImplicit (← app t) fun _ =>
+        return (← synthInstance? (← app t')).isSome
     let mut out := #[]
     for h : i in [0:thys.size] do
       let t := thys[i].1
@@ -302,24 +329,30 @@ meta def prove (s a b : Expr) (using? : Option Name) (lazy? : Option Bool) : Met
     | none => pure thys
     | some cls =>
       let some thy := thys.find? (·.cls == cls)
-        | throwError "{.ofConstName cls} is not a theory marked with `@[reflect]` for signatures of type{indentExpr sigTy}"
+        | throwError "{.ofConstName cls} is not a theory marked with `@[reflect]` \
+          for signatures of type{indentExpr sigTy}"
       pure #[thy]
   let α := sigTy.appArg!
   unless ← isDefEq α (← inferType a) do
-    throwError "the signature{indentExpr s}\nis not on the type of the equation{indentExpr (← mkEq a b)}"
+    throwError "the signature{indentExpr s}\n\
+      is not on the type of the equation{indentExpr (← mkEq a b)}"
   let u ← getDecLevel α
   let thys ← thys.filterMapM fun (thy : Theory) =>
     return (← synthInstance? (← mkAppM thy.cls #[s])).map (thy, ·)
-  if thys.isEmpty then throwError "`reflect` knows no theory that holds for the signature{indentExpr s}"
+  if thys.isEmpty then
+    throwError "`reflect` knows no theory that holds for the signature{indentExpr s}"
   let thys ← strongest sigTy thys
   if lazy? == some true && !thys.any (·.1.lazy) then
-    throwError "`reflect` can't be lazy for the signature{indentExpr s}\nbecause no theory that it uses is marked with `@[reflect lazy]`"
+    throwError "`reflect` can't be lazy for the signature{indentExpr s}\n\
+      because no theory that it uses is marked with `@[reflect lazy]`"
   let mut msgs := #[]
   for (thy, inst) in thys do
     match ← proveIn thy u α s inst a b lazy? with
     | .ok h => return h
-    | .error xs => msgs := msgs.push m!"it is not a law of {.ofConstName thy.cls} for the atoms{indentExpr xs}"
-  throwError "`reflect` can't prove{indentExpr (← mkEq a b)}\n{MessageData.joinSep msgs.toList "\n"}"
+    | .error xs =>
+      msgs := msgs.push m!"it is not a law of {.ofConstName thy.cls} for the atoms{indentExpr xs}"
+  throwError "`reflect` can't prove{indentExpr (← mkEq a b)}\n\
+    {MessageData.joinSep msgs.toList "\n"}"
 
 end Equational.Reflection
 
@@ -327,12 +360,15 @@ public meta section
 
 namespace Equational
 
-/-- An option such as `+lazy` or `-lazy`, of `reflect` or of a tactic based on it. In a macro, `$s` alone is not an option but a term. -/
+/-- An option such as `+lazy` or `-lazy`, of `reflect` or of a tactic based on it. In a macro, `$s`
+alone is not an option but a term. -/
 def reflectOption := leading_parser (withAnonymousAntiquot := false)
-  Parser.ppSpace >> (Parser.symbol "+" <|> Parser.symbol "-") >> Parser.checkNoWsBefore >> Parser.ident
+  Parser.ppSpace >> (Parser.symbol "+" <|> Parser.symbol "-") >> Parser.checkNoWsBefore >>
+    Parser.ident
 
-/-- `reflect s` proves an equation that follows from the laws of the signature `s`. It works for every
-theory with a theorem marked `@[reflect]`, and it uses the strongest ones that `s` is known to satisfy.
+/-- `reflect s` proves an equation that follows from the laws of the signature `s`. It works for
+every theory with a theorem marked `@[reflect]`, and it uses the strongest ones that `s` is known to
+satisfy.
 
 Both sides are interpreted as normal forms over their atoms, the subterms that are not built with
 the operations of `s`. If the normal forms are models of the theory, then the tactic is complete: it
@@ -340,9 +376,9 @@ only fails if the equation is not a law of the theory.
 
 `reflect s using T` uses the theory `T`.
 
-In semirings, rigs and rings, `reflect` can be lazy: a sum that is a factor of a product is kept as an
-atom until it must be broken up. This is much faster if the products need not be multiplied out. By
-default, `reflect` does this if multiplication is commutative and there are such sums.
+In semirings, rigs and rings, `reflect` can be lazy: a sum that is a factor of a product is kept as
+an atom until it must be broken up. This is much faster if the products need not be multiplied out.
+By default, `reflect` does this if multiplication is commutative and there are such sums.
 * `reflect +lazy s` is lazy in any case.
 * `reflect -lazy s` always breaks up everything.
 
@@ -363,7 +399,8 @@ elab_rules : tactic
   let lazy? ← Reflection.elabOptions opts
   let goal ← getMainGoal
   let s ← instantiateMVars (← Tactic.elabTerm s none)
-  let some (_, a, b) := (← whnfR (← goal.getType')).eq? | throwError "`reflect` expects an equation, but the goal is{indentExpr (← goal.getType)}"
+  let some (_, a, b) := (← whnfR (← goal.getType')).eq?
+    | throwError "`reflect` expects an equation, but the goal is{indentExpr (← goal.getType)}"
   let (a, b) := (← instantiateMVars a, ← instantiateMVars b)
   if a.hasExprMVar || b.hasExprMVar || s.hasExprMVar then
     throwError "`reflect` can't be used while the equation or the signature has unknown parts"

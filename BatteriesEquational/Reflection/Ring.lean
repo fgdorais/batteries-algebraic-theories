@@ -91,7 +91,8 @@ public instance : Ring (sig xs) where
     Expr.eq (op_right_inv s.add (inv:=s.neg) (id:=s.zero) a.val)
   mul_assoc _ _ _ := Expr.eq (op_assoc (UnitalRing.Expr.sig xs).toUnitalRigSig.mul ..)
   mul_left_distrib _ _ _ := Expr.eq (op_left_distrib (UnitalRing.Expr.sig xs).toUnitalRigSig.mul ..)
-  mul_right_distrib _ _ _ := Expr.eq (op_right_distrib (UnitalRing.Expr.sig xs).toUnitalRigSig.mul ..)
+  mul_right_distrib _ _ _ :=
+    Expr.eq (op_right_distrib (UnitalRing.Expr.sig xs).toUnitalRigSig.mul ..)
 
 public instance : RingHom (sig xs) (UnitalRing.Expr.sig xs).toRingSig val where
   add_hom _ _ := rfl
@@ -122,7 +123,8 @@ private instance withOne_fst : UnitalRingHom (withOne s) Int.sig Prod.fst where
   toUnitalRigHom := Internal.adjoinOne_fst ..
   neg_hom _ := rfl
 
-private theorem withOne_map [Ring s] (h : β → γ) [hh : RingHom s t h] : UnitalRingHom (withOne s) (withOne t) (Prod.map id h) where
+private theorem withOne_map [Ring s] (h : β → γ) [hh : RingHom s t h] :
+    UnitalRingHom (withOne s) (withOne t) (Prod.map id h) where
   toUnitalRigHom := Internal.adjoinOne_map _ _ _ _ _ h (Internal.hom_intMul s t h)
   neg_hom _ := Prod.ext rfl (hh.neg_hom _)
 
@@ -137,13 +139,15 @@ public def evalAt (f : Index xs → β) (a : Expr xs) : β :=
 
 private theorem pair_evalAt [Ring s] (f : Index xs → β) (a : Expr xs) :
     (Int.sig.zero, evalAt s f a) = a.val.evalAt (withOne s) fun i => (Int.sig.zero, f i) :=
-  Prod.ext ((UnitalRing.Expr.hom_evalAt (withOne s) Int.sig Prod.fst _ a.val).trans a.const_eq_zero).symm rfl
+  Prod.ext ((UnitalRing.Expr.hom_evalAt (withOne s) Int.sig Prod.fst _ a.val).trans
+    a.const_eq_zero).symm rfl
 
 @[simp] public theorem evalAt_lift {x : α} (f : Index (x :: xs) → β) (a : Expr xs) :
     evalAt s f (lift x a) = evalAt s (fun i => f i.tail) a :=
   congrArg Prod.snd (UnitalRing.Expr.evalAt_lift ..)
 
-@[simp] public theorem evalAt_var [Ring s] (f : Index xs → β) (i : Index xs) : evalAt s f (var i) = f i :=
+@[simp] public theorem evalAt_var [Ring s] (f : Index xs → β) (i : Index xs) :
+    evalAt s f (var i) = f i :=
   congrArg Prod.snd (UnitalRing.Expr.evalAt_var ..)
 
 @[simp] public theorem evalAt_zero [Ring s] (f : Index xs → β) : evalAt s f Expr.zero = s.zero :=
@@ -187,11 +191,14 @@ public theorem eval_eq_evalAt (a : Expr xs) : eval s a = evalAt s Index.val a :=
 
 @[simp] public theorem eval_zero [Ring s] : eval s (Expr.zero (xs:=xs)) = s.zero := evalAt_zero ..
 
-@[simp] public theorem eval_neg [Ring s] (a : Expr xs) : eval s (Expr.neg a) = s.neg (eval s a) := evalAt_neg ..
+@[simp] public theorem eval_neg [Ring s] (a : Expr xs) : eval s (Expr.neg a) = s.neg (eval s a) :=
+  evalAt_neg ..
 
-@[simp] public theorem eval_add [Ring s] (a b : Expr xs) : eval s (Expr.add a b) = s.add (eval s a) (eval s b) := evalAt_add ..
+@[simp] public theorem eval_add [Ring s] (a b : Expr xs) :
+    eval s (Expr.add a b) = s.add (eval s a) (eval s b) := evalAt_add ..
 
-@[simp] public theorem eval_mul [Ring s] (a b : Expr xs) : eval s (Expr.mul a b) = s.mul (eval s a) (eval s b) := evalAt_mul ..
+@[simp] public theorem eval_mul [Ring s] (a b : Expr xs) :
+    eval s (Expr.mul a b) = s.mul (eval s a) (eval s b) := evalAt_mul ..
 
 end Eval
 
@@ -199,7 +206,8 @@ section Universal
 variable {α} {β γ : Type _} {xs : List α} (s : RingSig β) (t : RingSig γ)
 
 /-- A homomorphism after evaluation is evaluation at the images of the values. -/
-public theorem hom_evalAt [Ring s] [Ring t] (h : β → γ) [RingHom s t h] (f : Index xs → β) (a : Expr xs) :
+public theorem hom_evalAt [Ring s] [Ring t] (h : β → γ) [RingHom s t h] (f : Index xs → β)
+    (a : Expr xs) :
     h (evalAt s f a) = evalAt t (fun i => h (f i)) a :=
   have := withOne_map s t h
   congrArg Prod.snd (UnitalRing.Expr.hom_evalAt (withOne s) (withOne t) (Prod.map id h) _ a.val)
@@ -211,20 +219,23 @@ private def ofWithOne (a : Int × Expr xs) : UnitalRing.Expr xs :=
 
 private theorem ofWithOne_zero (a : Expr xs) : ofWithOne (Int.sig.zero, a) = a.val :=
   let s := UnitalRing.Expr.sig xs
-  (congrArg (s.add · a.val) (Internal.intMul_hom s.toRingSig s.one).id_hom).trans (op_left_id s.toUnitalRigSig.add a.val)
+  (congrArg (s.add · a.val) (Internal.intMul_hom s.toRingSig s.one).id_hom).trans
+    (op_left_id s.toUnitalRigSig.add a.val)
 
 private instance : UnitalRingHom (withOne (sig xs)) (UnitalRing.Expr.sig xs) ofWithOne :=
   let s := UnitalRing.Expr.sig xs
   have hv : RingHom (sig xs) s.toRingSig val := inferInstance
   have : UnitalRigHom (withOne (sig xs)).toUnitalRigSig s.toUnitalRigSig ofWithOne :=
-    Internal.adjoinOne_extend _ _ _ s.toUnitalRigSig (Internal.intMul s.toRingSig · s.one) (Internal.intMul_one_comm s) val (hh := hv.toRigHom) fun n x =>
+    Internal.adjoinOne_extend _ _ _ s.toUnitalRigSig (Internal.intMul s.toRingSig · s.one)
+      (Internal.intMul_one_comm s) val (hh := hv.toRigHom) fun n x =>
       (Internal.hom_intMul (sig xs) s.toRingSig val n x).trans (Internal.intMul_eq_mul s n x.val)
   { toUnitalRigHom := this
     neg_hom := Internal.rigHom_neg (withOne (sig xs)).toRingSig s.toRingSig ofWithOne }
 
 private theorem val_evalAt_sig {ys : List β} (f : Index xs → Index ys) (a : Expr xs) :
     (evalAt (sig ys) (fun i => var (f i)) a).val = a.val.map f := by
-  rw [← ofWithOne_zero, pair_evalAt, UnitalRing.Expr.hom_evalAt (withOne (sig ys)) (UnitalRing.Expr.sig ys) ofWithOne]
+  rw [← ofWithOne_zero, pair_evalAt,
+    UnitalRing.Expr.hom_evalAt (withOne (sig ys)) (UnitalRing.Expr.sig ys) ofWithOne]
   simp only [ofWithOne_zero]
   rfl
 
@@ -238,10 +249,18 @@ public theorem hom_eq_evalAt [Ring s] (h : Expr xs → β) [RingHom (sig xs) s h
   rw [← hom_evalAt (sig xs) s h var a, evalAt_sig_var]
 
 public instance (x : α) : RingHom (sig xs) (sig (x :: xs)) (lift x) where
-  add_hom a b := Expr.eq ((inferInstance : UnitalRingHom (UnitalRing.Expr.sig xs) (UnitalRing.Expr.sig (x :: xs)) (.lift x)).add_hom a.val b.val)
-  mul_hom a b := Expr.eq ((inferInstance : UnitalRingHom (UnitalRing.Expr.sig xs) (UnitalRing.Expr.sig (x :: xs)) (.lift x)).mul_hom a.val b.val)
-  zero_hom := Expr.eq (inferInstance : UnitalRingHom (UnitalRing.Expr.sig xs) (UnitalRing.Expr.sig (x :: xs)) (.lift x)).zero_hom
-  neg_hom a := Expr.eq ((inferInstance : UnitalRingHom (UnitalRing.Expr.sig xs) (UnitalRing.Expr.sig (x :: xs)) (.lift x)).neg_hom a.val)
+  add_hom a b :=
+    Expr.eq ((inferInstance : UnitalRingHom (UnitalRing.Expr.sig xs) (UnitalRing.Expr.sig (x :: xs))
+      (.lift x)).add_hom a.val b.val)
+  mul_hom a b :=
+    Expr.eq ((inferInstance : UnitalRingHom (UnitalRing.Expr.sig xs) (UnitalRing.Expr.sig (x :: xs))
+      (.lift x)).mul_hom a.val b.val)
+  zero_hom :=
+    Expr.eq (inferInstance : UnitalRingHom (UnitalRing.Expr.sig xs) (UnitalRing.Expr.sig (x :: xs))
+      (.lift x)).zero_hom
+  neg_hom a :=
+    Expr.eq ((inferInstance : UnitalRingHom (UnitalRing.Expr.sig xs) (UnitalRing.Expr.sig (x :: xs))
+      (.lift x)).neg_hom a.val)
 
 end Universal
 
@@ -249,7 +268,8 @@ section Functor
 variable {α β γ : Type _} {xs : List α} {ys : List β} {zs : List γ}
 
 /-- Send each generator to its image. -/
-@[expose] public def map (f : Index.Map xs ys) : Expr xs → Expr ys := evalAt (sig ys) fun i => var (f i)
+@[expose] public def map (f : Index.Map xs ys) : Expr xs → Expr ys :=
+  evalAt (sig ys) fun i => var (f i)
 
 @[simp] public theorem map_var (f : Index.Map xs ys) (i : Index xs) : map f (var i) = var (f i) :=
   evalAt_var (sig ys) ..
@@ -257,25 +277,30 @@ variable {α β γ : Type _} {xs : List α} {ys : List β} {zs : List γ}
 public instance (f : Index.Map xs ys) : RingHom (sig xs) (sig ys) (map f) :=
   inferInstanceAs (RingHom (sig xs) (sig ys) (evalAt (sig ys) fun i => var (f i)))
 
-public theorem map_neg (f : Index.Map xs ys) (a : Expr xs) : map f (Expr.neg a) = Expr.neg (map f a) :=
+public theorem map_neg (f : Index.Map xs ys) (a : Expr xs) :
+    map f (Expr.neg a) = Expr.neg (map f a) :=
   evalAt_neg (sig ys) ..
 
-public theorem map_add (f : Index.Map xs ys) (a b : Expr xs) : map f (Expr.add a b) = Expr.add (map f a) (map f b) :=
+public theorem map_add (f : Index.Map xs ys) (a b : Expr xs) :
+    map f (Expr.add a b) = Expr.add (map f a) (map f b) :=
   evalAt_add (sig ys) ..
 
-public theorem map_mul (f : Index.Map xs ys) (a b : Expr xs) : map f (Expr.mul a b) = Expr.mul (map f a) (map f b) :=
+public theorem map_mul (f : Index.Map xs ys) (a b : Expr xs) :
+    map f (Expr.mul a b) = Expr.mul (map f a) (map f b) :=
   evalAt_mul (sig ys) ..
 
 /-- The map on free rings is the one on free unital rings. -/
 public theorem val_map (f : Index.Map xs ys) (a : Expr xs) : (map f a).val = a.val.map f :=
   val_evalAt_sig ..
 
-public theorem evalAt_map (s : RingSig γ) [Ring s] (g : Index ys → γ) (f : Index.Map xs ys) (a : Expr xs) :
+public theorem evalAt_map (s : RingSig γ) [Ring s] (g : Index ys → γ) (f : Index.Map xs ys)
+    (a : Expr xs) :
     evalAt s g (map f a) = evalAt s (fun i => g (f i)) a := by
   simp only [map, hom_evalAt (sig ys) s (evalAt s g), evalAt_var]
 
 /-- Evaluation is natural: a map that keeps the values does not change the result. -/
-public theorem eval_map (s : RingSig α) [Ring s] {xs ys : List α} (f : Index.Over xs ys) (a : Expr xs) :
+public theorem eval_map (s : RingSig α) [Ring s] {xs ys : List α} (f : Index.Over xs ys)
+    (a : Expr xs) :
     eval s (map f.val a) = eval s a := by
   simp only [eval_eq_evalAt, evalAt_map, f.property]
 
@@ -284,7 +309,8 @@ public theorem lift_eq_map (x : α) (a : Expr xs) : lift x a = map Index.tail a 
 
 public theorem map_id (a : Expr xs) : map id a = a := evalAt_sig_var a
 
-public theorem map_map (g : Index.Map ys zs) (f : Index.Map xs ys) (a : Expr xs) : map g (map f a) = map (g ∘ f) a :=
+public theorem map_map (g : Index.Map ys zs) (f : Index.Map xs ys) (a : Expr xs) :
+    map g (map f a) = map (g ∘ f) a :=
   evalAt_map (sig zs) ..
 
 /-- The free ring is a functor on lists. -/
@@ -318,7 +344,8 @@ public class Reflect {α} (s : RingSig α) (x : α) (xs : List α) where
   expr : Expr xs
   eval_eq : expr.eval s = x
 
-public protected theorem Reflect.eq {α} (s : RingSig α) (x xs) [inst : Reflect s x xs] : inst.expr.eval s = x := inst.eval_eq
+public protected theorem Reflect.eq {α} (s : RingSig α) (x xs) [inst : Reflect s x xs] :
+    inst.expr.eval s = x := inst.eval_eq
 
 namespace Reflect
 variable {α} (s : RingSig α) [Ring s]
@@ -326,7 +353,8 @@ variable {α} (s : RingSig α) [Ring s]
 /-- `Var s x xs` finds the atom `x` in the list `xs`. -/
 public class Var (x : α) (xs : List α) extends Reflect s x xs
 
-public instance (priority:=low) instVarLift (x y : α) (xs : List α) [Var s y xs] : Var s y (x :: xs) where
+public instance (priority:=low) instVarLift (x y : α) (xs : List α) [Var s y xs] :
+    Var s y (x :: xs) where
   expr := Expr.lift x (expr s y)
   eval_eq := by simp [eval_eq]
 
@@ -338,22 +366,27 @@ public instance instZero {xs : List α} : Reflect s (no_index (s.zero)) xs where
   expr := Expr.zero
   eval_eq := by simp
 
-public instance instNeg (x : α) {xs : List α} [Reflect s x xs] : Reflect s (no_index (s.neg x)) xs where
+public instance instNeg (x : α) {xs : List α} [Reflect s x xs] :
+    Reflect s (no_index (s.neg x)) xs where
   expr := Expr.neg (expr s x)
   eval_eq := by simp [eval_eq]
 
-public instance instAdd (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y xs] : Reflect s (no_index (s.add x y)) xs where
+public instance instAdd (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y xs] :
+    Reflect s (no_index (s.add x y)) xs where
   expr := Expr.add (expr s x) (expr s y)
   eval_eq := by simp [eval_eq]
 
-public instance instMul (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y xs] : Reflect s (no_index (s.mul x y)) xs where
+public instance instMul (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y xs] :
+    Reflect s (no_index (s.mul x y)) xs where
   expr := Expr.mul (expr s x) (expr s y)
   eval_eq := by simp [eval_eq]
 
 end Reflect
 
-@[reflect lazy, nolint unusedArguments] public theorem reflect {α} (s : RingSig α) [Ring s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
+@[reflect lazy, nolint unusedArguments] public theorem reflect {α} (s : RingSig α) [Ring s]
+    (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] :
+    Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
   intro h
-  rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
+  rw [← Reflect.eq s a xs, ← Reflect.eq s b xs, h]
 
 end Equational.Ring

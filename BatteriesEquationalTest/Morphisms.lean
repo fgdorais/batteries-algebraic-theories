@@ -10,7 +10,8 @@ import BatteriesEquational.Theories
 
 open Equational
 
-/-! Each implication between homomorphism classes for categories should be found by instance search. -/
+/-! Each implication between homomorphism classes for categories should be found by instance search.
+-/
 
 section Category
 variable {α α' : Type _} {β : α → α → Sort _} {β' : α' → α' → Sort _}
@@ -30,5 +31,6 @@ instance : CategoryHom Function.sig.{u} Function.sig.{u} List fun _ _ => List.ma
   did_hom _ := funext List.map_id
 
 /-- Mapping over lists is a monoid homomorphism from the functions `α → α`. -/
-example (α : Type _) : MonoidHom (Function.sig.toMonoidSig α) (Function.sig.toMonoidSig (List α)) List.map :=
+example (α : Type _) :
+    MonoidHom (Function.sig.toMonoidSig α) (Function.sig.toMonoidSig (List α)) List.map :=
   inferInstance

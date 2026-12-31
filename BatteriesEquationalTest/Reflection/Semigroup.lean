@@ -34,14 +34,16 @@ example (s : SemigroupSig β) [Semigroup s] (xs : List α) (f : Index xs → β)
     SemigroupHom (Expr.sig xs) s (Expr.evalAt s f) := inferInstance
 
 /-- Homomorphisms that agree on the generators are equal. -/
-example (s : SemigroupSig β) (xs : List α) (g h : Expr xs → β) [SemigroupHom (Expr.sig xs) s g] [SemigroupHom (Expr.sig xs) s h]
+example (s : SemigroupSig β) (xs : List α) (g h : Expr xs → β) [SemigroupHom (Expr.sig xs) s g]
+    [SemigroupHom (Expr.sig xs) s h]
     (w : ∀ i, g (.var i) = h (.var i)) : g = h := by
   funext a
   rw [Expr.hom_eq_evalAt s g a, Expr.hom_eq_evalAt s h a]
   simp only [w]
 
 /-- Evaluation at two natural numbers, whatever the list is. -/
-example (a b : α) (m n : Nat) : Expr.evalAt (xs:=[a,b]) Nat.sig.toMulSemigroupSig (fun | .head => m | .tail .head => n)
+example (a b : α) (m n : Nat) :
+    Expr.evalAt (xs:=[a,b]) Nat.sig.toMulSemigroupSig (fun | .head => m | .tail .head => n)
     (.app (.app (.var .head) (.tail .head)) .head) = m * n * m := by
   simp only [Expr.evalAt_app, Expr.evalAt_var]
   rfl
@@ -58,7 +60,8 @@ example (xs : List α) : CancelSemigroup (Expr.sig xs) := inferInstance
 
 /-- An equation that holds in all cancellative semigroups holds in all semigroups. -/
 example (xs : List α) (a b : Expr xs)
-    (h : ∀ (s : SemigroupSig (Expr xs)) [CancelSemigroup s] (f : Index xs → Expr xs), a.evalAt s f = b.evalAt s f)
+    (h : ∀ (s : SemigroupSig (Expr xs)) [CancelSemigroup s] (f : Index xs → Expr xs),
+      a.evalAt s f = b.evalAt s f)
     {β : Type _} (s : SemigroupSig β) (f : Index xs → β) : a.evalAt s f = b.evalAt s f := by
   have h := h (Expr.sig xs) .var
   rw [Expr.evalAt_sig_var, Expr.evalAt_sig_var] at h
@@ -91,7 +94,8 @@ def swap (a b : α) (xs : List α) : Index.Over (a :: b :: xs) (b :: a :: xs) wh
     | .tail .head => rfl
     | .tail (.tail _) => rfl
 
-example (e : Expr [a,b]) : (e.map (swap a b []).val).eval s = e.eval s := Expr.eval_map s (swap a b []) e
+example (e : Expr [a,b]) : (e.map (swap a b []).val).eval s = e.eval s :=
+  Expr.eval_map s (swap a b []) e
 
 /-! Free semigroups with the same number of generators are isomorphic. -/
 
@@ -106,12 +110,15 @@ example (xs : List α) (ys : List β) (h : xs.length ≤ ys.length) :
     SemigroupHom (Expr.sig xs) (Expr.sig ys) (Expr.map (Index.cast h)) := inferInstance
 
 /-- The product of two integers, evaluated at two natural numbers instead. -/
-example : ((Expr.equiv (xs:=[(1 : Int), 2]) (ys:=[(3 : Nat), 5]) rfl).toFun (.app (.var .head) (.tail .head))).eval
+example :
+    ((Expr.equiv (xs:=[(1 : Int), 2]) (ys:=[(3 : Nat), 5]) rfl).toFun
+      (.app (.var .head) (.tail .head))).eval
     Nat.sig.toMulSemigroupSig = 15 := by
   simp only [Expr.equiv, Expr.mapEquiv, Expr.map, Index.equiv, Expr.eval_app, Expr.eval_var]
   rfl
 
-/-- Any bijection between the positions gives an isomorphism, not only the one that keeps the order. -/
+/-- Any bijection between the positions gives an isomorphism, not only the one that keeps the order.
+-/
 def swapEquiv (a b : α) : Index [a, b] ≃ Index [b, a] where
   toFun := (swap a b []).val
   invFun := (swap b a []).val

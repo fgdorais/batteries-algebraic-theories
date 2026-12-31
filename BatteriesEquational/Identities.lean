@@ -75,7 +75,8 @@ public abbrev fn_invol [self : FnInvol fn] := self.fn_invol
 end Fn
 
 section Op
-variable {α} (op : α → α → α) (op' : outParam (α → α → α)) (inv : outParam (α → α)) (id : outParam α) (nil : outParam α)
+variable {α} (op : α → α → α) (op' : outParam (α → α → α)) (inv : outParam (α → α))
+  (id : outParam α) (nil : outParam α)
 
 local infix:70 " ⋆ " => op
 local infix:65 " ⊹ " => op'
@@ -178,11 +179,13 @@ public abbrev op_right_distrib {op'} [self : OpRightDistrib op op'] := self.op_r
 end Op
 
 section DOp
-variable {α} {β : α → α → Sort _} (op : {{a b c : α}} → β b c → β a b → β a c) (inv : outParam ({{a b : α}} → β a b → β b a)) (id : outParam ({a : α} → β a a))
+variable {α} {β : α → α → Sort _} (op : {{a b c : α}} → β b c → β a b → β a c)
+  (inv : outParam ({{a b : α}} → β a b → β b a)) (id : outParam ({a : α} → β a a))
 
 /-- The dependent operation `op` is associative: `op (op x y) z = op x (op y z)`. -/
 public class DOpAssoc : Prop where
-  protected dop_assoc {{a b c d}} (x : β c d) (y : β b c) (z : β a b) : op (op x y) z = op x (op y z)
+  protected dop_assoc {{a b c d}} (x : β c d) (y : β b c) (z : β a b) : op (op x y) z =
+    op x (op y z)
 /-- `op (op x y) z = op x (op y z)`, if `op` is associative. -/
 public abbrev dop_assoc [self : DOpAssoc op] := self.dop_assoc
 
@@ -196,20 +199,23 @@ public abbrev dop_left_id {id : {a : α} → β a a} [self : DOpLeftId op id] :=
 public class DOpRightId : Prop where
   protected dop_right_id {{a b}} (x : β a b) : op x id = x
 /-- `op x id = x`, if `id` is a right identity for `op`. -/
-public abbrev dop_right_id (op) {id : {a : α} → β a a} [self : DOpRightId op id] := self.dop_right_id
+public abbrev dop_right_id (op) {id : {a : α} → β a a} [self : DOpRightId op id] :=
+  self.dop_right_id
 
 /-- The function `inv` gives left inverses for the dependent operation `op`: `op (inv x) x = id`. -/
 public class DOpLeftInv : Prop where
   protected dop_left_inv {{a b}} (x : β a b) : op (inv x) x = id
 /-- `op (inv x) x = id`, if `inv` gives left inverses for `op`. -/
-public abbrev dop_left_inv {inv} {id : {a : α} → β a a} [self : DOpLeftInv op inv id] := self.dop_left_inv
+public abbrev dop_left_inv {inv} {id : {a : α} → β a a} [self : DOpLeftInv op inv id] :=
+  self.dop_left_inv
 
 /-- The function `inv` gives right inverses for the dependent operation `op`:
 `op x (inv x) = id`. -/
 public class DOpRightInv : Prop where
   protected dop_right_inv {{a b}} (x : β a b) : op x (inv x) = id
 /-- `op x (inv x) = id`, if `inv` gives right inverses for `op`. -/
-public abbrev dop_right_inv {inv} {id : {a : α} → β a a} [self : DOpRightInv op inv id] := self.dop_right_inv
+public abbrev dop_right_inv {inv} {id : {a : α} → β a a} [self : DOpRightInv op inv id] :=
+  self.dop_right_inv
 
 /-- The dependent operation `op` is left cancellative: `op x y = op x z → y = z`. -/
 public class DOpLeftCancel : Prop where
@@ -255,7 +261,8 @@ public abbrev inv_id {id} [self : InvId inv id] := self.inv_id
 end Inv
 
 section DInv
-variable {α} {β : α → α → Sort _} (inv : {{a b : α}} → β a b → β b a) (op : outParam ({{a b c : α}} → β b c → β a b → β a c)) (id : outParam ({a : α} → β a a))
+variable {α} {β : α → α → Sort _} (inv : {{a b : α}} → β a b → β b a)
+  (op : outParam ({{a b c : α}} → β b c → β a b → β a c)) (id : outParam ({a : α} → β a a))
 
 /-- The dependent function `inv` reverses the operation `op`:
 `inv (op x y) = op (inv y) (inv x)`. -/
