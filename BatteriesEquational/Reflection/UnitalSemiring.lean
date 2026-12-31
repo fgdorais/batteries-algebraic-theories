@@ -325,7 +325,7 @@ public instance instMul (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y 
 
 end Reflect
 
-@[reflect, nolint unusedArguments] public theorem reflect {α} (s : UnitalSemiringSig α) [UnitalSemiring s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
+@[reflect lazy, nolint unusedArguments] public theorem reflect {α} (s : UnitalSemiringSig α) [UnitalSemiring s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
   intro h
   rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
 
@@ -333,7 +333,7 @@ public meta section
 
 /-- `unital_semiring s` proves an equation that holds in all unital semirings, where `s` is the signature.
 It is `reflect s using UnitalSemiring`, and it is available after `open UnitalSemiring`. -/
-scoped macro "unital_semiring " s:term : tactic => `(tactic| reflect $s using UnitalSemiring)
+scoped macro "unital_semiring" opts:reflectOption* ppSpace s:term : tactic => `(tactic| reflect $[$opts:reflectOption]* $s using UnitalSemiring)
 
 end
 

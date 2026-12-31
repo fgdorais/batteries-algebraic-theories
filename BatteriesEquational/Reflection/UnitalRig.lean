@@ -249,7 +249,7 @@ public instance instMul (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y 
 
 end Reflect
 
-@[reflect, nolint unusedArguments] public theorem reflect {α} (s : UnitalRigSig α) [UnitalRig s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
+@[reflect lazy, nolint unusedArguments] public theorem reflect {α} (s : UnitalRigSig α) [UnitalRig s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
   intro h
   rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
 
@@ -257,7 +257,7 @@ public meta section
 
 /-- `unital_rig s` proves an equation that holds in all unital rigs, where `s` is the signature.
 It is `reflect s using UnitalRig`, and it is available after `open UnitalRig`. -/
-scoped macro "unital_rig " s:term : tactic => `(tactic| reflect $s using UnitalRig)
+scoped macro "unital_rig" opts:reflectOption* ppSpace s:term : tactic => `(tactic| reflect $[$opts:reflectOption]* $s using UnitalRig)
 
 end
 

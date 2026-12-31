@@ -330,7 +330,7 @@ public instance instMul (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y 
 
 end Reflect
 
-@[reflect, nolint unusedArguments] public theorem reflect {α} (s : SemiringSig α) [Semiring s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
+@[reflect lazy, nolint unusedArguments] public theorem reflect {α} (s : SemiringSig α) [Semiring s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
   intro h
   rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
 
@@ -338,7 +338,7 @@ public meta section
 
 /-- `semiring s` proves an equation that holds in all semirings, where `s` is the signature.
 It is `reflect s using Semiring`, and it is available after `open Semiring`. -/
-scoped macro "semiring " s:term : tactic => `(tactic| reflect $s using Semiring)
+scoped macro "semiring" opts:reflectOption* ppSpace s:term : tactic => `(tactic| reflect $[$opts:reflectOption]* $s using Semiring)
 
 end
 

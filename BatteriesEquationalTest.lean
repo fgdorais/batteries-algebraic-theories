@@ -9,6 +9,7 @@ import BatteriesEquationalTest.Reflection.CommRing
 import BatteriesEquationalTest.Reflection.CommSemigroup
 import BatteriesEquationalTest.Reflection.CommSemiring
 import BatteriesEquationalTest.Reflection.Group
+import BatteriesEquationalTest.Reflection.Lazy
 import BatteriesEquationalTest.Reflection.Monoid
 import BatteriesEquationalTest.Reflection.NCPolynomial
 import BatteriesEquationalTest.Reflection.NewTheories
