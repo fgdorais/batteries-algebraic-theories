@@ -259,7 +259,7 @@ public meta section
 
 /-- `monoid s` proves an equation that holds in all monoids, where `s` is the signature.
 It is `reflect s using Monoid`, and it is available after `open Monoid`. -/
-scoped macro "monoid " s:term : tactic => `(tactic| reflect $s using Monoid)
+scoped macro "monoid " s:term : tactic => `(tactic| reflect $s:term using Monoid)
 
 end
 

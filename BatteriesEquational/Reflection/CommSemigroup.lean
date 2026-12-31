@@ -316,7 +316,7 @@ public meta section
 
 /-- `comm_semigroup s` proves an equation that holds in all commutative semigroups, where `s` is the signature.
 It is `reflect s using CommSemigroup`, and it is available after `open CommSemigroup`. -/
-scoped macro "comm_semigroup " s:term : tactic => `(tactic| reflect $s using CommSemigroup)
+scoped macro "comm_semigroup " s:term : tactic => `(tactic| reflect $s:term using CommSemigroup)
 
 end
 

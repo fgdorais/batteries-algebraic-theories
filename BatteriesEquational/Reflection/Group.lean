@@ -623,7 +623,7 @@ public meta section
 
 /-- `group s` proves an equation that holds in all groups, where `s` is the signature.
 It is `reflect s using Group`, and it is available after `open Group`. -/
-scoped macro "group " s:term : tactic => `(tactic| reflect $s using Group)
+scoped macro "group " s:term : tactic => `(tactic| reflect $s:term using Group)
 
 end
 
