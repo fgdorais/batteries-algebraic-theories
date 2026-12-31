@@ -290,8 +290,8 @@ private theorem rapp_raux_compat (h : w.isReduced) : rapp (raux u v) w = raux u 
 private theorem raux_rapp_compat (h : w.isReduced) : raux (rapp v u) w = raux u (raux v w) := by
   induction v generalizing u w with
   | id => rfl
-  | pos j v ih => rw [raux, rapp, ←ih (isReduced_rneg h), raux_rpos_left h]
-  | neg j v ih => rw [raux, rapp, ←ih (isReduced_rpos h), raux_rneg_left h]
+  | pos j v ih => rw [raux, rapp, ← ih (isReduced_rneg h), raux_rpos_left h]
+  | neg j v ih => rw [raux, rapp, ← ih (isReduced_rpos h), raux_rneg_left h]
 
 private theorem rinv_raux (h : w.isReduced) : rinv (raux w v) = raux v w := by
   rw [rinv, raux_raux_compat isReduced_id, rapp_id h]
@@ -299,7 +299,7 @@ private theorem rinv_raux (h : w.isReduced) : rinv (raux w v) = raux v w := by
 private theorem rinv_rinv (h : w.isReduced) : rinv (rinv w) = w := rinv_raux (v:=id) h
 
 private theorem rapp_eq (hv : v.isReduced) (hw : w.isReduced) : rapp v w  = raux (rinv v) w :=
-  show rapp v w = raux (rinv v) (rapp id w) by rw [←rapp_raux_compat hw, ←rinv_eq, rinv_rinv hv]
+  show rapp v w = raux (rinv v) (rapp id w) by rw [← rapp_raux_compat hw, ← rinv_eq, rinv_rinv hv]
 
 private theorem raux_eq (h : w.isReduced) : raux v w = rapp (rinv v) w := (rapp_raux_compat (v:=id) h).symm
 
@@ -338,7 +338,7 @@ public theorem evalAt_rpos [Group s] (i : Index xs) (a : Word xs) : evalAt s f (
     match (inferInstance : Decidable (i = j)) with
     | isTrue rfl =>
       simp only [rpos]
-      rw [ite_eq_left trivial, evalAt_neg, ←op_assoc s.op, op_right_inv s.op, op_left_id s.op]
+      rw [ite_eq_left trivial, evalAt_neg, ← op_assoc s.op, op_right_inv s.op, op_left_id s.op]
     | isFalse hne =>
       simp only [rpos]
       rw [ite_eq_right hne, evalAt_pos]
@@ -350,7 +350,7 @@ public theorem evalAt_rneg [Group s] (i : Index xs) (a : Word xs) : evalAt s f (
     match (inferInstance : Decidable (i = j)) with
     | isTrue rfl =>
       simp only [rneg]
-      rw [ite_eq_left trivial, evalAt_pos, ←op_assoc s.op, op_left_inv s.op, op_left_id s.op]
+      rw [ite_eq_left trivial, evalAt_pos, ← op_assoc s.op, op_left_inv s.op, op_left_id s.op]
     | isFalse hne =>
       simp only [rneg]
       rw [ite_eq_right hne, evalAt_neg]
@@ -616,7 +616,7 @@ end Reflect
 
 @[reflect, nolint unusedArguments] public theorem reflect {α} (s : GroupSig α) [Group s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
   intro h
-  rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
+  rw [← Reflect.eq s a xs, ← Reflect.eq s b xs, h]
 
 end Group
 

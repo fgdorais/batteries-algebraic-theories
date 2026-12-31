@@ -14,17 +14,17 @@ public class SemigroupHom (s : SemigroupSig α) (t : SemigroupSig β) (h : α �
 export SemigroupHom (op_hom)
 
 /-- Homomorphisms of monoids: `h` preserves the operation and the identity element. -/
-public class MonoidHom (s : MonoidSig α) (t : MonoidSig β) (h : α → β) extends SemigroupHom (no_index s.toSemigroupSig) (no_index t.toSemigroupSig) h where
+public class MonoidHom (s : MonoidSig α) (t : MonoidSig β) (h : α → β) : Prop extends SemigroupHom (no_index s.toSemigroupSig) (no_index t.toSemigroupSig) h where
   id_hom : h s.id = t.id
 export MonoidHom (id_hom)
 
 /-- Homomorphisms of groups: `h` preserves the operation, the identity element and inverses. -/
-public class GroupHom (s : GroupSig α) (t : GroupSig β) (h : α → β) extends MonoidHom (no_index s.toMonoidSig) (no_index t.toMonoidSig) h where
+public class GroupHom (s : GroupSig α) (t : GroupSig β) (h : α → β) : Prop extends MonoidHom (no_index s.toMonoidSig) (no_index t.toMonoidSig) h where
   inv_hom (x) : h (s.inv x) = t.inv (h x)
 export GroupHom (inv_hom)
 
 /-- Homomorphisms of semirings: `h` preserves addition and multiplication. -/
-public class SemiringHom (s : SemiringSig α) (t : SemiringSig β) (h : α → β) where
+public class SemiringHom (s : SemiringSig α) (t : SemiringSig β) (h : α → β) : Prop where
   add_hom (x y) : h (s.add x y) = t.add (h x) (h y)
   mul_hom (x y) : h (s.mul x y) = t.mul (h x) (h y)
 export SemiringHom (add_hom)
@@ -37,7 +37,7 @@ public instance SemiringHom.toMulSemigroupHom (s : SemiringSig α) (t : Semiring
   op_hom := mul_hom
 
 /-- Homomorphisms of rigs: `h` preserves addition, multiplication and zero. -/
-public class RigHom (s : RigSig α) (t : RigSig β) (h : α → β) extends SemiringHom (no_index s.toSemiringSig) (no_index t.toSemiringSig) h where
+public class RigHom (s : RigSig α) (t : RigSig β) (h : α → β) : Prop extends SemiringHom (no_index s.toSemiringSig) (no_index t.toSemiringSig) h where
   zero_hom : h s.zero = t.zero
 export RigHom (zero_hom)
 
@@ -45,7 +45,7 @@ public instance RigHom.toAddMonoidHom (s : RigSig α) (t : RigSig β) (h : α �
   id_hom := zero_hom
 
 /-- Homomorphisms of rings: `h` preserves addition, multiplication, zero and negation. -/
-public class RingHom (s : RingSig α) (t : RingSig β) (h : α → β) extends RigHom (no_index s.toRigSig) (no_index t.toRigSig) h where
+public class RingHom (s : RingSig α) (t : RingSig β) (h : α → β) : Prop extends RigHom (no_index s.toRigSig) (no_index t.toRigSig) h where
   neg_hom (x) : h (s.neg x) = t.neg (h x)
 export RingHom (neg_hom)
 
@@ -53,7 +53,7 @@ public instance RingHom.toAddGroupHom (s : RingSig α) (t : RingSig β) (h : α 
   inv_hom := neg_hom
 
 /-- Homomorphisms of unital semirings: `h` preserves addition, multiplication and one. -/
-public class UnitalSemiringHom (s : UnitalSemiringSig α) (t : UnitalSemiringSig β) (h : α → β) extends SemiringHom (no_index s.toSemiringSig) (no_index t.toSemiringSig) h where
+public class UnitalSemiringHom (s : UnitalSemiringSig α) (t : UnitalSemiringSig β) (h : α → β) : Prop extends SemiringHom (no_index s.toSemiringSig) (no_index t.toSemiringSig) h where
   one_hom : h s.one = t.one
 export UnitalSemiringHom (one_hom)
 
@@ -61,11 +61,11 @@ public instance UnitalSemiringHom.toMulMonoidHom (s : UnitalSemiringSig α) (t :
   id_hom := one_hom
 
 /-- Homomorphisms of unital rigs: `h` preserves addition, multiplication, zero and one. -/
-public class UnitalRigHom (s : UnitalRigSig α) (t : UnitalRigSig β) (h : α → β) extends RigHom (no_index s.toRigSig) (no_index t.toRigSig) h, UnitalSemiringHom (no_index s.toUnitalSemiringSig) (no_index t.toUnitalSemiringSig) h
+public class UnitalRigHom (s : UnitalRigSig α) (t : UnitalRigSig β) (h : α → β) : Prop extends RigHom (no_index s.toRigSig) (no_index t.toRigSig) h, UnitalSemiringHom (no_index s.toUnitalSemiringSig) (no_index t.toUnitalSemiringSig) h
 
 /-- Homomorphisms of unital rings: `h` preserves addition, multiplication, zero, negation and
 one. -/
-public class UnitalRingHom (s : UnitalRingSig α) (t : UnitalRingSig β) (h : α → β) extends RingHom (no_index s.toRingSig) (no_index t.toRingSig) h, UnitalRigHom (no_index s.toUnitalRigSig) (no_index t.toUnitalRigSig) h
+public class UnitalRingHom (s : UnitalRingSig α) (t : UnitalRingSig β) (h : α → β) : Prop extends RingHom (no_index s.toRingSig) (no_index t.toRingSig) h, UnitalRigHom (no_index s.toUnitalRigSig) (no_index t.toUnitalRigSig) h
 
 section Category
 variable {α α' : Type _} {β : α → α → Sort _} {β' : α' → α' → Sort _}

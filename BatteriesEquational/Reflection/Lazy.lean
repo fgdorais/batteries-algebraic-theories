@@ -29,27 +29,27 @@ meta initialize registerTraceClass `reflect
 
 /-- A term as seen by a theory: an atom, or an operation applied to subterms. -/
 public meta inductive Tree where
-  | atom (i : Nat)
-  | node (rule : Nat) (xs : Array Expr) (ts : Array Tree)
-  /-- The sum `e`, which is also the coarse atom `j`. -/
-  | factor (e : Expr) (j : Nat) (t : Tree)
+| atom (i : Nat)
+| node (rule : Nat) (xs : Array Expr) (ts : Array Tree)
+/-- The sum `e`, which is also the coarse atom `j`. -/
+| factor (e : Expr) (j : Nat) (t : Tree)
 deriving Inhabited
 
 namespace Lazy
 
 /-- The operations of a ring. -/
 public meta inductive Op where
-  | zero | one | neg | add | mul
+| zero | one | neg | add | mul
 deriving BEq, Inhabited
 
 /-- The operation with the given name. -/
 public meta def Op.ofString? : String → Option Op
-  | "zero" => some .zero
-  | "one" => some .one
-  | "neg" => some .neg
-  | "add" => some .add
-  | "mul" => some .mul
-  | _ => none
+| "zero" => some .zero
+| "one" => some .one
+| "neg" => some .neg
+| "add" => some .add
+| "mul" => some .mul
+| _ => none
 
 /-- A product of atoms: the atom `i` of the equation is `2*i`, the coarse atom `j` is `2*j+1`. -/
 public meta abbrev Mono := List Nat
@@ -97,35 +97,35 @@ meta structure State where
 
 /-- The normal form of a term over coarse atoms, and the term with its coarse atoms marked. -/
 meta partial def norm (comm : Bool) (ops : Array Op) : Tree → StateM State (Poly × Tree)
-  | .atom i => return (.mono [2*i], .atom i)
-  | .factor _ _ t => norm comm ops t
-  | .node r es ts => do
-    let ps ← ts.mapM (norm comm ops)
-    let node := Tree.node r es (ps.map (·.2))
-    match ops[r]! with
-    | .zero => return ({}, node)
-    | .one => return (.mono [], node)
-    | .neg => return (({} : Poly).addMul (-1) ps[0]!.1, node)
-    | .add => return (ps[0]!.1.addMul 1 ps[1]!.1, node)
-    | .mul =>
-      let factors ← (ps.zip es).mapM fun ((p, t), e) => do
-        if p.size ≤ 1 then return (p, t)
-        let key := p.toList
-        let st ← get
-        if let some j := st.index[key]? then return (.mono [2*j+1], .factor e j t)
-        let j := st.coarse.size
-        set { coarse := st.coarse.push ⟨e, t, p⟩, index := st.index.insert key j : State }
-        return (.mono [2*j+1], .factor e j t)
-      return (factors[0]!.1.mul comm factors[1]!.1, .node r es (factors.map (·.2)))
+| .atom i => return (.mono [2*i], .atom i)
+| .factor _ _ t => norm comm ops t
+| .node r es ts => do
+  let ps ← ts.mapM (norm comm ops)
+  let node := Tree.node r es (ps.map (·.2))
+  match ops[r]! with
+  | .zero => return ({}, node)
+  | .one => return (.mono [], node)
+  | .neg => return (({} : Poly).addMul (-1) ps[0]!.1, node)
+  | .add => return (ps[0]!.1.addMul 1 ps[1]!.1, node)
+  | .mul =>
+    let factors ← (ps.zip es).mapM fun ((p, t), e) => do
+      if p.size ≤ 1 then return (p, t)
+      let key := p.toList
+      let st ← get
+      if let some j := st.index[key]? then return (.mono [2*j+1], .factor e j t)
+      let j := st.coarse.size
+      set { coarse := st.coarse.push ⟨e, t, p⟩, index := st.index.insert key j : State }
+      return (.mono [2*j+1], .factor e j t)
+    return (factors[0]!.1.mul comm factors[1]!.1, .node r es (factors.map (·.2)))
 
 /-- The outcome of a search. -/
 public meta inductive Outcome where
-  /-- The two sides are equal if these coarse atoms are broken up. -/
-  | law (opened : Std.HashSet Nat)
-  /-- The equation is not a law. -/
-  | notLaw
-  /-- The polynomials became too long. -/
-  | tooLong
+/-- The two sides are equal if these coarse atoms are broken up. -/
+| law (opened : Std.HashSet Nat)
+/-- The equation is not a law. -/
+| notLaw
+/-- The polynomials became too long. -/
+| tooLong
 
 /-- The search stops at polynomials with more terms than this. The kernel shares equal parts of normal
 forms, so it can be much faster than writing them out, above all if multiplication does not commute. -/
@@ -164,14 +164,14 @@ public meta def search (comm : Bool) (ops : Array Op) (a b : Tree) : MetaM (Arra
 
 /-- Whether a sum is written anywhere in the tree. -/
 meta partial def hasSum (ops : Array Op) : Tree → Bool
-  | .atom _ => false
-  | .factor _ _ t => hasSum ops t
-  | .node r _ ts => ops[r]! == .add || ts.any (hasSum ops)
+| .atom _ => false
+| .factor _ _ t => hasSum ops t
+| .node r _ ts => ops[r]! == .add || ts.any (hasSum ops)
 
 /-- Whether some product has a sum in a factor. Otherwise there is nothing to gain. -/
 public meta partial def hasSumFactor (ops : Array Op) : Tree → Bool
-  | .atom _ => false
-  | .factor _ _ t => hasSumFactor ops t
-  | .node r _ ts => (ops[r]! == .mul && ts.any (hasSum ops)) || ts.any (hasSumFactor ops)
+| .atom _ => false
+| .factor _ _ t => hasSumFactor ops t
+| .node r _ ts => (ops[r]! == .mul && ts.any (hasSum ops)) || ts.any (hasSumFactor ops)
 
 end Equational.Reflection.Lazy

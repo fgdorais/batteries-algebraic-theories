@@ -244,7 +244,7 @@ end Reflect
 
 @[reflect, nolint unusedArguments] public theorem reflect {α} (s : SemigroupSig α) [Semigroup s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
   intro h
-  rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
+  rw [← Reflect.eq s a xs, ← Reflect.eq s b xs, h]
 
 end Semigroup
 

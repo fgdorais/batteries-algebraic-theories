@@ -124,12 +124,12 @@ class Lawless (s : UnitalRingSig α) : Prop
 namespace Lawless
 
 inductive Term {α : Type _} (xs : List α)
-  | var (i : Index xs) | add (a b : Term xs) | mul (a b : Term xs) | neg (a : Term xs) | zero | one
+| var (i : Index xs) | add (a b : Term xs) | mul (a b : Term xs) | neg (a : Term xs) | zero | one
 deriving DecidableEq
 
 def Term.eval (s : UnitalRingSig α) {xs : List α} : Term xs → α
-  | var i => i.val | add a b => s.add (a.eval s) (b.eval s) | mul a b => s.mul (a.eval s) (b.eval s)
-  | neg a => s.neg (a.eval s) | zero => s.zero | one => s.one
+| var i => i.val | add a b => s.add (a.eval s) (b.eval s) | mul a b => s.mul (a.eval s) (b.eval s)
+| neg a => s.neg (a.eval s) | zero => s.zero | one => s.one
 
 class Reflect (s : UnitalRingSig α) (x : α) (xs : List α) where
   expr : Term xs

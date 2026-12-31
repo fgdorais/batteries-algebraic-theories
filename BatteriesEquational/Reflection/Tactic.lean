@@ -22,14 +22,14 @@ namespace Equational.Reflection
 
 /-- What to pass for an argument of an instance. -/
 meta inductive Arg where
-  /-- A fixed term, such as the signature. -/
-  | fixed (e : Expr)
-  /-- The list of atoms. -/
-  | atoms
-  /-- A subterm. -/
-  | term (i : Nat)
-  /-- The reflection of a subterm. -/
-  | sub (i : Nat)
+/-- A fixed term, such as the signature. -/
+| fixed (e : Expr)
+/-- The list of atoms. -/
+| atoms
+/-- A subterm. -/
+| term (i : Nat)
+/-- The reflection of a subterm. -/
+| sub (i : Nat)
 deriving Inhabited
 
 /-- An instance of `Reflect` for an operation. -/
@@ -193,30 +193,30 @@ mutual
 the same coarse atom. -/
 meta partial def build (c : Context) (opened : Std.HashSet Nat) (xs : Expr) (vars : Std.HashMap Nat Expr) :
     Tree → StateRefT (Std.HashMap Expr Expr) MetaM Expr
-  | .atom i => return vars[2*i]!
-  | .factor e j t => do
-    if opened.contains j then return ← build c opened xs vars t
-    let v := vars[2*j+1]!
-    let { rep, tree, .. } := c.coarse[j]!
-    if e == rep then return v
-    let h ← match (← get)[e]? with
-      | some h => pure h
-      | none =>
-        let some h ← compare c {} rep e tree t
-          | throwError "`reflect` could not compare the normal forms of the two sides of{indentExpr (← mkEq rep e)}"
-        modify (·.insert e h)
-        pure h
-    -- the normal form of `rep` is also one of `e`
-    let proj (f : Name) := mkApp5 (mkConst (c.thy.reflect ++ f) [c.u]) c.α c.s rep xs v
-    return mkAppN (mkConst (c.thy.reflect ++ `mk) [c.u]) #[c.α, c.s, e, xs, proj `expr, ← mkEqTrans (proj `eval_eq) h]
-  | .node r es ts => do
-    let ts ← ts.mapM (build c opened xs vars)
-    let r := c.rules[r]!
-    return mkAppN r.inst <| r.args.map fun
-      | .fixed e => e
-      | .atoms => xs
-      | .term i => es[i]!
-      | .sub i => ts[i]!
+| .atom i => return vars[2*i]!
+| .factor e j t => do
+  if opened.contains j then return ← build c opened xs vars t
+  let v := vars[2*j+1]!
+  let { rep, tree, .. } := c.coarse[j]!
+  if e == rep then return v
+  let h ← match (← get)[e]? with
+    | some h => pure h
+    | none =>
+      let some h ← compare c {} rep e tree t
+        | throwError "`reflect` could not compare the normal forms of the two sides of{indentExpr (← mkEq rep e)}"
+      modify (·.insert e h)
+      pure h
+  -- the normal form of `rep` is also one of `e`
+  let proj (f : Name) := mkApp5 (mkConst (c.thy.reflect ++ f) [c.u]) c.α c.s rep xs v
+  return mkAppN (mkConst (c.thy.reflect ++ `mk) [c.u]) #[c.α, c.s, e, xs, proj `expr, ← mkEqTrans (proj `eval_eq) h]
+| .node r es ts => do
+  let ts ← ts.mapM (build c opened xs vars)
+  let r := c.rules[r]!
+  return mkAppN r.inst <| r.args.map fun
+    | .fixed e => e
+    | .atoms => xs
+    | .term i => es[i]!
+    | .sub i => ts[i]!
 
 /-- Prove `a = b` by comparing normal forms, where only the coarse atoms in `opened` are broken up.
 Returns `none` if they are different. -/

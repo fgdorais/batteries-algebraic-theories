@@ -40,10 +40,10 @@ theorem pos_inj {ι : Type _} : {xs : List ι} → {i j : Index xs} → pos i = 
 
 /-- Trees: `cons x p q` is `p * x + q`. -/
 public inductive Raw (α : Type _) {ι : Type _} (xs : List ι) where
-  /-- A constant. -/
-  | const (c : α)
-  /-- `p * x + q` -/
-  | cons (x : Index xs) (p q : Raw α xs)
+/-- A constant. -/
+| const (c : α)
+/-- `p * x + q` -/
+| cons (x : Index xs) (p q : Raw α xs)
 
 namespace Raw
 

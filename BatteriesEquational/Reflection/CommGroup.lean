@@ -201,7 +201,7 @@ private theorem evalAt_mk [CommGroup s] {xs : List α} (f : Index xs → β) (a 
         rw [CommMonoid.Expr.evalAt_cons_succ]
         rw [CommMonoid.Expr.evalAt_cons_zero]
         rw [subNatNat_zero_succ, evalAt_cons_neg_succ]
-        rw [←subNatNat_zero_left n, ih']
+        rw [← subNatNat_zero_left n, ih']
         rw [CommMonoid.Expr.evalAt_cons_zero]
         rw [Equational.inv_hom s.inv]
         rw [Equational.op_left_comm s.op]
@@ -209,7 +209,7 @@ private theorem evalAt_mk [CommGroup s] {xs : List α} (f : Index xs → β) (a 
         rw [CommMonoid.Expr.evalAt_cons_succ]
         rw [CommMonoid.Expr.evalAt_cons_zero]
         rw [subNatNat_succ_zero, Int.ofNat_eq_natCast, Int.natCast_succ, evalAt_cons_pos_succ]
-        rw [←Int.ofNat_eq_natCast, ←subNatNat_zero_right m, ih']
+        rw [← Int.ofNat_eq_natCast, ← subNatNat_zero_right m, ih']
         rw [CommMonoid.Expr.evalAt_cons_zero]
         rw [Equational.op_assoc s.op]
       | succ_succ m n ih' =>
@@ -235,7 +235,7 @@ private theorem evalAt_mk [CommGroup s] {xs : List α} (f : Index xs → β) (a 
 | _::_, f, .tail i => by rw [var, evalAt_cons_zero, evalAt_var]
 
 @[simp] public theorem evalAt_inv [CommGroup s] {xs : List α} (f : Index xs → β) (a : Expr xs) : evalAt s f (Expr.inv a) = s.inv (evalAt s f a) := by
-  rw [←mk_split a]
+  rw [← mk_split a]
   rw [inv_mk]
   rw [evalAt_mk]
   rw [evalAt_mk]
@@ -243,7 +243,7 @@ private theorem evalAt_mk [CommGroup s] {xs : List α} (f : Index xs → β) (a 
   rw [Equational.inv_invol s.inv]
 
 @[simp] public theorem evalAt_op [CommGroup s] {xs : List α} (f : Index xs → β) (a b : Expr xs) : evalAt s f (Expr.op a b) = s.op (evalAt s f a) (evalAt s f b) := by
-  rw [←mk_split a, ←mk_split b]
+  rw [← mk_split a, ← mk_split b]
   rw [mk_op_mk]
   rw [evalAt_mk]
   rw [evalAt_mk]
@@ -456,6 +456,6 @@ end Reflect
 
 @[reflect, nolint unusedArguments] public theorem reflect {α} (s : GroupSig α) [CommGroup s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
   intro h
-  rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
+  rw [← Reflect.eq s a xs, ← Reflect.eq s b xs, h]
 
 end Equational.CommGroup

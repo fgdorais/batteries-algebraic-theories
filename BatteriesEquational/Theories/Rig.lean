@@ -98,14 +98,14 @@ local instance : OpRightCancel (no_index s.add) := ⟨CancelRig.add_right_cancel
 public instance toAddCancelCommMonoid : CancelCommMonoid (no_index s.toAddMonoidSig) := CancelCommMonoid.infer _
 
 public protected theorem mul_left_zero (x) : 𝟘 ⋆ x = 𝟘 :=
-  op_right_cancel (.⊹.) (𝟘 ⋆ x) $ calc
+  op_right_cancel (.⊹.) (𝟘 ⋆ x) <| calc
   _ = (𝟘 ⊹ 𝟘) ⋆ x := by rw [op_right_distrib (.⋆.) 𝟘 𝟘 x]
   _ = 𝟘 ⋆ x := by rw [op_right_id (.⊹.) 𝟘]
   _ = 𝟘 ⊹ 𝟘 ⋆ x := by rw [op_left_id (.⊹.)]
 local instance : OpLeftNil (no_index s.mul) (no_index s.zero) := ⟨CancelRig.mul_left_zero⟩
 
 public protected theorem mul_right_zero (x) : x ⋆ 𝟘 = 𝟘 :=
-  op_right_cancel (.⊹.) (x ⋆ 𝟘) $ calc
+  op_right_cancel (.⊹.) (x ⋆ 𝟘) <| calc
   _ = x ⋆ (𝟘 ⊹ 𝟘) := by rw [op_left_distrib (.⋆.) x 𝟘 𝟘]
   _ = x ⋆ 𝟘 := by rw [op_right_id (.⊹.) 𝟘]
   _ = 𝟘 ⊹ x ⋆ 𝟘 := by rw [op_left_id (.⊹.)]

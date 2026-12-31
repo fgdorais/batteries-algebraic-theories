@@ -44,7 +44,7 @@ public instance toCancelRig : CancelRig (no_index s.toRigSig) := CancelRig.infer
 end Ring
 
 /-- Commutative rings: rings where multiplication is commutative. -/
-public class CommRing: Prop extends CommSemiring (no_index s.toSemiringSig) where
+public class CommRing : Prop extends CommSemiring (no_index s.toSemiringSig) where
   protected add_right_id (x) : x ⊹ 𝟘 = x
   protected add_right_inv (x) : x ⊹ ∼x = 𝟘
 
