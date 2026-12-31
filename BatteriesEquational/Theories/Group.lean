@@ -7,6 +7,9 @@ module
 public import BatteriesEquational.Theories.Groupoid
 public import BatteriesEquational.Theories.Monoid
 
+/-! Groups and commutative groups. A group is a groupoid with one object, and its laws come from
+there. -/
+
 namespace Equational
 variable {α} (s : GroupSig α)
 

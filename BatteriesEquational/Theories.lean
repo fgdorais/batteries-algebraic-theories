@@ -17,3 +17,6 @@ public import BatteriesEquational.Theories.Semiring
 public import BatteriesEquational.Theories.UnitalRig
 public import BatteriesEquational.Theories.UnitalRing
 public import BatteriesEquational.Theories.UnitalSemiring
+
+/-! The theories: semigroups, monoids, groups, semirings, rigs and rings with their variants, and
+semicategories, categories and groupoids. -/

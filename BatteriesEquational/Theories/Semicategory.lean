@@ -6,6 +6,8 @@ module
 
 public import BatteriesEquational.Theories.Basic
 
+/-! Semicategories, with their cancellative variant. -/
+
 namespace Equational
 variable {α} {β : α → α → Sort _}
 

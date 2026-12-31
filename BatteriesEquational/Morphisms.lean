@@ -6,6 +6,9 @@ module
 
 public import BatteriesEquational.Signatures
 
+/-! Homomorphisms. Each class says that a function preserves the operations of a signature. The laws
+of the theories play no role here. -/
+
 namespace Equational
 
 /-- Homomorphisms of semigroups: `h` preserves the operation. -/

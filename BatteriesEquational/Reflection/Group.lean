@@ -9,10 +9,16 @@ public meta import BatteriesEquational.Reflection.Tactic
 public import BatteriesEquational.ListFunctor
 public import BatteriesEquational.Theories.Group
 
+/-! The free group consists of the reduced words in the generators and their inverses, those where
+no generator is next to its own inverse. The operations work on reduced words and cancel as they go.
+-/
+
 namespace Equational
 
 namespace Group
 
+/-- Words in the generators and their inverses, not necessarily reduced. A word is the identity
+`id`, or a generator (`pos`) or its inverse (`neg`) followed by a word. -/
 public inductive Word {α} (xs : List α)
 | id : Word xs
 | pos : Index xs → Word xs → Word xs
@@ -40,15 +46,19 @@ public instance instDecidableEq (xs : List α) : DecidableEq (Word xs)
   | isFalse h, _ => isFalse fun | rfl => h rfl
   | _, isFalse h => isFalse fun | rfl => h rfl
 
+/-- The same word, with one more generator available in front of the list. -/
 @[expose] public def lift (x : α) : Word xs → Word (x :: xs)
 | id => id
 | pos i a => pos (Index.tail i) (lift x a)
 | neg i a => neg (Index.tail i) (lift x a)
 
+/-- Multiply by a generator on the left. If the word starts with its inverse, the two cancel. -/
 @[expose] public def rpos : Index xs → Word xs → Word xs
 | i, neg j w => if i = j then w else pos i (neg j w)
 | i, w => pos i w
 
+/-- Multiply by the inverse of a generator on the left. If the word starts with the generator, the
+two cancel. -/
 @[expose] public def rneg : Index xs → Word xs → Word xs
 | i, pos j w => if i = j then w else neg i (pos j w)
 | i, w => neg i w
@@ -58,13 +68,17 @@ private def rapp : Word xs → Word xs → Word xs
 | pos i v, w => rpos i (rapp v w)
 | neg i v, w => rneg i (rapp v w)
 
+/-- The product of the inverse of the first word and the second word. It moves the letters of the
+first word over one at a time. -/
 @[expose] public def raux : Word xs → Word xs → Word xs
 | id, w => w
 | pos i v, w => raux v (rneg i w)
 | neg i v, w => raux v (rpos i w)
 
+/-- The inverse of a word: the inverses of its letters in the opposite order, with cancellation. -/
 public abbrev rinv : Word xs → Word xs := (raux . id)
 
+/-- Whether a word is reduced: no generator is next to its own inverse. -/
 public def isReduced : Word xs → Bool
 | pos _ (pos j w) => isReduced (pos j w)
 | pos i (neg j w) => i ≠ j && isReduced (neg j w)
@@ -395,7 +409,10 @@ end EvalAt
 
 end Word
 
+/-- The free group: reduced words in the generators and their inverses, with one generator for each
+position of the list. -/
 public structure Expr (xs : List α) where
+  /-- The underlying word. -/
   word : Word xs
   isReduced : word.isReduced
 
@@ -411,28 +428,36 @@ public instance (xs : List α) : DecidableEq (Expr xs)
   | isTrue h => isTrue (Expr.eq h)
   | isFalse h => isFalse fun | rfl => h rfl
 
+/-- The same element, with one more generator available in front of the list. -/
 @[expose] public protected def lift (x : α) (a : Expr xs) : Expr (x :: xs) where
   word := a.word.lift x
   isReduced := Word.isReduced_lift a.isReduced
 
+/-- The identity: the empty word. -/
 @[expose] public protected def id : Expr xs where
   word := Word.id
   isReduced := Word.isReduced_id
 
+/-- Multiply by a generator on the left. -/
 @[expose] public protected def pos (i : Index xs) (a : Expr xs) : Expr xs where
   word := a.word.rpos i
   isReduced := Word.isReduced_rpos a.isReduced
 
+/-- Multiply by the inverse of a generator on the left. -/
 @[expose] public protected def neg (i : Index xs) (a : Expr xs) : Expr xs where
   word := a.word.rneg i
   isReduced := Word.isReduced_rneg a.isReduced
 
+/-- The generator at a position. -/
 public protected abbrev var (i : Index xs) : Expr xs := Expr.pos i Expr.id
 
+/-- The inverse of an element: the inverses of its letters in the opposite order. -/
 @[expose] public protected def inv (a : Expr xs) : Expr xs where
   word := a.word.rinv
   isReduced := Word.isReduced_rinv
 
+/-- The product of two elements. It inverts the first word twice, so that the two words can be
+joined with `Word.raux`. -/
 @[expose] public protected def op (a b : Expr xs) : Expr xs where
   word := a.word.rinv.raux b.word
   isReduced := Word.isReduced_raux b.isReduced
@@ -443,6 +468,7 @@ private theorem op_word_eq_rapp (a b : Expr xs) : (Expr.op a b).word = Word.rapp
 section Completeness
 variable (xs : List α)
 
+/-- The signature of the free group. -/
 @[reducible, expose] public def sig : GroupSig (Expr xs) where
   op := Expr.op
   inv := Expr.inv
@@ -486,6 +512,7 @@ end EvalAt
 section Eval
 variable (s : GroupSig α)
 
+/-- Evaluation at the values in the list. -/
 public def eval : Expr xs → α := evalAt s Index.val
 
 public theorem eval_eq_evalAt (a : Expr xs) : eval s a = evalAt s Index.val a := by rfl
@@ -600,7 +627,9 @@ end Functor
 
 end Expr
 
+/-- `Reflect s x xs` gives a normal form for `x` over the atoms `xs`. -/
 public class Reflect (s : GroupSig α) (x : α) (xs : List α) where
+  /-- The normal form. -/
   expr : Expr xs
   eval_eq : expr.eval s = x
 
@@ -610,6 +639,7 @@ public protected theorem Reflect.eq (s : GroupSig α) (x xs) [inst : Reflect s x
 namespace Reflect
 variable (s : GroupSig α) [Group s]
 
+/-- `Var s x xs` finds the atom `x` in the list `xs`. -/
 public class Var (x : α) (xs : List α) extends Reflect s x xs
 
 @[simp] public instance (priority:=low) instVarLift (x y : α) (xs : List α) [Var s y xs] :

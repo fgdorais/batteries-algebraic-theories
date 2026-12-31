@@ -7,6 +7,8 @@ module
 public import BatteriesEquational.Theories.Rig
 public import BatteriesEquational.Theories.UnitalSemiring
 
+/-! Unital rigs, which have a zero and a one, with their commutative and cancellative variants. -/
+
 namespace Equational
 variable {α} (s : UnitalRigSig α)
 

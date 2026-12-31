@@ -7,6 +7,9 @@ module
 public import BatteriesEquational.Theories.Monoid
 public import BatteriesEquational.Theories.Semiring
 
+/-! Rigs, which have a zero and need not have a one, with their commutative and cancellative
+variants. -/
+
 namespace Equational
 variable {α} (s : RigSig α)
 

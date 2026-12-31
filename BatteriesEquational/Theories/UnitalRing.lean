@@ -7,6 +7,8 @@ module
 public import BatteriesEquational.Theories.Ring
 public import BatteriesEquational.Theories.UnitalRig
 
+/-! Unital rings, which have a one, and their commutative variant. -/
+
 namespace Equational
 variable {α} (s : UnitalRingSig α)
 

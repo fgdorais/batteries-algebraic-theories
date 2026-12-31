@@ -6,3 +6,5 @@ module
 
 public import BatteriesEquational.Identities
 public import BatteriesEquational.Signatures
+
+/-! The common imports of all the theories. -/
