@@ -122,8 +122,8 @@ example (xs : List α) (ys : List β) (h : xs.length = ys.length) :
 
 end Functor
 
-/-! The kernel must not slow down exponentially with the number of atoms. Sums that are nested to the
-right are the hardest. -/
+/-! The kernel must not slow down exponentially with the number of atoms. Sums that are nested to
+the right are the hardest. -/
 
 section ManyAtoms
 variable {α : Type _} (s : UnitalRigSig α) [UnitalCommRig s] (f : Nat → α)
