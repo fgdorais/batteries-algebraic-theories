@@ -1122,17 +1122,42 @@ Equational.Internal.MPoly.model
 Equational.Internal.MPoly.sig
 Equational.Internal.MPoly.var
 Equational.Internal.Model
+Equational.Internal.Model.Elem
+Equational.Internal.Model.Elem.casesOn
+Equational.Internal.Model.Elem.ctorIdx
+Equational.Internal.Model.Elem.eq	6910817915289815519
+Equational.Internal.Model.Elem.mk
+Equational.Internal.Model.Elem.mk.inj	7031362287091713418
+Equational.Internal.Model.Elem.mk.injEq	8500882580998819614
+Equational.Internal.Model.Elem.mk.noConfusion
+Equational.Internal.Model.Elem.mk.sizeOf_spec	1922353979973081290
+Equational.Internal.Model.Elem.noConfusion
+Equational.Internal.Model.Elem.noConfusionType
+Equational.Internal.Model.Elem.normal	11781434108703559562
+Equational.Internal.Model.Elem.raw
+Equational.Internal.Model.Elem.rec
+Equational.Internal.Model.Elem.recOn
 Equational.Internal.Model.carrier
 Equational.Internal.Model.casesOn
 Equational.Internal.Model.ctorIdx
 Equational.Internal.Model.dec
+Equational.Internal.Model.instDecidableEq
+Equational.Internal.Model.instDecidableEqCarrier
 Equational.Internal.Model.mk
-Equational.Internal.Model.mk.inj	828189297149849523
-Equational.Internal.Model.mk.injEq	10377437774348301956
+Equational.Internal.Model.mk.inj	9670235228248298252
+Equational.Internal.Model.mk.injEq	11134603266496985609
 Equational.Internal.Model.mk.noConfusion
-Equational.Internal.Model.mk.sizeOf_spec	14284013010372198943
+Equational.Internal.Model.mk.sizeOf_spec	11606750434762656352
 Equational.Internal.Model.noConfusion
 Equational.Internal.Model.noConfusionType
+Equational.Internal.Model.normal
+Equational.Internal.Model.normal_add	9269810357845717955
+Equational.Internal.Model.normal_mul	3214642670261245495
+Equational.Internal.Model.normal_one	8686032281833775914
+Equational.Internal.Model.normal_zero	9729634347090033560
+Equational.Internal.Model.ofSig
+Equational.Internal.Model.ops
+Equational.Internal.Model.poly
 Equational.Internal.Model.rec
 Equational.Internal.Model.recOn
 Equational.Internal.Model.sig
@@ -1198,27 +1223,11 @@ Equational.Internal.Poly
 Equational.Internal.Poly.C
 Equational.Internal.Poly.X
 Equational.Internal.Poly.add
-Equational.Internal.Poly.casesOn
-Equational.Internal.Poly.ctorIdx
-Equational.Internal.Poly.eq	4725184043322096930
-Equational.Internal.Poly.instDecidableEq
-Equational.Internal.Poly.mk
-Equational.Internal.Poly.mk.inj	14857842958793583932
-Equational.Internal.Poly.mk.injEq	3901862738150148725
-Equational.Internal.Poly.mk.noConfusion
-Equational.Internal.Poly.mk.sizeOf_spec	14707937040700503924
 Equational.Internal.Poly.mul
-Equational.Internal.Poly.noConfusion
-Equational.Internal.Poly.noConfusionType
-Equational.Internal.Poly.raw
-Equational.Internal.Poly.rec
-Equational.Internal.Poly.recOn
-Equational.Internal.Poly.red	11002559974870584492
 Equational.Internal.Poly.scons
-Equational.Internal.Poly.sig
 Equational.Internal.Poly.zero
 Equational.Internal.Raw
-Equational.Internal.Raw.Red
+Equational.Internal.Raw.Normal
 Equational.Internal.Raw.add
 Equational.Internal.Raw.below
 Equational.Internal.Raw.brecOn
