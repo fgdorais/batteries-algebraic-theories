@@ -18,6 +18,9 @@ These are suggestions, not decisions.
 
 - Handle numerals such as `2` and powers such as `x ^ 2`, which are atoms now.
 - Speed up long sums, where `grind` is still well ahead.
+- Speed up commutative equations with many variables. These laws take over 20 seconds now, but
+  `grind` proves each in under a second: `det (A * B) = det A * det B` for 3 by 3 matrices, the same
+  without negation in commutative semirings, and Degen's identity for eight squares.
 
 ### Theorems
 
