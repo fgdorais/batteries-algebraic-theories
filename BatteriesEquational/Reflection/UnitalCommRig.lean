@@ -62,8 +62,13 @@ variable {α} (xs : List α)
   zero := Expr.zero
   one := Expr.one
 
+/-- The free unital commutative rig is a unital commutative rig. So if the two sides of an equation
+have different normal forms, then the equation fails here, and it is not a law of unital commutative
+rigs. This is why `reflect` is complete. -/
 public instance : UnitalCommRig (sig xs) := Internal.MPoly.instUnitalCommRig Nat.sig xs
 
+/-- The free unital commutative rig is cancellative, so `reflect` is complete for cancellative
+unital commutative rigs too. -/
 public instance : CancelUnitalCommRig (sig xs) :=
   have : OpRightCancel Nat.sig.add := ⟨fun _ _ _ => Nat.add_right_cancel⟩
   have : OpRightCancel (sig xs).add := Internal.MPoly.instCancel Nat.sig xs
@@ -269,6 +274,9 @@ public instance instMul (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y 
 
 end Reflect
 
+/-- If `a` and `b` have the same normal form over the atoms `xs`, then they are equal in the unital
+commutative rig `s`. For example, `UnitalCommRig.reflect s [x, y] rfl` proves an equation with the
+atoms `x` and `y`. The tactic `eq_rig +unit +comm s` finds the atoms by itself. -/
 @[reflect lazy, nolint unusedArguments] public theorem reflect {α} (s : UnitalRigSig α)
     [UnitalCommRig s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] :
     Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by

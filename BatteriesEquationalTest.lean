@@ -2,6 +2,7 @@ module
 
 import BatteriesEquationalTest.Implications
 import BatteriesEquationalTest.Morphisms
+import BatteriesEquationalTest.Readme
 import BatteriesEquationalTest.Reflection.Blame
 import BatteriesEquationalTest.Reflection.CommGroup
 import BatteriesEquationalTest.Reflection.CommMonoid

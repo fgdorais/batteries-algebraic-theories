@@ -122,6 +122,8 @@ public protected theorem op_assoc : ∀ (x y z : Expr xs), op (op x y) z = op x 
 | ofSemigroup _, ofSemigroup _, id => rfl
 | ofSemigroup x, ofSemigroup y, ofSemigroup z => by simp only [op, Semigroup.Expr.op_assoc xs x y z]
 
+/-- The free monoid is a monoid. So if the two sides of an equation have different normal forms,
+then the equation fails here, and it is not a law of monoids. This is why `reflect` is complete. -/
 public instance : Monoid (Expr.sig xs) where
   op_assoc := Expr.op_assoc xs
   op_right_id (x) := match x with
@@ -153,6 +155,7 @@ public protected theorem op_right_cancel {xs : List α} :
 | ofSemigroup a, ofSemigroup _, ofSemigroup _, h => by
   injection h with h; rw [Semigroup.Expr.op_right_cancel a h]
 
+/-- The free monoid is cancellative, so `reflect` is complete for cancellative monoids too. -/
 public instance : CancelMonoid (Expr.sig xs) where
   op_left_cancel := Expr.op_left_cancel
   op_right_cancel := Expr.op_right_cancel
@@ -273,6 +276,9 @@ public instance instOp (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y x
 
 end Reflect
 
+/-- If `a` and `b` have the same normal form over the atoms `xs`, then they are equal in the monoid
+`s`. For example, `Monoid.reflect s [x, y] rfl` proves an equation with the atoms `x` and `y`. The
+tactic `eq_monoid s` finds the atoms by itself. -/
 @[reflect, nolint unusedArguments] public theorem reflect {α} (s : MonoidSig α) [Monoid s]
     (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] :
     Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by

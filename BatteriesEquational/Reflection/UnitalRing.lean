@@ -84,6 +84,9 @@ variable {α} (xs : List α)
   zero := Expr.zero
   one := Expr.one
 
+/-- The free unital ring is a unital ring. So if the two sides of an equation have different normal
+forms, then the equation fails here, and it is not a law of unital rings. This is why `reflect` is
+complete. -/
 public instance : UnitalRing (sig xs) :=
   have : UnitalRig (sig xs).toUnitalRigSig := Internal.NCPoly.instUnitalRig
   { toSemiring := inferInstanceAs (Semiring (sig xs).toUnitalRigSig.toSemiringSig)
@@ -323,6 +326,9 @@ public instance instMul (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y 
 
 end Reflect
 
+/-- If `a` and `b` have the same normal form over the atoms `xs`, then they are equal in the unital
+ring `s`. For example, `UnitalRing.reflect s [x, y] rfl` proves an equation with the atoms `x` and
+`y`. The tactic `eq_ring +unit s` finds the atoms by itself. -/
 @[reflect lazy, nolint unusedArguments] public theorem reflect {α} (s : UnitalRingSig α)
     [UnitalRing s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] :
     Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by

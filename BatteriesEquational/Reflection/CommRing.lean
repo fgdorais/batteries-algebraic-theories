@@ -82,6 +82,9 @@ variable {α} (xs : List α)
   zero := Expr.zero
   neg := Expr.neg
 
+/-- The free commutative ring is a commutative ring. So if the two sides of an equation have
+different normal forms, then the equation fails here, and it is not a law of commutative rings. This
+is why `reflect` is complete. -/
 public instance : CommRing (sig xs) where
   add_assoc _ _ _ := Expr.eq (op_assoc (UnitalCommRing.Expr.sig xs).toUnitalRigSig.add ..)
   add_comm _ _ := Expr.eq (op_comm (UnitalCommRing.Expr.sig xs).toUnitalRigSig.add ..)
@@ -377,6 +380,9 @@ public instance instMul (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y 
 
 end Reflect
 
+/-- If `a` and `b` have the same normal form over the atoms `xs`, then they are equal in the
+commutative ring `s`. For example, `CommRing.reflect s [x, y] rfl` proves an equation with the atoms
+`x` and `y`. The tactic `eq_ring +comm s` finds the atoms by itself. -/
 @[reflect lazy, nolint unusedArguments] public theorem reflect {α} (s : RingSig α) [CommRing s]
     (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] :
     Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
