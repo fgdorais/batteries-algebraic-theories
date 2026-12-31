@@ -12,16 +12,17 @@ public import BatteriesEquational.Theories.Rig
 namespace Equational
 variable {α} (s : RingSig α)
 
-local infixr:70 " ⋆ " => s.mul
-local infixr:65 " ⊹ " => s.add
-local prefix:100 "∼" => s.neg
-local notation "𝟘" => s.zero
+local macro_rules
+  | `($x + $y) => `(s.add $x $y)
+  | `($x * $y) => `(s.mul $x $y)
+  | `(-$x) => `(s.neg $x)
+  | `(0) => `(s.zero)
 
 /-- Rings: rigs with negation. One is not required. It follows that zero is absorbing for
 multiplication. -/
 public class Ring : Prop extends Semiring (no_index s.toSemiringSig) where
-  protected add_right_id (x) : x ⊹ 𝟘 = x
-  protected add_right_inv (x) : x ⊹ ∼x = 𝟘
+  protected add_right_id (x) : x + 0 = x
+  protected add_right_inv (x) : x + -x = 0
 
 /-- Derive `Ring s` from instances of its axioms. -/
 public protected abbrev Ring.infer [OpAssoc s.add] [OpComm s.add] [OpRightInv s.add s.neg s.zero]
@@ -50,8 +51,8 @@ end Ring
 
 /-- Commutative rings: rings where multiplication is commutative. -/
 public class CommRing : Prop extends CommSemiring (no_index s.toSemiringSig) where
-  protected add_right_id (x) : x ⊹ 𝟘 = x
-  protected add_right_inv (x) : x ⊹ ∼x = 𝟘
+  protected add_right_id (x) : x + 0 = x
+  protected add_right_inv (x) : x + -x = 0
 
 /-- Derive `CommRing s` from instances of its axioms. -/
 public protected abbrev CommRing.infer [OpAssoc s.add] [OpComm s.add]

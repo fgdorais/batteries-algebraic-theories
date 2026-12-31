@@ -12,11 +12,12 @@ open Equational
 section Group
 variable {α : Type _} (s : GroupSig α) [Group s] (a b c d : α)
 
-local infixr:70 " ⋆ " => s.op
-local postfix:max "⁻¹" => s.inv
-local notation "e" => s.id
+local macro_rules
+  | `($x * $y) => `(s.op $x $y)
+  | `($x⁻¹) => `(s.inv $x)
+  | `(1) => `(s.id)
 
-example : (a ⋆ b)⁻¹ ⋆ (c ⋆ d⁻¹) = e ⋆ b⁻¹ ⋆ ((a⁻¹ ⋆ e ⋆ c) ⋆ d⁻¹) :=
+example : (a * b)⁻¹ * (c * d⁻¹) = 1 * b⁻¹ * ((a⁻¹ * 1 * c) * d⁻¹) :=
   Group.reflect s [a,b,c,d] rfl
 
 end Group

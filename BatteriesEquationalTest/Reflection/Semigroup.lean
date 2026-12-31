@@ -12,9 +12,10 @@ open Equational
 section Semigroup
 variable {α : Type _} (s : SemigroupSig α) [Semigroup s] (a b c d : α)
 
-local infix:70 " ⋆ " => s.op
+local macro_rules
+  | `($x * $y) => `(s.op $x $y)
 
-example : (a ⋆ b) ⋆ (c ⋆ d) = a ⋆ ((b ⋆ c) ⋆ d) :=
+example : (a * b) * (c * d) = a * ((b * c) * d) :=
   Semigroup.reflect s [a,b,c,d] rfl
 
 end Semigroup

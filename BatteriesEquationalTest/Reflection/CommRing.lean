@@ -13,24 +13,25 @@ open Equational
 section CommRing
 variable {α : Type _} (s : RingSig α) [CommRing s] (a b c d : α)
 
-local infixr:65 " ⊹ " => s.add
-local infixr:70 " ⋆ " => s.mul
-local prefix:max "∼" => s.neg
-local notation "𝟘" => s.zero
+local macro_rules
+  | `($x + $y) => `(s.add $x $y)
+  | `($x * $y) => `(s.mul $x $y)
+  | `(-$x) => `(s.neg $x)
+  | `(0) => `(s.zero)
 
-example : (a ⊹ b) ⋆ (a ⊹ ∼b) = a ⋆ a ⊹ ∼(b ⋆ b) :=
+example : (a + b) * (a + -b) = a * a + -(b * b) :=
   CommRing.reflect s [a,b] rfl
 
-example : a ⋆ 𝟘 ⊹ b = b := by reflect s
+example : a * 0 + b = b := by reflect s
 
-example : ∼a ⋆ ∼b = a ⋆ b := by reflect s
+example : -a * -b = a * b := by reflect s
 
 example :
-    (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) =
-      ((d ⊹ b ⊹ c ⊹ a) ⋆ (a ⊹ d ⊹ c ⊹ b)) ⋆ (a ⊹ b ⊹ c ⊹ d) := by
+    (a + b + c + d) * (a + b + c + d) * (a + b + c + d) =
+      ((d + b + c + a) * (a + d + c + b)) * (a + b + c + d) := by
   reflect s
 
-example : (a ⊹ b) ⋆ (c ⊹ d) = (a ⋆ c ⊹ b ⋆ d) ⊹ (b ⋆ c ⊹ a ⋆ d) := by eq_ring +comm s
+example : (a + b) * (c + d) = (a * c + b * d) + (b * c + a * d) := by eq_ring +comm s
 
 /--
 error: `reflect` can't prove
@@ -39,7 +40,7 @@ it is not a law of CommRing for the atoms
   [a]
 -/
 #guard_msgs in
-example : a ⊹ a = a := by reflect s
+example : a + a = a := by reflect s
 
 end CommRing
 

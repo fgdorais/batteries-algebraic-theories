@@ -13,18 +13,19 @@ open Equational
 section CommSemiring
 variable {α : Type _} (s : SemiringSig α) [CommSemiring s] (a b c d : α)
 
-local infixr:65 " ⊹ " => s.add
-local infixr:70 " ⋆ " => s.mul
+local macro_rules
+  | `($x + $y) => `(s.add $x $y)
+  | `($x * $y) => `(s.mul $x $y)
 
-example : (a ⊹ b) ⋆ (a ⊹ b) = a ⋆ a ⊹ (a ⋆ b ⊹ a ⋆ b) ⊹ b ⋆ b :=
+example : (a + b) * (a + b) = a * a + (a * b + a * b) + b * b :=
   CommSemiring.reflect s [a,b] rfl
 
 example :
-    (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) =
-      ((d ⊹ b ⊹ c ⊹ a) ⋆ (a ⊹ d ⊹ c ⊹ b)) ⋆ (a ⊹ b ⊹ c ⊹ d) := by
+    (a + b + c + d) * (a + b + c + d) * (a + b + c + d) =
+      ((d + b + c + a) * (a + d + c + b)) * (a + b + c + d) := by
   reflect s
 
-example : (a ⊹ b) ⋆ (c ⊹ d) = (a ⋆ c ⊹ b ⋆ d) ⊹ (b ⋆ c ⊹ a ⋆ d) := by eq_semiring +comm s
+example : (a + b) * (c + d) = (a * c + b * d) + (b * c + a * d) := by eq_semiring +comm s
 
 /--
 error: `reflect` can't prove
@@ -33,7 +34,7 @@ it is not a law of CommSemiring for the atoms
   [a]
 -/
 #guard_msgs in
-example : a ⊹ a = a := by reflect s
+example : a + a = a := by reflect s
 
 end CommSemiring
 
