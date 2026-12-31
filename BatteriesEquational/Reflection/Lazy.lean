@@ -122,8 +122,8 @@ meta partial def norm (comm : Bool) (ops : Array Op) : Tree → StateM State (Po
 public meta inductive Outcome where
 /-- The two sides are equal if these coarse atoms are broken up. -/
 | law (opened : Std.HashSet Nat)
-/-- The equation is not a law. -/
-| notLaw
+/-- The equation is not a law. The difference of the two sides, with everything broken up. -/
+| notLaw (difference : Poly)
 /-- The polynomials became too long. -/
 | tooLong
 
@@ -141,7 +141,7 @@ meta partial def refine (comm : Bool) (coarse : Array Coarse) (d : Poly)
   -- a coarse atom only contains earlier ones, so this one is not contained in another
   let last := d.foldl (init := 0) fun k m _ =>
     m.foldl (init := k) fun k i => if i % 2 == 1 then max k i else k
-  if last == 0 then return .notLaw
+  if last == 0 then return .notLaw d
   let p := coarse[last/2]!.poly
   let mut d' : Poly := {}
   for (m, c) in d do
