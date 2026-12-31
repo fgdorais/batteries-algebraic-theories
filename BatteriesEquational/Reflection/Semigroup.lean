@@ -251,7 +251,7 @@ public meta section
 
 /-- `semigroup s` proves an equation that holds in all semigroups, where `s` is the signature.
 It is `reflect s using Semigroup`, and it is available after `open Semigroup`. -/
-scoped macro "semigroup " s:term : tactic => `(tactic| reflect $s:term using Semigroup)
+scoped macro "semigroup " s:term : tactic => `(tactic| reflect $s using Semigroup)
 
 end
 

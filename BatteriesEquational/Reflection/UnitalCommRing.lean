@@ -296,7 +296,7 @@ public meta section
 
 /-- `unital_comm_ring s` proves an equation that holds in all unital commutative rings, where `s` is the signature.
 It is `reflect s using UnitalCommRing`, and it is available after `open UnitalCommRing`. -/
-scoped macro "unital_comm_ring" opts:reflectOption* ppSpace s:term : tactic => `(tactic| reflect $[$opts:reflectOption]* $s:term using UnitalCommRing)
+scoped macro "unital_comm_ring" opts:reflectOption* ppSpace s:term : tactic => `(tactic| reflect $[$opts:reflectOption]* $s using UnitalCommRing)
 
 end
 

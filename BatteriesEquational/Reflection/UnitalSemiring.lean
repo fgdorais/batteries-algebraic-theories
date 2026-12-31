@@ -333,7 +333,7 @@ public meta section
 
 /-- `unital_semiring s` proves an equation that holds in all unital semirings, where `s` is the signature.
 It is `reflect s using UnitalSemiring`, and it is available after `open UnitalSemiring`. -/
-scoped macro "unital_semiring" opts:reflectOption* ppSpace s:term : tactic => `(tactic| reflect $[$opts:reflectOption]* $s:term using UnitalSemiring)
+scoped macro "unital_semiring" opts:reflectOption* ppSpace s:term : tactic => `(tactic| reflect $[$opts:reflectOption]* $s using UnitalSemiring)
 
 end
 

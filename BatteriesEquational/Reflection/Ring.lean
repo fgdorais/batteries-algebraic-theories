@@ -360,7 +360,7 @@ public meta section
 
 /-- `ring s` proves an equation that holds in all rings, where `s` is the signature.
 It is `reflect s using Ring`, and it is available after `open Ring`. -/
-scoped macro "ring" opts:reflectOption* ppSpace s:term : tactic => `(tactic| reflect $[$opts:reflectOption]* $s:term using Ring)
+scoped macro "ring" opts:reflectOption* ppSpace s:term : tactic => `(tactic| reflect $[$opts:reflectOption]* $s using Ring)
 
 end
 

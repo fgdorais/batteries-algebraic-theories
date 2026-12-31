@@ -256,7 +256,7 @@ public meta section
 
 /-- `unital_comm_rig s` proves an equation that holds in all unital commutative rigs, where `s` is the signature.
 It is `reflect s using UnitalCommRig`, and it is available after `open UnitalCommRig`. -/
-scoped macro "unital_comm_rig" opts:reflectOption* ppSpace s:term : tactic => `(tactic| reflect $[$opts:reflectOption]* $s:term using UnitalCommRig)
+scoped macro "unital_comm_rig" opts:reflectOption* ppSpace s:term : tactic => `(tactic| reflect $[$opts:reflectOption]* $s using UnitalCommRig)
 
 end
 

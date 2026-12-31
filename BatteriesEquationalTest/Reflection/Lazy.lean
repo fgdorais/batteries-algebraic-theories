@@ -143,6 +143,14 @@ example (s : RingSig α) [Ring s] : s.mul (s.add a b) c = s.mul (s.add b a) c :=
 open UnitalCommRing in
 example (s : UnitalRingSig α) [UnitalCommRing s] : s.mul (s.add a b) c = s.mul c (s.add b a) := by unital_comm_ring -lazy s
 
+/-! In a macro, `$s` alone is the signature. -/
+
+local macro "my_ring" opts:reflectOption* ppSpace s:term : tactic => `(tactic| first | reflect $s | reflect $[$opts:reflectOption]* $s using Ring)
+
+example (s : RingSig α) [CommRing s] : s.mul (s.add a b) c = s.mul c (s.add b a) := by my_ring s
+example (s : RingSig α) [Ring s] : s.mul (s.add a b) c = s.mul (s.add b a) c := by my_ring -lazy s
+example (s : Unit → RingSig α) [CommRing (s ())] : (s ()).mul a c = (s ()).mul c a := by my_ring (s ())
+
 /-! The theory decides if multiplication commutes, not the signature. -/
 
 /--

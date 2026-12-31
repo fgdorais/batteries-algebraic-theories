@@ -8,6 +8,7 @@ public meta import BatteriesEquational.Reflection.Attr
 public meta import BatteriesEquational.Reflection.Lazy
 public meta import Lean.Elab.Tactic.Basic
 public meta import Lean.Elab.Tactic.ElabTerm
+public meta import Lean.Parser.Extra
 
 /-! The `reflect` tactic. It knows no theories: they are registered with `@[reflect]`, and their
 operations are read from the instances of their `Reflect` class. The tactic uses the same instances
@@ -326,8 +327,9 @@ public meta section
 
 namespace Equational
 
-/-- An option of `reflect`: `+lazy` or `-lazy`. -/
-syntax reflectOption := (Lean.Parser.Tactic.posConfigItem <|> Lean.Parser.Tactic.negConfigItem)
+/-- An option of `reflect`: `+lazy` or `-lazy`. In a macro, `$s` alone is not an option but a term. -/
+def reflectOption := leading_parser (withAnonymousAntiquot := false)
+  Parser.ppSpace >> (Parser.symbol "+" <|> Parser.symbol "-") >> Parser.checkNoWsBefore >> Parser.ident
 
 /-- `reflect s` proves an equation that follows from the laws of the signature `s`. It works for every
 theory with a theorem marked `@[reflect]`, and it uses the strongest ones that `s` is known to satisfy.
@@ -352,15 +354,12 @@ scoped syntax (name := reflectTac) "reflect" reflectOption* ppSpace term (" usin
 /-- Read the options of `reflect`. -/
 def Reflection.elabOptions (opts : Array (TSyntax ``reflectOption)) : TacticM (Option Bool) :=
   opts.foldlM (init := none) fun _ opt => do
-    let (value, x) ← match opt with
-      | `(reflectOption| +$x:ident) => pure (true, x)
-      | `(reflectOption| -$x:ident) => pure (false, x)
-      | _ => throwUnsupportedSyntax
+    let x := opt.raw[1]
     unless x.getId == `lazy do throwErrorAt x "`reflect` has only the option `lazy`"
-    return some value
+    return some (opt.raw[0].getAtomVal == "+")
 
 elab_rules : tactic
-| `(tactic| reflect $[$opts:reflectOption]* $s:term $[using $thy]?) => withMainContext do
+| `(tactic| reflect $[$opts:reflectOption]* $s $[using $thy]?) => withMainContext do
   let lazy? ← Reflection.elabOptions opts
   let goal ← getMainGoal
   let s ← instantiateMVars (← Tactic.elabTerm s none)

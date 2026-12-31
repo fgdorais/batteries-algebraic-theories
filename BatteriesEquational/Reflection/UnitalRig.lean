@@ -257,7 +257,7 @@ public meta section
 
 /-- `unital_rig s` proves an equation that holds in all unital rigs, where `s` is the signature.
 It is `reflect s using UnitalRig`, and it is available after `open UnitalRig`. -/
-scoped macro "unital_rig" opts:reflectOption* ppSpace s:term : tactic => `(tactic| reflect $[$opts:reflectOption]* $s:term using UnitalRig)
+scoped macro "unital_rig" opts:reflectOption* ppSpace s:term : tactic => `(tactic| reflect $[$opts:reflectOption]* $s using UnitalRig)
 
 end
 

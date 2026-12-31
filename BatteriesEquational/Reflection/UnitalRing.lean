@@ -298,7 +298,7 @@ public meta section
 
 /-- `unital_ring s` proves an equation that holds in all unital rings, where `s` is the signature.
 It is `reflect s using UnitalRing`, and it is available after `open UnitalRing`. -/
-scoped macro "unital_ring" opts:reflectOption* ppSpace s:term : tactic => `(tactic| reflect $[$opts:reflectOption]* $s:term using UnitalRing)
+scoped macro "unital_ring" opts:reflectOption* ppSpace s:term : tactic => `(tactic| reflect $[$opts:reflectOption]* $s using UnitalRing)
 
 end
 
