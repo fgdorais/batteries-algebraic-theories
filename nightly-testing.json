@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/batteries-equational",
  "branch": "nightly-testing",
- "sha": "2c63c29d7db9d774b847ab2e1db70c84fdb1ed43",
- "run": "https://github.com/fgdorais/batteries-equational/actions/runs/53054564174",
- "time": "2026-12-31T23:22:18+00:00",
+ "sha": "d3332b85ca0198e86d9d202e914ffcc468f44b22",
+ "run": "https://github.com/fgdorais/batteries-equational/actions/runs/53057386140",
+ "time": "2026-12-31T23:47:01+00:00",
  "toolchain": "leanprover/lean4:nightly-2026-12-29",
  "packages": [
   {
@@ -90,6 +90,7 @@
   "BatteriesEquationalTest.Reflection.Semigroup",
   "BatteriesEquationalTest.Reflection.Semiring",
   "BatteriesEquationalTest.Reflection.Tactic",
+  "BatteriesEquationalTest.Reflection.Tough",
   "BatteriesEquationalTest.Reflection.UnitalCommRig",
   "BatteriesEquationalTest.Reflection.UnitalCommRing",
   "BatteriesEquationalTest.Reflection.UnitalCommSemiring",
