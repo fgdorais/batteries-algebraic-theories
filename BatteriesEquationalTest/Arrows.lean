@@ -112,14 +112,16 @@ example [Group s] :
 /-- error: failed to synthesize instance of type class
   Group ((s.toGroupoidSig.toGroupSig ()).toGroupoidSig.toGroupSig ())
 
-Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command. -/
+Hint: Type class instance resolution failures can be inspected with the
+`set_option trace.Meta.synthInstance true` command. -/
 #guard_msgs in
 example : Group ((s.toGroupoidSig.toGroupSig ()).toGroupoidSig.toGroupSig ()) := inferInstance
 
 /-- error: failed to synthesize instance of type class
   OpAssoc s.op
 
-Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command. -/
+Hint: Type class instance resolution failures can be inspected with the
+`set_option trace.Meta.synthInstance true` command. -/
 #guard_msgs in
 example : OpAssoc s.op := inferInstance
 

@@ -46,14 +46,14 @@ instance : CommMonoid maxSig where
 example (x y z : Nat) : max (max x y) (max z 0) = max z (max y x) := by
   eq_monoid maxSig
 
-section
+section Notation
 variable {α : Type _} (s : MonoidSig α) [CommMonoid s]
 local infixl:70 " ⋆ " => s.op
 
 example (x y z : α) : (x ⋆ y) ⋆ (z ⋆ s.id) = z ⋆ (y ⋆ x) := by
   eq_monoid s
 
-end
+end Notation
 
 def maxPlus : UnitalSemiringSig Nat where
   add := max
