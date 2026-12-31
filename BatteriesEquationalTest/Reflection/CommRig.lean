@@ -15,20 +15,20 @@ variable {α : Type _} (s : RigSig α) [CommRig s] (a b c d : α)
 
 local macro_rules
   | `($x + $y) => `(s.add $x $y)
-  | `($x * $y) => `(s.mul $x $y)
+  | `($x • $y) => `(s.mul $x $y)
   | `(0) => `(s.zero)
 
-example : (a + b) * (a + b) = a * a + (a * b + a * b) + b * b :=
+example : (a + b) • (a + b) = a • a + (a • b + a • b) + b • b :=
   CommRig.reflect s [a,b] rfl
 
-example : a * 0 + b = b := by reflect s
+example : a • 0 + b = b := by reflect s
 
 example :
-    (a + b + c + d) * (a + b + c + d) * (a + b + c + d) =
-      ((d + b + c + a) * (a + d + c + b)) * (a + b + c + d) := by
+    (a + b + c + d) • (a + b + c + d) • (a + b + c + d) =
+      ((d + b + c + a) • (a + d + c + b)) • (a + b + c + d) := by
   reflect s
 
-example : (a + b) * (c + d) = (a * c + b * d) + (b * c + a * d) := by eq_rig +comm s
+example : (a + b) • (c + d) = (a • c + b • d) + (b • c + a • d) := by eq_rig +comm s
 
 /--
 error: `reflect` can't prove

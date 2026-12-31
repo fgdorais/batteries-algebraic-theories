@@ -15,15 +15,15 @@ variable {α} (s : RigSig α)
 
 local macro_rules
   | `($x + $y) => `(s.add $x $y)
-  | `($x * $y) => `(s.mul $x $y)
+  | `($x • $y) => `(s.mul $x $y)
   | `(0) => `(s.zero)
 
 /-- Rigs: semirings with a zero element, which is an identity for addition and absorbing for
 multiplication. One is not required. -/
 public class Rig : Prop extends Semiring (no_index s.toSemiringSig) where
   protected add_right_id (x) : x + 0 = x
-  protected mul_left_zero (x) : 0 * x = 0
-  protected mul_right_zero (x) : x * 0 = 0
+  protected mul_left_zero (x) : 0 • x = 0
+  protected mul_right_zero (x) : x • 0 = 0
 
 /-- Derive `Rig s` from instances of its axioms. -/
 public protected abbrev Rig.infer [OpAssoc s.add] [OpComm s.add] [OpRightId s.add s.zero]
@@ -52,7 +52,7 @@ end Rig
 /-- Commutative rigs: rigs where multiplication is commutative. -/
 public class CommRig : Prop extends CommSemiring (no_index s.toSemiringSig) where
   protected add_right_id (x) : x + 0 = x
-  protected mul_right_zero (x) : x * 0 = 0
+  protected mul_right_zero (x) : x • 0 = 0
 
 /-- Derive `CommRig s` from instances of its axioms. -/
 public protected abbrev CommRig.infer [OpAssoc s.add] [OpComm s.add] [OpRightId s.add s.zero]
@@ -72,9 +72,9 @@ variable {s} [self : CommRig s]
 local instance : OpRightId (no_index s.add) (no_index s.zero) := ⟨CommRig.add_right_id⟩
 local instance : OpRightNil (no_index s.mul) (no_index s.zero) := ⟨CommRig.mul_right_zero⟩
 
-public protected theorem mul_left_zero (x) : 0 * x = 0 := calc
-  _ = x * 0 := by rw [op_comm (.*.) x 0]
-  _ = 0 := by rw [op_right_nil (.*.) x]
+public protected theorem mul_left_zero (x) : 0 • x = 0 := calc
+  _ = x • 0 := by rw [op_comm (.•.) x 0]
+  _ = 0 := by rw [op_right_nil (.•.) x]
 local instance : OpLeftNil (no_index s.mul) (no_index s.zero) := ⟨CommRig.mul_left_zero⟩
 
 public instance toRig : Rig s := Rig.infer s
@@ -108,18 +108,18 @@ local instance : OpRightCancel (no_index s.add) := ⟨CancelRig.add_right_cancel
 public instance toAddCancelCommMonoid : CancelCommMonoid (no_index s.toAddMonoidSig) :=
   CancelCommMonoid.infer _
 
-public protected theorem mul_left_zero (x) : 0 * x = 0 :=
-  op_right_cancel (.+.) (0 * x) <| calc
-  _ = (0 + 0) * x := by rw [op_right_distrib (.*.) 0 0 x]
-  _ = 0 * x := by rw [op_right_id (.+.) 0]
-  _ = 0 + 0 * x := by rw [op_left_id (.+.)]
+public protected theorem mul_left_zero (x) : 0 • x = 0 :=
+  op_right_cancel (.+.) (0 • x) <| calc
+  _ = (0 + 0) • x := by rw [op_right_distrib (.•.) 0 0 x]
+  _ = 0 • x := by rw [op_right_id (.+.) 0]
+  _ = 0 + 0 • x := by rw [op_left_id (.+.)]
 local instance : OpLeftNil (no_index s.mul) (no_index s.zero) := ⟨CancelRig.mul_left_zero⟩
 
-public protected theorem mul_right_zero (x) : x * 0 = 0 :=
-  op_right_cancel (.+.) (x * 0) <| calc
-  _ = x * (0 + 0) := by rw [op_left_distrib (.*.) x 0 0]
-  _ = x * 0 := by rw [op_right_id (.+.) 0]
-  _ = 0 + x * 0 := by rw [op_left_id (.+.)]
+public protected theorem mul_right_zero (x) : x • 0 = 0 :=
+  op_right_cancel (.+.) (x • 0) <| calc
+  _ = x • (0 + 0) := by rw [op_left_distrib (.•.) x 0 0]
+  _ = x • 0 := by rw [op_right_id (.+.) 0]
+  _ = 0 + x • 0 := by rw [op_left_id (.+.)]
 local instance : OpRightNil (no_index s.mul) (no_index s.zero) := ⟨CancelRig.mul_right_zero⟩
 
 public instance toRig : Rig s := Rig.infer s

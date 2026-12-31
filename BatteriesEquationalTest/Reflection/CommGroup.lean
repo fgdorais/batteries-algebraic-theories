@@ -13,11 +13,11 @@ section CommGroup
 variable {α : Type _} (s : GroupSig α) [CommGroup s]
 
 local macro_rules
-  | `($x * $y) => `(s.op $x $y)
+  | `($x • $y) => `(s.op $x $y)
   | `($x⁻¹) => `(s.inv $x)
   | `(1) => `(s.id)
 
-example (a b c d : α) : (a * b)⁻¹ * (c * d⁻¹) = 1 * ((c * a⁻¹ * 1) * b⁻¹ * d⁻¹) :=
+example (a b c d : α) : (a • b)⁻¹ • (c • d⁻¹) = 1 • ((c • a⁻¹ • 1) • b⁻¹ • d⁻¹) :=
   CommGroup.reflect s [a,b,c,d] rfl
 
 end CommGroup

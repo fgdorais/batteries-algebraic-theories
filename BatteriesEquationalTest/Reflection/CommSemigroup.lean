@@ -13,9 +13,9 @@ section CommSemigroup
 variable {α : Type _} (s : SemigroupSig α) [CommSemigroup s] (a b c d : α)
 
 local macro_rules
-  | `($x * $y) => `(s.op $x $y)
+  | `($x • $y) => `(s.op $x $y)
 
-example : ((a * b) * (c * d)) * a = (a * a) * ((b * c) * d) :=
+example : ((a • b) • (c • d)) • a = (a • a) • ((b • c) • d) :=
   CommSemigroup.reflect s [a,b,c,d] rfl
 
 end CommSemigroup

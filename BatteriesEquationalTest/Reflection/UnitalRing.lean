@@ -15,30 +15,30 @@ section UnitalRing
 variable {α : Type _} (s : UnitalRingSig α) [UnitalRing s] (a b c d : α)
 
 -- This is before the numerals change their meaning, since the command uses numerals itself.
-local notation "⟦" x ", " y "⟧" => x * y + -(y * x)
+local notation "⟦" x ", " y "⟧" => x • y + -(y • x)
 
 local macro_rules
   | `($x + $y) => `(s.add $x $y)
-  | `($x * $y) => `(s.mul $x $y)
+  | `($x • $y) => `(s.mul $x $y)
   | `(-$x) => `(s.neg $x)
   | `(0) => `(s.zero)
   | `(1) => `(s.one)
 
-example : (a + b) * (a + -b) = a * a + (b * a + -(a * b)) + -(b * b) :=
+example : (a + b) • (a + -b) = a • a + (b • a + -(a • b)) + -(b • b) :=
   UnitalRing.reflect s [a,b] rfl
 
-example : (a + 1) * (a + 1) = a * a + (1 + 1) * a + 1 := by reflect s
+example : (a + 1) • (a + 1) = a • a + (1 + 1) • a + 1 := by reflect s
 
-example : a * 0 + b = b := by reflect s
+example : a • 0 + b = b := by reflect s
 
-example : -a = -1 * a := by reflect s
+example : -a = -1 • a := by reflect s
 
 example :
-    (a + b + c + d) * (a + b + c + d) * (a + b + c + d) =
-      ((d + b + c + a) * (a + d + c + b)) * (a + b + c + d) := by
+    (a + b + c + d) • (a + b + c + d) • (a + b + c + d) =
+      ((d + b + c + a) • (a + d + c + b)) • (a + b + c + d) := by
   reflect s
 
-example : (a + b) * (c + d) = (a * c + b * d) + (b * c + a * d) := by eq_ring +unit s
+example : (a + b) • (c + d) = (a • c + b • d) + (b • c + a • d) := by eq_ring +unit s
 
 /--
 error: `reflect` can't prove
@@ -53,7 +53,7 @@ example : a + a = a := by reflect s
 example : ⟦a, ⟦b, c⟧⟧ + ⟦b, ⟦c, a⟧⟧ + ⟦c, ⟦a, b⟧⟧ = 0 := by reflect s
 
 /-- The commutator with `a` is a derivation. -/
-example : ⟦a, b * c⟧ = ⟦a, b⟧ * c + b * ⟦a, c⟧ := by reflect s
+example : ⟦a, b • c⟧ = ⟦a, b⟧ • c + b • ⟦a, c⟧ := by reflect s
 
 /--
 error: `reflect` can't prove
@@ -62,7 +62,7 @@ it is not a law of UnitalRing for the atoms
   [a, b]
 -/
 #guard_msgs in
-example : a * b = b * a := by reflect s
+example : a • b = b • a := by reflect s
 
 /-- In a commutative ring, the same equation is a law. -/
 example {β : Type _} (t : UnitalRingSig β) [UnitalCommRing t] (x y : β) :

@@ -13,11 +13,11 @@ section Group
 variable {α : Type _} (s : GroupSig α) [Group s] (a b c d : α)
 
 local macro_rules
-  | `($x * $y) => `(s.op $x $y)
+  | `($x • $y) => `(s.op $x $y)
   | `($x⁻¹) => `(s.inv $x)
   | `(1) => `(s.id)
 
-example : (a * b)⁻¹ * (c * d⁻¹) = 1 * b⁻¹ * ((a⁻¹ * 1 * c) * d⁻¹) :=
+example : (a • b)⁻¹ • (c • d⁻¹) = 1 • b⁻¹ • ((a⁻¹ • 1 • c) • d⁻¹) :=
   Group.reflect s [a,b,c,d] rfl
 
 end Group

@@ -14,7 +14,7 @@ variable {α} (s : RingSig α)
 
 local macro_rules
   | `($x + $y) => `(s.add $x $y)
-  | `($x * $y) => `(s.mul $x $y)
+  | `($x • $y) => `(s.mul $x $y)
   | `(-$x) => `(s.neg $x)
   | `(0) => `(s.zero)
 

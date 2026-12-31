@@ -48,18 +48,18 @@ abbrev Y : NCPoly Nat.sig [0,1] := .var (.tail .head)
 
 local macro_rules
   | `($x + $y) => `(sig.add $x $y)
-  | `($x * $y) => `(sig.mul $x $y)
+  | `($x • $y) => `(sig.mul $x $y)
   | `(1) => `(sig.one)
 
-example : (X + Y) * (X + Y) = X * X + X * Y + Y * X + Y * Y := by decide +kernel
+example : (X + Y) • (X + Y) = X • X + X • Y + Y • X + Y • Y := by decide +kernel
 
 /-- The variables do not commute. -/
-example : ¬ X * Y = Y * X := by decide +kernel
+example : ¬ X • Y = Y • X := by decide +kernel
 
 /-- Constants commute with the variables. -/
-example : NCPoly.const 2 * X = X * NCPoly.const 2 := by decide +kernel
+example : NCPoly.const 2 • X = X • NCPoly.const 2 := by decide +kernel
 
 /-- The derivative keeps the words that end in the variable, and removes it there. -/
-example : NCPoly.deriv .head (Y * X + X + X * Y) = Y + 1 := by decide +kernel
+example : NCPoly.deriv .head (Y • X + X + X • Y) = Y + 1 := by decide +kernel
 
 end Examples

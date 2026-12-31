@@ -85,100 +85,100 @@ variable {α} (op : α → α → α) (op' : outParam (α → α → α)) (inv :
 
 local macro_rules
   | `($x + $y) => `(op' $x $y)
-  | `($x * $y) => `(op $x $y)
+  | `($x • $y) => `(op $x $y)
   | `($x⁻¹) => `(inv $x)
   | `(1) => `(id)
 
 /-- The operation `op` is associative: `op (op x y) z = op x (op y z)`. -/
 public class OpAssoc : Prop where
-  protected op_assoc (x y z) : (x * y) * z = x * (y * z)
+  protected op_assoc (x y z) : (x • y) • z = x • (y • z)
 /-- `op (op x y) z = op x (op y z)`, if `op` is associative. -/
 public abbrev op_assoc [self : OpAssoc op] := self.op_assoc
 
 /-- The operation `op` is commutative: `op x y = op y x`. -/
 public class OpComm : Prop where
-  protected op_comm (x y) : x * y = y * x
+  protected op_comm (x y) : x • y = y • x
 /-- `op x y = op y x`, if `op` is commutative. -/
 public abbrev op_comm [self : OpComm op] := self.op_comm
 
 /-- The operation `op` is left commutative: `op x (op y z) = op y (op x z)`. -/
 public class OpLeftComm : Prop where
-  protected op_left_comm (x y z) : x * (y * z) = y * (x * z)
+  protected op_left_comm (x y z) : x • (y • z) = y • (x • z)
 /-- `op x (op y z) = op y (op x z)`, if `op` is left commutative. -/
 public abbrev op_left_comm [self : OpLeftComm op] := self.op_left_comm
 
 /-- The operation `op` is right commutative: `op (op x y) z = op (op x z) y`. -/
 public class OpRightComm : Prop where
-  protected op_right_comm (x y z) : (x * y) * z = (x * z) * y
+  protected op_right_comm (x y z) : (x • y) • z = (x • z) • y
 /-- `op (op x y) z = op (op x z) y`, if `op` is right commutative. -/
 public abbrev op_right_comm [self : OpRightComm op] := self.op_right_comm
 
 /-- The two middle terms can be exchanged in a product of products:
 `op (op x₁ x₂) (op y₁ y₂) = op (op x₁ y₁) (op x₂ y₂)`. -/
 public class OpCrossComm : Prop where
-  protected op_cross_comm (x₁ x₂ y₁ y₂) : (x₁ * x₂) * (y₁ * y₂) = (x₁ * y₁) * (x₂ * y₂)
+  protected op_cross_comm (x₁ x₂ y₁ y₂) : (x₁ • x₂) • (y₁ • y₂) = (x₁ • y₁) • (x₂ • y₂)
 /-- `op (op x₁ x₂) (op y₁ y₂) = op (op x₁ y₁) (op x₂ y₂)`, if the middle terms can be exchanged. -/
 public abbrev op_cross_comm [self : OpCrossComm op] := self.op_cross_comm
 
 /-- The element `id` is a left identity for the operation `op`: `op id x = x`. -/
 public class OpLeftId : Prop where
-  protected op_left_id (x) : 1 * x = x
+  protected op_left_id (x) : 1 • x = x
 /-- `op id x = x`, if `id` is a left identity for `op`. -/
 public abbrev op_left_id {id} [self : OpLeftId op id] := self.op_left_id
 
 /-- The element `id` is a right identity for the operation `op`: `op x id = x`. -/
 public class OpRightId : Prop where
-  protected op_right_id (x) : x * 1 = x
+  protected op_right_id (x) : x • 1 = x
 /-- `op x id = x`, if `id` is a right identity for `op`. -/
 public abbrev op_right_id {id} [self : OpRightId op id] := self.op_right_id
 
 /-- The function `inv` gives left inverses for the operation `op`: `op (inv x) x = id`. -/
 public class OpLeftInv : Prop where
-  protected op_left_inv (x) : x⁻¹ * x = 1
+  protected op_left_inv (x) : x⁻¹ • x = 1
 /-- `op (inv x) x = id`, if `inv` gives left inverses for `op`. -/
 public abbrev op_left_inv {inv id} [self : OpLeftInv op inv id] := self.op_left_inv
 
 /-- The function `inv` gives right inverses for the operation `op`: `op x (inv x) = id`. -/
 public class OpRightInv : Prop where
-  protected op_right_inv (x) : x * x⁻¹ = 1
+  protected op_right_inv (x) : x • x⁻¹ = 1
 /-- `op x (inv x) = id`, if `inv` gives right inverses for `op`. -/
 public abbrev op_right_inv {inv id} [self : OpRightInv op inv id] := self.op_right_inv
 
 /-- The element `nil` is absorbing on the left: `op nil x = nil`. -/
 public class OpLeftNil : Prop where
-  protected op_left_nil (x) : nil * x = nil
+  protected op_left_nil (x) : nil • x = nil
 /-- `op nil x = nil`, if `nil` is absorbing on the left. -/
 public abbrev op_left_nil {nil} [self : OpLeftNil op nil] := self.op_left_nil
 
 /-- The element `nil` is absorbing on the right: `op x nil = nil`. -/
 public class OpRightNil : Prop where
-  protected op_right_nil (x) : x * nil = nil
+  protected op_right_nil (x) : x • nil = nil
 /-- `op x nil = nil`, if `nil` is absorbing on the right. -/
 public abbrev op_right_nil {nil} [self : OpRightNil op nil] := self.op_right_nil
 
 /-- The operation `op` is left cancellative: `op x y = op x z → y = z`. -/
 public class OpLeftCancel : Prop where
-  protected op_left_cancel (x) {y z} : x * y = x * z → y = z
+  protected op_left_cancel (x) {y z} : x • y = x • z → y = z
 /-- `op x y = op x z → y = z`, if `op` is left cancellative. -/
 public abbrev op_left_cancel [self : OpLeftCancel op] := self.op_left_cancel
 
 /-- The operation `op` is right cancellative: `op y x = op z x → y = z`. -/
 public class OpRightCancel : Prop where
-  protected op_right_cancel (x) {y z} : y * x = z * x → y = z
+  protected op_right_cancel (x) {y z} : y • x = z • x → y = z
 /-- `op y x = op z x → y = z`, if `op` is right cancellative. -/
 public abbrev op_right_cancel [self : OpRightCancel op] := self.op_right_cancel
 
 /-- The operation `op` distributes over `op'` from the left:
 `op x (op' y z) = op' (op x y) (op x z)`. -/
 public class OpLeftDistrib : Prop where
-  protected op_left_distrib (x y z) : x * (y + z) = x * y + x * z
+  protected op_left_distrib (x y z) : x • (y + z) = x • y + x • z
 /-- `op x (op' y z) = op' (op x y) (op x z)`, if `op` distributes over `op'` from the left. -/
 public abbrev op_left_distrib {op'} [self : OpLeftDistrib op op'] := self.op_left_distrib
 
 /-- The operation `op` distributes over `op'` from the right:
 `op (op' x y) z = op' (op x z) (op y z)`. -/
 public class OpRightDistrib : Prop where
-  protected op_right_distrib (x y z) : (x + y) * z = x * z + y * z
+  protected op_right_distrib (x y z) : (x + y) • z = x • z + y • z
 /-- `op (op' x y) z = op' (op x z) (op y z)`, if `op` distributes over `op'` from the right. -/
 public abbrev op_right_distrib {op'} [self : OpRightDistrib op op'] := self.op_right_distrib
 

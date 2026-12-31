@@ -15,23 +15,23 @@ variable {α : Type _} (s : RingSig α) [CommRing s] (a b c d : α)
 
 local macro_rules
   | `($x + $y) => `(s.add $x $y)
-  | `($x * $y) => `(s.mul $x $y)
+  | `($x • $y) => `(s.mul $x $y)
   | `(-$x) => `(s.neg $x)
   | `(0) => `(s.zero)
 
-example : (a + b) * (a + -b) = a * a + -(b * b) :=
+example : (a + b) • (a + -b) = a • a + -(b • b) :=
   CommRing.reflect s [a,b] rfl
 
-example : a * 0 + b = b := by reflect s
+example : a • 0 + b = b := by reflect s
 
-example : -a * -b = a * b := by reflect s
+example : -a • -b = a • b := by reflect s
 
 example :
-    (a + b + c + d) * (a + b + c + d) * (a + b + c + d) =
-      ((d + b + c + a) * (a + d + c + b)) * (a + b + c + d) := by
+    (a + b + c + d) • (a + b + c + d) • (a + b + c + d) =
+      ((d + b + c + a) • (a + d + c + b)) • (a + b + c + d) := by
   reflect s
 
-example : (a + b) * (c + d) = (a * c + b * d) + (b * c + a * d) := by eq_ring +comm s
+example : (a + b) • (c + d) = (a • c + b • d) + (b • c + a • d) := by eq_ring +comm s
 
 /--
 error: `reflect` can't prove

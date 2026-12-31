@@ -17,7 +17,7 @@ variable {α : Type _} (s : UnitalRingSig α) [UnitalCommRing s] (a b c d x y z 
 
 local macro_rules
   | `($x + $y) => `(s.add $x $y)
-  | `($x * $y) => `(s.mul $x $y)
+  | `($x • $y) => `(s.mul $x $y)
   | `(-$x) => `(s.neg $x)
   | `(0) => `(s.zero)
   | `(1) => `(s.one)
@@ -30,7 +30,7 @@ trace: [reflect] coarse atoms: [s.add a b, s.add c d]
 -/
 #guard_msgs in
 set_option trace.reflect true in
-example : (a + b) * (c + d) * (a + b) = (b + a) * ((a + b) * (d + c)) := by reflect s
+example : ((a + b) • (c + d)) • (a + b) = (b + a) • ((a + b) • (d + c)) := by reflect s
 
 /-! The sums that cancel are not broken up. -/
 
@@ -40,7 +40,7 @@ trace: [reflect] coarse atoms: [s.add a b, s.add c d, s.add x y]
 -/
 #guard_msgs in
 set_option trace.reflect true in
-example : (a + b) * (c + d) + z * (x + y) = z * x + (d + c) * (b + a) + z * y := by reflect s
+example : (a + b) • (c + d) + z • (x + y) = z • x + (d + c) • (b + a) + z • y := by reflect s
 
 /-! A sum in a sum: only the outer one is broken up. -/
 
@@ -50,7 +50,7 @@ trace: [reflect] coarse atoms: [s.add a b, s.add (s.mul (s.add a b) c) d]
 -/
 #guard_msgs in
 set_option trace.reflect true in
-example : ((a + b) * c + d) * x = x * c * (b + a) + d * x := by reflect s
+example : ((a + b) • c + d) • x = x • c • (b + a) + d • x := by reflect s
 
 /-! Everything is broken up. -/
 
@@ -61,13 +61,13 @@ trace: [reflect] coarse atoms:
 -/
 #guard_msgs (whitespace := lax) in
 set_option trace.reflect true in
-example : (a + -b) * (a * a + a * b + b * b) = a * a * a + -(b * b * b) := by reflect s
+example : (a + -b) • (a • a + a • b + b • b) = a • a • a + -(b • b • b) := by reflect s
 
 /-! Without sums in products there is nothing to gain, so `reflect` is only lazy when asked. -/
 
 #guard_msgs in
 set_option trace.reflect true in
-example : a * b + c = c + b * a := by reflect s
+example : a • b + c = c + b • a := by reflect s
 
 /--
 trace: [reflect] coarse atoms: []
@@ -75,29 +75,29 @@ trace: [reflect] coarse atoms: []
 -/
 #guard_msgs in
 set_option trace.reflect true in
-example : a * b + c = c + b * a := by reflect +lazy s
+example : a • b + c = c + b • a := by reflect +lazy s
 
 #guard_msgs in
 set_option trace.reflect true in
-example : (a + b) * c = c * (b + a) := by reflect -lazy s
+example : (a + b) • c = c • (b + a) := by reflect -lazy s
 
 /-! Sums that are zero or a constant. -/
 
-example : (a + -a) * (b + c) = 0 := by reflect s
+example : (a + -a) • (b + c) = 0 := by reflect s
 
-example : (1 + 1) * (a + b) = (b + a) + (a + b) := by reflect s
+example : (1 + 1) • (a + b) = (b + a) + (a + b) := by reflect s
 
 /-! Other subterms are atoms. -/
 
-example (f : α → α) : (f (a + b) + c) * (f a + d) = (d + f a) * (c + f (a + b)) := by reflect s
+example (f : α → α) : (f (a + b) + c) • (f a + d) = (d + f a) • (c + f (a + b)) := by reflect s
 
 /-- This takes very long if everything is multiplied out. -/
 example :
-    (a + b + c + d) * (a + b + c + d) * (a + b + c + d) * (a + b + c + d) * (a + b + c + d) *
-      (a + b + c + d) *
-      (x + y + z) * (x + y + z) * (x + y + z) * (x + y + z) * (x + y + z) * (x + y + z) =
-    (z + y + x) * (x + y + z) * (y + x + z) * (x + (y + z)) * (x + y + z) * (z + x + y) *
-      (d + b + c + a) * (a + b + (c + d)) * (a + c + b + d) * (a + d + c + b) * (a + b + c + d) *
+    (a + b + c + d) • (a + b + c + d) • (a + b + c + d) • (a + b + c + d) • (a + b + c + d) •
+      (a + b + c + d) •
+      (x + y + z) • (x + y + z) • (x + y + z) • (x + y + z) • (x + y + z) • (x + y + z) =
+    (z + y + x) • (x + y + z) • (y + x + z) • (x + (y + z)) • (x + y + z) • (z + x + y) •
+      (d + b + c + a) • (a + b + (c + d)) • (a + c + b + d) • (a + d + c + b) • (a + b + c + d) •
         (c + b + a + d) := by
   reflect s
 
@@ -110,7 +110,7 @@ it is equivalent to
   s.add (s.mul a b) (s.mul a b) = s.zero
 -/
 #guard_msgs in
-example : (a + b) * (a + b) = a * a + b * b := by reflect s
+example : (a + b) • (a + b) = a • a + b • b := by reflect s
 
 end UnitalCommRing
 
@@ -212,13 +212,13 @@ variable {α : Type _} (s : UnitalRingSig α) [UnitalRing s] (a b c d : α)
 
 local macro_rules
   | `($x + $y) => `(s.add $x $y)
-  | `($x * $y) => `(s.mul $x $y)
+  | `($x • $y) => `(s.mul $x $y)
 
 /-- trace: [reflect] the polynomials are too long, everything is broken up -/
 #guard_msgs (trace, drop error) in
 set_option trace.reflect true in
 example :
-    (a + b + c + d) * (a + b + c + d) * (a + b + c + d) * (a + b + c + d) * (a + b + c + d) *
+    (a + b + c + d) • (a + b + c + d) • (a + b + c + d) • (a + b + c + d) • (a + b + c + d) •
       (a + b + c + d) = a := by
   reflect +lazy s
 
@@ -226,10 +226,10 @@ example :
 #guard_msgs (trace) in
 set_option trace.reflect true in
 example :
-    (a + b + c + d) * (a + b + c + d) * (a + b + c + d) * (a + b + c + d) * (a + b + c + d) *
+    (a + b + c + d) • (a + b + c + d) • (a + b + c + d) • (a + b + c + d) • (a + b + c + d) •
       (a + b + c + d) =
-    (a + b + c + d) * (a + b + c + d) * (a + b + c + d) * (a + b + c + d) * (a + b + c + d) * a +
-      (a + b + c + d) * (a + b + c + d) * (a + b + c + d) * (a + b + c + d) * (a + b + c + d) *
+    (a + b + c + d) • (a + b + c + d) • (a + b + c + d) • (a + b + c + d) • (a + b + c + d) • a +
+      (a + b + c + d) • (a + b + c + d) • (a + b + c + d) • (a + b + c + d) • (a + b + c + d) •
       (b + c + d) := by
   reflect +lazy s
 

@@ -13,11 +13,11 @@ namespace Equational
 variable {α} (s : SemigroupSig α)
 
 local macro_rules
-  | `($x * $y) => `(s.op $x $y)
+  | `($x • $y) => `(s.op $x $y)
 
 /-- Semigroups: the operation is associative. -/
 public class Semigroup : Prop where
-  protected op_assoc (x y z) : (x * y) * z = x * (y * z)
+  protected op_assoc (x y z) : (x • y) • z = x • (y • z)
 
 /-- Derive `Semigroup s` from instances of its axioms. -/
 public protected abbrev Semigroup.infer [OpAssoc s.op] : Semigroup s where
@@ -35,7 +35,7 @@ end Semigroup
 
 /-- Commutative semigroups. -/
 public class CommSemigroup : Prop extends Semigroup s where
-  protected op_comm (x y) : x * y = y * x
+  protected op_comm (x y) : x • y = y • x
 
 /-- Derive `CommSemigroup s` from instances of its axioms. -/
 public protected abbrev CommSemigroup.infer [OpAssoc s.op] [OpComm s.op] : CommSemigroup s where
@@ -47,31 +47,31 @@ variable {s} [self : CommSemigroup s]
 
 public instance : OpComm (no_index s.op) := ⟨CommSemigroup.op_comm⟩
 
-public protected theorem op_left_comm (x y z) : x * (y * z) = y * (x * z) := calc
-  _ = (x * y) * z := by rw [op_assoc (.*.) x y z]
-  _ = (y * x) * z := by rw [op_comm (.*.) x y]
-  _ = y * (x * z) := by rw [op_assoc (.*.) y x z]
+public protected theorem op_left_comm (x y z) : x • (y • z) = y • (x • z) := calc
+  _ = (x • y) • z := by rw [op_assoc (.•.) x y z]
+  _ = (y • x) • z := by rw [op_comm (.•.) x y]
+  _ = y • (x • z) := by rw [op_assoc (.•.) y x z]
 public instance : OpLeftComm (no_index s.op) := ⟨CommSemigroup.op_left_comm⟩
 
-public protected theorem op_right_comm (x y z) : (x * y) * z = (x * z) * y := calc
-  _ = x * (y * z) := by rw [op_assoc (.*.) x y z]
-  _ = x * (z * y) := by rw [op_comm (.*.) y z]
-  _ = (x * z) * y := by rw [op_assoc (.*.) x z y]
+public protected theorem op_right_comm (x y z) : (x • y) • z = (x • z) • y := calc
+  _ = x • (y • z) := by rw [op_assoc (.•.) x y z]
+  _ = x • (z • y) := by rw [op_comm (.•.) y z]
+  _ = (x • z) • y := by rw [op_assoc (.•.) x z y]
 public instance : OpRightComm (no_index s.op) := ⟨CommSemigroup.op_right_comm⟩
 
 public protected theorem op_cross_comm (x₁ x₂ y₁ y₂) :
-    (x₁ * x₂) * (y₁ * y₂) = (x₁ * y₁) * (x₂ * y₂) := calc
-  _ = x₁ * (x₂ * (y₁ * y₂)) := by rw [op_assoc (.*.) x₁ x₂ (y₁ * y₂)]
-  _ = x₁ * (y₁ * (x₂ * y₂)) := by rw [op_left_comm (.*.) x₂ y₁ y₂]
-  _ = (x₁ * y₁) * (x₂ * y₂) := by rw [op_assoc (.*.) x₁ y₁ (x₂ * y₂)]
+    (x₁ • x₂) • (y₁ • y₂) = (x₁ • y₁) • (x₂ • y₂) := calc
+  _ = x₁ • (x₂ • (y₁ • y₂)) := by rw [op_assoc (.•.) x₁ x₂ (y₁ • y₂)]
+  _ = x₁ • (y₁ • (x₂ • y₂)) := by rw [op_left_comm (.•.) x₂ y₁ y₂]
+  _ = (x₁ • y₁) • (x₂ • y₂) := by rw [op_assoc (.•.) x₁ y₁ (x₂ • y₂)]
 public instance : OpCrossComm (no_index s.op) := ⟨CommSemigroup.op_cross_comm⟩
 
 end CommSemigroup
 
 /-- Cancellative semigroups: the operation is cancellative on both sides. -/
 public class CancelSemigroup : Prop extends Semigroup s where
-  protected op_left_cancel (x) {y z} : x * y = x * z → y = z
-  protected op_right_cancel (x) {y z} : y * x = z * x → y = z
+  protected op_left_cancel (x) {y z} : x • y = x • z → y = z
+  protected op_right_cancel (x) {y z} : y • x = z • x → y = z
 
 /-- Derive `CancelSemigroup s` from instances of its axioms. -/
 public protected abbrev CancelSemigroup.infer [OpAssoc s.op] [OpLeftCancel s.op]
@@ -96,7 +96,7 @@ end CancelSemigroup
 /-- Cancellative commutative semigroups. Right cancellation is enough, since left cancellation
 follows. -/
 public class CancelCommSemigroup : Prop extends CommSemigroup s where
-  protected op_right_cancel (x) {y z} : y * x = z * x → y = z
+  protected op_right_cancel (x) {y z} : y • x = z • x → y = z
 
 /-- Derive `CancelCommSemigroup s` from instances of its axioms. -/
 public protected abbrev CancelCommSemigroup.infer [OpAssoc s.op] [OpComm s.op]
@@ -110,11 +110,11 @@ variable {s} [self : CancelCommSemigroup s]
 
 local instance : OpRightCancel (no_index s.op) := ⟨CancelCommSemigroup.op_right_cancel⟩
 
-public protected theorem op_left_cancel (x) {y z} (h : x * y = x * z) : y = z :=
-  op_right_cancel (.*.) x <| calc
-  _ = x * y := by rw [op_comm (.*.) x y]
-  _ = x * z := by rw [h]
-  _ = z * x := by rw [op_comm (.*.) x z]
+public protected theorem op_left_cancel (x) {y z} (h : x • y = x • z) : y = z :=
+  op_right_cancel (.•.) x <| calc
+  _ = x • y := by rw [op_comm (.•.) x y]
+  _ = x • z := by rw [h]
+  _ = z • x := by rw [op_comm (.•.) x z]
 local instance : OpLeftCancel (no_index s.op) := ⟨CancelCommSemigroup.op_left_cancel⟩
 
 public instance toCancelSemigroup : CancelSemigroup s := CancelSemigroup.infer s
