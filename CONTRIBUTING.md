@@ -36,9 +36,9 @@ yourself.
 
 - Keep each pull request to one purpose, and base it on `main`. The `nightly-testing` branch gets
   the changes from there.
-- Start the title with the kind of change, as in `feat: free rings`. The usual kinds are `feat`,
-  `fix`, `perf`, `refactor`, `style`, `doc` and `chore`. Pull requests are squashed, so the title
-  becomes the commit message.
+- Start the title with the kind of change, a colon and a space, as in `feat: free rings`. The kind is
+  one of `feat`, `fix`, `perf`, `refactor`, `style`, `doc` and `chore`, without a scope. A check
+  enforces this. Pull requests are squashed, so the title becomes the commit message.
 - Add tests for new features and fixed bugs. Examples go in `BatteriesEquationalTest`, not in the
   library.
 - The examples in the README are also in
