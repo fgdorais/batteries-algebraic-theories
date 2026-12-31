@@ -20,7 +20,9 @@ local notation "𝟙" => s.one
 example : (a ⊹ b) ⋆ (a ⊹ b) = a ⋆ a ⊹ (a ⋆ b ⊹ a ⋆ b) ⊹ b ⋆ b :=
   UnitalCommSemiring.reflect s [a,b] rfl
 
-example : (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) = ((d ⊹ b ⊹ c ⊹ a) ⋆ (a ⊹ d ⊹ c ⊹ b)) ⋆ (a ⊹ b ⊹ c ⊹ d) := by
+example :
+    (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) =
+      ((d ⊹ b ⊹ c ⊹ a) ⋆ (a ⊹ d ⊹ c ⊹ b)) ⋆ (a ⊹ b ⊹ c ⊹ d) := by
   reflect s
 
 example : (a ⊹ b) ⋆ (c ⊹ d) = (a ⋆ c ⊹ b ⋆ d) ⊹ (b ⋆ c ⊹ a ⋆ d) := by eq_semiring +unit +comm s
@@ -42,7 +44,8 @@ example : a ⊹ a = a := by reflect s
 end UnitalCommSemiring
 
 open Notation in
-example (x y z : Nat) : (x + y + z) * (x + y + z) = x*x + y*y + z*z + (x*y + x*y) + (y*z + y*z) + (z*x + z*x) := by
+example (x y z : Nat) :
+    (x + y + z) * (x + y + z) = x*x + y*y + z*z + (x*y + x*y) + (y*z + y*z) + (z*x + z*x) := by
   reflect Nat.sig.toUnitalSemiringSig
 
 open Notation in
@@ -52,7 +55,9 @@ example (x y : Nat) : (x + 1) * (y + 1) = x*y + x + y + 1 := by
 /-! The free unital commutative semiring is a part of the free unital commutative rig. -/
 
 example {α : Type _} (xs : List α) :
-    UnitalSemiringHom (UnitalCommSemiring.Expr.sig xs) (UnitalCommRig.Expr.sig xs).toUnitalSemiringSig UnitalCommSemiring.Expr.val := inferInstance
+    UnitalSemiringHom (UnitalCommSemiring.Expr.sig xs)
+      (UnitalCommRig.Expr.sig xs).toUnitalSemiringSig UnitalCommSemiring.Expr.val :=
+  inferInstance
 
 /-! The free unital commutative semiring has the universal property. -/
 
@@ -65,14 +70,16 @@ example (s : UnitalSemiringSig β) [UnitalCommSemiring s] (xs : List α) (f : In
     UnitalSemiringHom (Expr.sig xs) s (Expr.evalAt s f) := inferInstance
 
 /-- Homomorphisms that agree on the generators are equal. -/
-example (s : UnitalSemiringSig β) [UnitalCommSemiring s] (xs : List α) (g h : Expr xs → β) [UnitalSemiringHom (Expr.sig xs) s g] [UnitalSemiringHom (Expr.sig xs) s h]
+example (s : UnitalSemiringSig β) [UnitalCommSemiring s] (xs : List α) (g h : Expr xs → β)
+    [UnitalSemiringHom (Expr.sig xs) s g] [UnitalSemiringHom (Expr.sig xs) s h]
     (w : ∀ i, g (.var i) = h (.var i)) : g = h := by
   funext a
   rw [Expr.hom_eq_evalAt s g a, Expr.hom_eq_evalAt s h a]
   simp only [w]
 
 /-- Evaluation at two natural numbers, whatever the list is. -/
-example (a b : α) (m n : Nat) : Expr.evalAt (xs:=[a,b]) Nat.sig.toUnitalSemiringSig (fun | .head => m | .tail .head => n)
+example (a b : α) (m n : Nat) :
+    Expr.evalAt (xs:=[a,b]) Nat.sig.toUnitalSemiringSig (fun | .head => m | .tail .head => n)
     (.mul (.var .head) (.add (.var (.tail .head)) (.var .head))) = m * (n + m) := by
   simp only [Expr.evalAt_mul, Expr.evalAt_add, Expr.evalAt_var]
   rfl
@@ -91,7 +98,8 @@ example (xs ys : List α) (f : Index.Map xs ys) :
     UnitalSemiringHom (Expr.sig xs) (Expr.sig ys) (Expr.map f) := inferInstance
 
 /-- If two generators go to the same one, then their product goes to its square. -/
-example (a b c : α) : Expr.map (xs:=[a,b]) (ys:=[c]) (fun _ => .head) (.mul (.var .head) (.var (.tail .head))) =
+example (a b c : α) :
+    Expr.map (xs:=[a,b]) (ys:=[c]) (fun _ => .head) (.mul (.var .head) (.var (.tail .head))) =
     .mul (.var .head) (.var .head) := by
   simp only [Expr.map_mul, Expr.map_var]
 

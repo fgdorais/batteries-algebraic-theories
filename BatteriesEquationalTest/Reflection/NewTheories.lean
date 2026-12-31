@@ -28,14 +28,19 @@ class Reflect (s : SemigroupSig α) (x : α) (xs : List α) where
 
 class Var (s : SemigroupSig α) (x : α) (xs : List α) extends Reflect s x xs
 
-instance (priority := low) lift (s : SemigroupSig α) (x y : α) (xs : List α) [v : Var s y xs] : Var s y (x :: xs) := { expr := .tail v.expr, val_eq := v.val_eq }
-instance here (s : SemigroupSig α) (x : α) (xs : List α) : Var s x (x :: xs) := { expr := .head, val_eq := rfl }
-@[nolint unusedArguments] instance mulLeft (s : SemigroupSig α) [LeftZero s] (x y : α) {xs : List α} [a : Reflect s x xs] [Reflect s y xs] : Reflect s (no_index (s.op x y)) xs where
+instance (priority := low) lift (s : SemigroupSig α) (x y : α) (xs : List α) [v : Var s y xs] :
+    Var s y (x :: xs) := { expr := .tail v.expr, val_eq := v.val_eq }
+instance here (s : SemigroupSig α) (x : α) (xs : List α) : Var s x (x :: xs) :=
+  { expr := .head, val_eq := rfl }
+@[nolint unusedArguments] instance mulLeft (s : SemigroupSig α) [LeftZero s] (x y : α) {xs : List α}
+    [a : Reflect s x xs] [Reflect s y xs] : Reflect s (no_index (s.op x y)) xs where
   expr := a.expr
   val_eq := a.val_eq.trans (left_zero x y).symm
 
-@[reflect, nolint unusedArguments] theorem reflect {α : Type _} (s : SemigroupSig α) [LeftZero s] (xs : List α) {a b : α} [i : Reflect s a xs] [j : Reflect s b xs] :
-    Reflect.expr s a (xs := xs) = Reflect.expr s b → a = b := fun h => by rw [← i.val_eq, ← j.val_eq, h]
+@[reflect, nolint unusedArguments] theorem reflect {α : Type _} (s : SemigroupSig α) [LeftZero s]
+    (xs : List α) {a b : α} [i : Reflect s a xs] [j : Reflect s b xs] :
+    Reflect.expr s a (xs := xs) = Reflect.expr s b → a = b :=
+  fun h => by rw [← i.val_eq, ← j.val_eq, h]
 
 end LeftZero
 
@@ -44,10 +49,12 @@ example (s : SemigroupSig α) [LeftZero s] (a b c : α) : s.op (s.op a b) c = s.
 
 /-! Neither theory implies the other, so both are tried. -/
 
-example (s : SemigroupSig α) [LeftZero s] [Semigroup s] (a b c : α) : s.op (s.op a b) c = s.op a (s.op b c) := by
+example (s : SemigroupSig α) [LeftZero s] [Semigroup s] (a b c : α) :
+    s.op (s.op a b) c = s.op a (s.op b c) := by
   reflect s
 
-example (s : SemigroupSig α) [LeftZero s] [Semigroup s] (a b c : α) : s.op (s.op a b) c = s.op a b := by
+example (s : SemigroupSig α) [LeftZero s] [Semigroup s] (a b c : α) :
+    s.op (s.op a b) c = s.op a b := by
   reflect s
 
 /--
@@ -86,15 +93,21 @@ class Var (s : TernarySig α) (x : α) (xs : List α) extends Reflect s x xs whe
   idx : Index xs
   expr_eq : expr = some idx
 
-instance (priority := low) lift (s : TernarySig α) (x y : α) (xs : List α) [v : Var s y xs] : Var s y (x :: xs) :=
-  { expr := some (.tail v.idx), idx := .tail v.idx, expr_eq := rfl, eq := by have := v.eq; rw [v.expr_eq] at this; exact this }
-instance here (s : TernarySig α) (x : α) (xs : List α) : Var s x (x :: xs) := { expr := some .head, idx := .head, expr_eq := rfl, eq := rfl }
-@[nolint unusedArguments] instance tern (s : TernarySig α) [Middle s] (x y z : α) {xs : List α} [Reflect s x xs] [b : Reflect s y xs] [Reflect s z xs] : Reflect s (no_index (s.t x y z)) xs where
+instance (priority := low) lift (s : TernarySig α) (x y : α) (xs : List α) [v : Var s y xs] :
+    Var s y (x :: xs) :=
+  { expr := some (.tail v.idx), idx := .tail v.idx, expr_eq := rfl,
+    eq := by have := v.eq; rw [v.expr_eq] at this; exact this }
+instance here (s : TernarySig α) (x : α) (xs : List α) : Var s x (x :: xs) :=
+  { expr := some .head, idx := .head, expr_eq := rfl, eq := rfl }
+@[nolint unusedArguments] instance tern (s : TernarySig α) [Middle s] (x y z : α) {xs : List α}
+    [Reflect s x xs] [b : Reflect s y xs] [Reflect s z xs] :
+    Reflect s (no_index (s.t x y z)) xs where
   expr := b.expr
   eq := b.eq.trans (middle x y z).symm
 instance const (s : TernarySig α) {xs : List α} : Reflect s (no_index s.e) xs := ⟨none, rfl⟩
 
-@[reflect, nolint unusedArguments] theorem reflect {α : Type _} (s : TernarySig α) [Middle s] (xs : List α) {a b : α} [i : Reflect s a xs] [j : Reflect s b xs] :
+@[reflect, nolint unusedArguments] theorem reflect {α : Type _} (s : TernarySig α) [Middle s]
+    (xs : List α) {a b : α} [i : Reflect s a xs] [j : Reflect s b xs] :
     Reflect.expr s a (xs := xs) = Reflect.expr s b → a = b := fun h => by rw [← i.eq, ← j.eq, h]
 
 end Middle
@@ -139,22 +152,29 @@ class Var (s : UnitalRingSig α) (x : α) (xs : List α) extends Reflect s x xs 
   idx : Index xs
   expr_eq : expr = .var idx
 
-instance (priority := low) lift (s : UnitalRingSig α) (x y : α) (xs : List α) [v : Var s y xs] : Var s y (x :: xs) :=
-  { expr := .var (.tail v.idx), idx := .tail v.idx, expr_eq := rfl, eq := by have := v.eq; rw [v.expr_eq] at this; exact this }
-instance here (s : UnitalRingSig α) (x : α) (xs : List α) : Var s x (x :: xs) := { expr := .var .head, idx := .head, expr_eq := rfl, eq := rfl }
+instance (priority := low) lift (s : UnitalRingSig α) (x y : α) (xs : List α) [v : Var s y xs] :
+    Var s y (x :: xs) :=
+  { expr := .var (.tail v.idx), idx := .tail v.idx, expr_eq := rfl,
+    eq := by have := v.eq; rw [v.expr_eq] at this; exact this }
+instance here (s : UnitalRingSig α) (x : α) (xs : List α) : Var s x (x :: xs) :=
+  { expr := .var .head, idx := .head, expr_eq := rfl, eq := rfl }
 
 section Operations
 variable (s : UnitalRingSig α) (x y : α) {xs : List α}
 
-instance [a : Reflect s x xs] [b : Reflect s y xs] : Reflect s (no_index (s.add x y)) xs := ⟨.add a.expr b.expr, by rw [Term.eval, a.eq, b.eq]⟩
-instance [a : Reflect s x xs] [b : Reflect s y xs] : Reflect s (no_index (s.mul x y)) xs := ⟨.mul a.expr b.expr, by rw [Term.eval, a.eq, b.eq]⟩
-instance [a : Reflect s x xs] : Reflect s (no_index (s.neg x)) xs := ⟨.neg a.expr, by rw [Term.eval, a.eq]⟩
+instance [a : Reflect s x xs] [b : Reflect s y xs] : Reflect s (no_index (s.add x y)) xs :=
+  ⟨.add a.expr b.expr, by rw [Term.eval, a.eq, b.eq]⟩
+instance [a : Reflect s x xs] [b : Reflect s y xs] : Reflect s (no_index (s.mul x y)) xs :=
+  ⟨.mul a.expr b.expr, by rw [Term.eval, a.eq, b.eq]⟩
+instance [a : Reflect s x xs] : Reflect s (no_index (s.neg x)) xs :=
+  ⟨.neg a.expr, by rw [Term.eval, a.eq]⟩
 instance : Reflect s (no_index s.zero) xs := ⟨.zero, rfl⟩
 instance : Reflect s (no_index s.one) xs := ⟨.one, rfl⟩
 
 end Operations
 
-@[reflect, nolint unusedArguments] theorem reflect {α : Type _} (s : UnitalRingSig α) [Lawless s] (xs : List α) {a b : α} [i : Reflect s a xs] [j : Reflect s b xs] :
+@[reflect, nolint unusedArguments] theorem reflect {α : Type _} (s : UnitalRingSig α) [Lawless s]
+    (xs : List α) {a b : α} [i : Reflect s a xs] [j : Reflect s b xs] :
     Reflect.expr s a (xs := xs) = Reflect.expr s b → a = b := fun h => by rw [← i.eq, ← j.eq, h]
 
 end Lawless

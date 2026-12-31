@@ -84,7 +84,8 @@ public structure UnitalSemiringSig (α) extends SemiringSig α where
   one : α
 
 /-- The multiplicative monoid signature of a unital semiring signature, with one as identity. -/
-@[expose] public def UnitalSemiringSig.toMulMonoidSig {α} (s : UnitalSemiringSig α) : MonoidSig α where
+@[expose] public def UnitalSemiringSig.toMulMonoidSig {α} (s : UnitalSemiringSig α) :
+    MonoidSig α where
   toSemigroupSig := s.toMulSemigroupSig
   id := s.one
 
@@ -100,7 +101,8 @@ public structure UnitalRigSig (α) extends RigSig α where
   one : α
 
 /-- The unital semiring signature obtained from a unital rig signature by forgetting zero. -/
-@[expose] public def UnitalRigSig.toUnitalSemiringSig {α} (s : UnitalRigSig α) : UnitalSemiringSig α where
+@[expose] public def UnitalRigSig.toUnitalSemiringSig {α} (s : UnitalRigSig α) :
+    UnitalSemiringSig α where
   toSemiringSig := s.toSemiringSig
   one := s.one
 
@@ -111,7 +113,8 @@ unif_hint {α} (s : UnitalRigSig α) (t : UnitalSemiringSig α) where
   t =?= s.toUnitalSemiringSig ⊢ t.one =?= s.one
 
 /-- The multiplicative monoid signature of a unital rig signature, with one as identity. -/
-public abbrev UnitalRigSig.toMulMonoidSig {α} (s : UnitalRigSig α) := s.toUnitalSemiringSig.toMulMonoidSig
+public abbrev UnitalRigSig.toMulMonoidSig {α} (s : UnitalRigSig α) :=
+  s.toUnitalSemiringSig.toMulMonoidSig
 
 unif_hint {α} (s : UnitalRigSig α) (t : MonoidSig α) where
   t =?= s.toMulMonoidSig ⊢ t.toSemigroupSig =?= s.toMulSemigroupSig
@@ -137,7 +140,8 @@ unif_hint {α} (s : UnitalRingSig α) (t : UnitalRigSig α) where
 
 /-- The unital semiring signature obtained from a unital ring signature by forgetting zero and
 negation. -/
-public abbrev UnitalRingSig.toUnitalSemiringSig {α} (s : UnitalRingSig α) := s.toUnitalRigSig.toUnitalSemiringSig
+public abbrev UnitalRingSig.toUnitalSemiringSig {α} (s : UnitalRingSig α) :=
+  s.toUnitalRigSig.toUnitalSemiringSig
 
 unif_hint {α} (s : UnitalRingSig α) (t : UnitalSemiringSig α) where
   t =?= s.toUnitalSemiringSig ⊢ t.toSemiringSig =?= s.toSemiringSig
@@ -146,7 +150,8 @@ unif_hint {α} (s : UnitalRingSig α) (t : UnitalSemiringSig α) where
   t =?= s.toUnitalSemiringSig ⊢ t.one =?= s.one
 
 /-- The multiplicative monoid signature of a unital ring signature, with one as identity. -/
-public abbrev UnitalRingSig.toMulMonoidSig {α} (s : UnitalRingSig α) := s.toUnitalSemiringSig.toMulMonoidSig
+public abbrev UnitalRingSig.toMulMonoidSig {α} (s : UnitalRingSig α) :=
+  s.toUnitalSemiringSig.toMulMonoidSig
 
 unif_hint {α} (s : UnitalRingSig α) (t : MonoidSig α) where
   t =?= s.toMulMonoidSig ⊢ t.toSemigroupSig =?= s.toMulSemigroupSig
@@ -161,7 +166,8 @@ public structure SemicategorySig {α} (β : α → α → Sort _) where
   op {{a b c}} : β b c → β a b → β a c
 
 /-- The semigroup signature on the arrows from `a` to itself. -/
-@[expose] public def SemicategorySig.toSemigroupSig {α} {β : α → α → Sort _} (s : SemicategorySig β) (a : α) : SemigroupSig (β a a) where
+@[expose] public def SemicategorySig.toSemigroupSig {α} {β : α → α → Sort _} (s : SemicategorySig β)
+    (a : α) : SemigroupSig (β a a) where
   op := s.op (a:=a) (b:=a) (c:=a)
 
 unif_hint {α} {β : α → α → Sort _} {a : α} (s : SemicategorySig β) (t : SemigroupSig (β a a)) where
@@ -173,7 +179,8 @@ public structure CategorySig {α} (β : α → α → Sort _) extends Semicatego
   id {a} : β a a
 
 /-- The monoid signature on the arrows from `a` to itself. -/
-@[expose] public def CategorySig.toMonoidSig {α} {β : α → α → Sort _} (s : CategorySig β) (a : α) : MonoidSig (β a a) where
+@[expose] public def CategorySig.toMonoidSig {α} {β : α → α → Sort _} (s : CategorySig β) (a : α) :
+    MonoidSig (β a a) where
   toSemigroupSig := s.toSemigroupSig a
   id := s.id (a:=a)
 
@@ -189,7 +196,8 @@ public structure GroupoidSig {α} (β : α → α → Sort _) extends CategorySi
   inv {{a b}} : β a b → β b a
 
 /-- The group signature on the arrows from `a` to itself. -/
-@[expose] public def GroupoidSig.toGroupSig {α} {β : α → α → Sort _} (s : GroupoidSig β) (a : α) : GroupSig (β a a) where
+@[expose] public def GroupoidSig.toGroupSig {α} {β : α → α → Sort _} (s : GroupoidSig β) (a : α) :
+    GroupSig (β a a) where
   toMonoidSig := s.toMonoidSig a
   inv := s.inv (a:=a) (b:=a)
 
@@ -200,14 +208,16 @@ unif_hint {α} {β : α → α → Sort _} {a : α} (s : GroupoidSig β) (t : Gr
   t =?= s.toGroupSig a ⊢ t.inv =?= s.inv (a:=a) (b:=a)
 
 /-- A semigroup signature as a semicategory signature with a single object. -/
-@[expose] public def SemigroupSig.toSemicategorySig {α} (s : SemigroupSig α) : SemicategorySig fun _ _ : Unit => α where
+@[expose] public def SemigroupSig.toSemicategorySig {α} (s : SemigroupSig α) :
+    SemicategorySig fun _ _ : Unit => α where
   op _ _ _ := s.op
 
 unif_hint {α} (s : SemigroupSig α) (t : SemicategorySig fun _  _ : Unit => α) where
   t =?= s.toSemicategorySig ⊢ t.op (a:=()) (b:=()) (c:=()) =?= s.op
 
 /-- A monoid signature as a category signature with a single object. -/
-@[expose] public def MonoidSig.toCategorySig {α} (s : MonoidSig α) : CategorySig fun _ _ : Unit => α where
+@[expose] public def MonoidSig.toCategorySig {α} (s : MonoidSig α) :
+    CategorySig fun _ _ : Unit => α where
   toSemicategorySig := s.toSemicategorySig
   id := s.id
 
@@ -218,7 +228,8 @@ unif_hint {α} (s : MonoidSig α) (t : CategorySig fun _  _ : Unit => α) where
   t =?= s.toCategorySig ⊢ t.id (a:=()) =?= s.id
 
 /-- A group signature as a groupoid signature with a single object. -/
-@[expose] public def GroupSig.toGroupoidSig {α} (s : GroupSig α) : GroupoidSig fun _ _ : Unit => α where
+@[expose] public def GroupSig.toGroupoidSig {α} (s : GroupSig α) :
+    GroupoidSig fun _ _ : Unit => α where
   toCategorySig := s.toCategorySig
   inv _ _ := s.inv
 

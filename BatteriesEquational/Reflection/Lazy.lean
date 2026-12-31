@@ -18,8 +18,8 @@ and only a coarse atom that is left in their difference is broken up. If the dif
 when nothing is left to break up, then the equation is not a law.
 
 The polynomials here only decide which atoms to use. The proof is still a comparison of normal forms
-in the free model, checked by the kernel. The coefficients are integers for theories without negation
-too, because their free models are contained in free rings. -/
+in the free model, checked by the kernel. The coefficients are integers for theories without
+negation too, because their free models are contained in free rings. -/
 
 open Lean Meta
 
@@ -127,17 +127,20 @@ public meta inductive Outcome where
 /-- The polynomials became too long. -/
 | tooLong
 
-/-- The search stops at polynomials with more terms than this. The kernel shares equal parts of normal
-forms, so it can be much faster than writing them out, above all if multiplication does not commute. -/
+/-- The search stops at polynomials with more terms than this. The kernel shares equal parts of
+normal forms, so it can be much faster than writing them out, above all if multiplication does not
+commute. -/
 meta def maxTerms : Nat := 2000
 
 /-- Break up the coarse atoms that are left in the difference of the two sides, from the outside in,
 until it is zero. -/
-meta partial def refine (comm : Bool) (coarse : Array Coarse) (d : Poly) (opened : Std.HashSet Nat := {}) : MetaM Outcome := do
+meta partial def refine (comm : Bool) (coarse : Array Coarse) (d : Poly)
+    (opened : Std.HashSet Nat := {}) : MetaM Outcome := do
   checkSystem "reflect"
   if d.isEmpty then return .law opened
   -- a coarse atom only contains earlier ones, so this one is not contained in another
-  let last := d.foldl (init := 0) fun k m _ => m.foldl (init := k) fun k i => if i % 2 == 1 then max k i else k
+  let last := d.foldl (init := 0) fun k m _ =>
+    m.foldl (init := k) fun k i => if i % 2 == 1 then max k i else k
   if last == 0 then return .notLaw
   let p := coarse[last/2]!.poly
   let mut d' : Poly := {}
@@ -155,11 +158,15 @@ meta partial def refine (comm : Bool) (coarse : Array Coarse) (d : Poly) (opened
 
 /-- Find the coarse atoms of an equation and the ones that must be broken up. Returns the two sides
 with the coarse atoms marked. -/
-public meta def search (comm : Bool) (ops : Array Op) (a b : Tree) : MetaM (Array Coarse × Tree × Tree × Outcome) := do
-  let (((p, a), (q, b)), st) := (do return (← norm comm ops a, ← norm comm ops b) : StateM State _).run {}
+public meta def search (comm : Bool) (ops : Array Op) (a b : Tree) :
+    MetaM (Array Coarse × Tree × Tree × Outcome) := do
+  let (((p, a), (q, b)), st) :=
+    (do return (← norm comm ops a, ← norm comm ops b) : StateM State _).run {}
   let outcome ← refine comm st.coarse (p.addMul (-1) q)
   if let .law opened := outcome then
-    trace[reflect] "coarse atoms: {st.coarse.map (·.rep)}\nbroken up: {st.coarse.zipIdx.filterMap fun (c, j) => if opened.contains j then some c.rep else none}"
+    let brokenUp := st.coarse.zipIdx.filterMap fun (c, j) =>
+      if opened.contains j then some c.rep else none
+    trace[reflect] "coarse atoms: {st.coarse.map (·.rep)}\nbroken up: {brokenUp}"
   return (st.coarse, a, b, outcome)
 
 /-- Whether a sum is written anywhere in the tree. -/

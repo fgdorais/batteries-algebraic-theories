@@ -22,7 +22,9 @@ public class Rig : Prop extends Semiring (no_index s.toSemiringSig) where
   protected mul_right_zero (x) : x ⋆ 𝟘 = 𝟘
 
 /-- Derive `Rig s` from instances of its axioms. -/
-public protected abbrev Rig.infer [OpAssoc s.add] [OpComm s.add] [OpRightId s.add s.zero] [OpAssoc s.mul] [OpLeftDistrib s.mul s.add] [OpRightDistrib s.mul s.add] [OpLeftNil s.mul s.zero] [OpRightNil s.mul s.zero] : Rig s where
+public protected abbrev Rig.infer [OpAssoc s.add] [OpComm s.add] [OpRightId s.add s.zero]
+    [OpAssoc s.mul] [OpLeftDistrib s.mul s.add] [OpRightDistrib s.mul s.add]
+    [OpLeftNil s.mul s.zero] [OpRightNil s.mul s.zero] : Rig s where
   add_assoc := op_assoc _
   add_comm := op_comm _
   add_right_id := op_right_id _
@@ -49,7 +51,9 @@ public class CommRig : Prop extends CommSemiring (no_index s.toSemiringSig) wher
   protected mul_right_zero (x) : x ⋆ 𝟘 = 𝟘
 
 /-- Derive `CommRig s` from instances of its axioms. -/
-public protected abbrev CommRig.infer [OpAssoc s.add] [OpComm s.add] [OpRightId s.add s.zero] [OpAssoc s.mul] [OpComm s.mul] [OpRightDistrib s.mul s.add] [OpRightNil s.mul s.zero] : CommRig s where
+public protected abbrev CommRig.infer [OpAssoc s.add] [OpComm s.add] [OpRightId s.add s.zero]
+    [OpAssoc s.mul] [OpComm s.mul] [OpRightDistrib s.mul s.add] [OpRightNil s.mul s.zero] :
+    CommRig s where
   add_assoc := op_assoc _
   add_comm := op_comm _
   add_right_id := op_right_id _
@@ -80,7 +84,9 @@ public class CancelRig : Prop extends Semiring (no_index s.toSemiringSig) where
   protected add_right_cancel (x) {y z} : y ⊹ x = z ⊹ x → y = z
 
 /-- Derive `CancelRig s` from instances of its axioms. -/
-public protected abbrev CancelRig.infer [OpAssoc s.add] [OpComm s.add] [OpRightId s.add s.zero] [OpRightCancel s.add] [OpAssoc s.mul] [OpLeftDistrib s.mul s.add] [OpRightDistrib s.mul s.add] : CancelRig s where
+public protected abbrev CancelRig.infer [OpAssoc s.add] [OpComm s.add] [OpRightId s.add s.zero]
+    [OpRightCancel s.add] [OpAssoc s.mul] [OpLeftDistrib s.mul s.add] [OpRightDistrib s.mul s.add] :
+    CancelRig s where
   add_assoc := op_assoc _
   add_comm := op_comm _
   add_right_id := op_right_id _
@@ -95,7 +101,8 @@ variable {s} [self : CancelRig s]
 local instance : OpRightId (no_index s.add) (no_index s.zero) := ⟨CancelRig.add_right_id⟩
 local instance : OpRightCancel (no_index s.add) := ⟨CancelRig.add_right_cancel⟩
 
-public instance toAddCancelCommMonoid : CancelCommMonoid (no_index s.toAddMonoidSig) := CancelCommMonoid.infer _
+public instance toAddCancelCommMonoid : CancelCommMonoid (no_index s.toAddMonoidSig) :=
+  CancelCommMonoid.infer _
 
 public protected theorem mul_left_zero (x) : 𝟘 ⋆ x = 𝟘 :=
   op_right_cancel (.⊹.) (𝟘 ⋆ x) <| calc
@@ -121,7 +128,9 @@ public class CancelCommRig : Prop extends CommSemiring (no_index s.toSemiringSig
   protected add_right_cancel (x) {y z} : y ⊹ x = z ⊹ x → y = z
 
 /-- Derive `CancelCommRig s` from instances of its axioms. -/
-public protected abbrev CancelCommRig.infer [OpAssoc s.add] [OpComm s.add] [OpRightId s.add s.zero] [OpRightCancel s.add] [OpAssoc s.mul] [OpComm s.mul] [OpRightDistrib s.mul s.add] : CancelCommRig s where
+public protected abbrev CancelCommRig.infer [OpAssoc s.add] [OpComm s.add] [OpRightId s.add s.zero]
+    [OpRightCancel s.add] [OpAssoc s.mul] [OpComm s.mul] [OpRightDistrib s.mul s.add] :
+    CancelCommRig s where
   add_assoc := op_assoc _
   add_comm := op_comm _
   add_right_id := op_right_id _

@@ -19,7 +19,8 @@ public class Monoid : Prop extends Semigroup (no_index s.toSemigroupSig) where
   protected op_right_id (x) : x ⋆ e = x
 
 /-- Derive `Monoid s` from instances of its axioms. -/
-public protected abbrev Monoid.infer [OpAssoc s.op] [OpLeftId s.op s.id] [OpRightId s.op s.id] : Monoid s where
+public protected abbrev Monoid.infer [OpAssoc s.op] [OpLeftId s.op s.id] [OpRightId s.op s.id] :
+    Monoid s where
   op_assoc := op_assoc _
   op_left_id := op_left_id _
   op_right_id := op_right_id _
@@ -42,7 +43,8 @@ public class CommMonoid : Prop extends CommSemigroup (no_index s.toSemigroupSig)
   protected op_right_id (x) : x ⋆ e = x
 
 /-- Derive `CommMonoid s` from instances of its axioms. -/
-public protected abbrev CommMonoid.infer [OpAssoc s.op] [OpComm s.op] [OpRightId s.op s.id] : CommMonoid s where
+public protected abbrev CommMonoid.infer [OpAssoc s.op] [OpComm s.op] [OpRightId s.op s.id] :
+    CommMonoid s where
   op_assoc := op_assoc _
   op_comm := op_comm _
   op_right_id := op_right_id _
@@ -65,7 +67,8 @@ end CommMonoid
 public class CancelMonoid : Prop extends Monoid s, CancelSemigroup (no_index s.toSemigroupSig)
 
 /-- Derive `CancelMonoid s` from instances of its axioms. -/
-public protected abbrev CancelMonoid.infer [OpAssoc s.op] [OpLeftId s.op s.id] [OpRightId s.op s.id] [OpLeftCancel s.op] [OpRightCancel s.op] : CancelMonoid s where
+public protected abbrev CancelMonoid.infer [OpAssoc s.op] [OpLeftId s.op s.id] [OpRightId s.op s.id]
+    [OpLeftCancel s.op] [OpRightCancel s.op] : CancelMonoid s where
   op_assoc := op_assoc _
   op_left_id := op_left_id _
   op_right_id := op_right_id _
@@ -83,10 +86,12 @@ public instance : CancelCategory (no_index s.toCategorySig) where
 end CancelMonoid
 
 /-- Cancellative commutative monoids. -/
-public class CancelCommMonoid : Prop extends CommMonoid s, CancelCommSemigroup (no_index s.toSemigroupSig)
+public class CancelCommMonoid : Prop
+    extends CommMonoid s, CancelCommSemigroup (no_index s.toSemigroupSig)
 
 /-- Derive `CancelCommMonoid s` from instances of its axioms. -/
-public protected abbrev CancelCommMonoid.infer [OpAssoc s.op] [OpComm s.op] [OpRightId s.op s.id] [OpRightCancel s.op] : CancelCommMonoid s where
+public protected abbrev CancelCommMonoid.infer [OpAssoc s.op] [OpComm s.op] [OpRightId s.op s.id]
+    [OpRightCancel s.op] : CancelCommMonoid s where
   op_assoc := op_assoc _
   op_comm := op_comm _
   op_right_id := op_right_id _

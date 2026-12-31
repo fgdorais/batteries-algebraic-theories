@@ -41,7 +41,8 @@ private instance [CommSemigroup s] : CommMonoid (withId s) where
   | none => rfl
   | some _ => rfl
 
-private instance (h : β → γ) [SemigroupHom s t h] : MonoidHom (withId s) (withId t) (Option.map h) where
+private instance (h : β → γ) [SemigroupHom s t h] :
+    MonoidHom (withId s) (withId t) (Option.map h) where
   op_hom
   | none, _ => rfl
   | some _, none => rfl
@@ -50,7 +51,8 @@ private instance (h : β → γ) [SemigroupHom s t h] : MonoidHom (withId s) (wi
 
 end WithId
 
-/-- The free commutative semigroup: the elements of the free commutative monoid other than the identity. -/
+/-- The free commutative semigroup: the elements of the free commutative monoid other than the
+identity. -/
 public structure Expr {α : Type _} (xs : List α) where
   /-- The element of the free commutative monoid. -/
   val : CommMonoid.Expr xs
@@ -68,10 +70,12 @@ public instance instDecidableEq {α} (xs : List α) : DecidableEq (Expr xs)
   | isTrue h => isTrue (Expr.eq h)
   | isFalse h => isFalse fun | rfl => h rfl
 
-public theorem lift_ne_id {α} (x : α) {xs : List α} {a : CommMonoid.Expr xs} (h : a ≠ .id) : a.lift x ≠ .id
+public theorem lift_ne_id {α} (x : α) {xs : List α} {a : CommMonoid.Expr xs} (h : a ≠ .id) :
+    a.lift x ≠ .id
 | h' => h (by injection h')
 
-public theorem op_ne_id {α} : ∀ {xs : List α} {a : CommMonoid.Expr xs} (b : CommMonoid.Expr xs), a ≠ .id → a.op b ≠ .id
+public theorem op_ne_id {α} :
+    ∀ {xs : List α} {a : CommMonoid.Expr xs} (b : CommMonoid.Expr xs), a ≠ .id → a.op b ≠ .id
 | [], .nil, _, h => absurd rfl h
 | _::_, .cons m a, .cons n b, h => fun h' => by
   rw [CommMonoid.Expr.op, CommMonoid.Expr.id] at h'
@@ -80,7 +84,8 @@ public theorem op_ne_id {α} : ∀ {xs : List α} {a : CommMonoid.Expr xs} (b : 
   exact op_ne_id b (fun e => h (by rw [e, CommMonoid.Expr.id])) h'
 
 public theorem var_ne_id {α} : ∀ {xs : List α} (i : Index xs), CommMonoid.Expr.var i ≠ .id
-| _::_, .head => fun h => by rw [CommMonoid.Expr.var, CommMonoid.Expr.id] at h; injection h; contradiction
+| _::_, .head =>
+  fun h => by rw [CommMonoid.Expr.var, CommMonoid.Expr.id] at h; injection h; contradiction
 | _::_, .tail i => lift_ne_id _ (var_ne_id i)
 
 /-- The same expression over a longer list. -/
@@ -144,7 +149,8 @@ private theorem some_evalAt (f : Index xs → β) (a : Expr xs) :
   apply Option.some.inj
   rw [some_evalAt, some_evalAt, lift, CommMonoid.Expr.evalAt_cons_zero]
 
-@[simp] public theorem evalAt_var [CommSemigroup s] (f : Index xs → β) (i : Index xs) : evalAt s f (var i) = f i := by
+@[simp] public theorem evalAt_var [CommSemigroup s] (f : Index xs → β) (i : Index xs) :
+    evalAt s f (var i) = f i := by
   apply Option.some.inj
   rw [some_evalAt, var, CommMonoid.Expr.evalAt_var]
 
@@ -170,7 +176,8 @@ public theorem eval_eq_evalAt (a : Expr xs) : eval s a = evalAt s Index.val a :=
 @[simp] public theorem eval_var [CommSemigroup s] (i : Index xs) : eval s (var i) = i.val :=
   evalAt_var s Index.val i
 
-@[simp] public theorem eval_op [CommSemigroup s] (a b : Expr xs) : eval s (Expr.op a b) = s.op (eval s a) (eval s b) :=
+@[simp] public theorem eval_op [CommSemigroup s] (a b : Expr xs) :
+    eval s (Expr.op a b) = s.op (eval s a) (eval s b) :=
   evalAt_op s Index.val a b
 
 end Eval
@@ -185,7 +192,8 @@ public instance [CommSemigroup s] (f : Index xs → β) : SemigroupHom (sig xs) 
 public theorem hom_evalAt (h : β → γ) [SemigroupHom s t h] (f : Index xs → β) (a : Expr xs) :
     h (evalAt s f a) = evalAt t (fun i => h (f i)) a := by
   apply Option.some.inj
-  rw [some_evalAt, ← Option.map_some, some_evalAt, CommMonoid.Expr.hom_evalAt (withId s) (withId t) (Option.map h)]
+  rw [some_evalAt, ← Option.map_some, some_evalAt,
+    CommMonoid.Expr.hom_evalAt (withId s) (withId t) (Option.map h)]
   rfl
 
 /-- The free commutative monoid is the free commutative semigroup with an identity. -/
@@ -211,7 +219,8 @@ private theorem val_evalAt_sig {ys : List β} (f : Index xs → Index ys) (a : E
   Expr.eq <| (val_evalAt_sig id a).trans (CommMonoid.Expr.map_id a.val)
 
 /-- The universal property: a homomorphism is evaluation at its values on the generators. -/
-public theorem hom_eq_evalAt (h : Expr xs → β) [SemigroupHom (sig xs) s h] (a : Expr xs) : h a = evalAt s (fun i => h (var i)) a := by
+public theorem hom_eq_evalAt (h : Expr xs → β) [SemigroupHom (sig xs) s h] (a : Expr xs) :
+    h a = evalAt s (fun i => h (var i)) a := by
   rw [← hom_evalAt (sig xs) s h var a, evalAt_sig_var]
 
 public instance (x : α) : SemigroupHom (sig xs) (sig (x :: xs)) (lift x) where
@@ -223,7 +232,8 @@ section Functor
 variable {α β γ : Type _} {xs : List α} {ys : List β} {zs : List γ}
 
 /-- Send each generator to its image. The exponents of generators with the same image are added. -/
-@[expose] public def map (f : Index.Map xs ys) : Expr xs → Expr ys := evalAt (sig ys) fun i => var (f i)
+@[expose] public def map (f : Index.Map xs ys) : Expr xs → Expr ys :=
+  evalAt (sig ys) fun i => var (f i)
 
 @[simp] public theorem map_var (f : Index.Map xs ys) (i : Index xs) : map f (var i) = var (f i) :=
   evalAt_var (sig ys) ..
@@ -231,19 +241,22 @@ variable {α β γ : Type _} {xs : List α} {ys : List β} {zs : List γ}
 public instance (f : Index.Map xs ys) : SemigroupHom (sig xs) (sig ys) (map f) :=
   inferInstanceAs (SemigroupHom (sig xs) (sig ys) (evalAt (sig ys) fun i => var (f i)))
 
-public theorem map_op (f : Index.Map xs ys) (a b : Expr xs) : map f (Expr.op a b) = Expr.op (map f a) (map f b) :=
+public theorem map_op (f : Index.Map xs ys) (a b : Expr xs) :
+    map f (Expr.op a b) = Expr.op (map f a) (map f b) :=
   evalAt_op (sig ys) ..
 
 /-- The map on free commutative semigroups is the one on free commutative monoids. -/
 public theorem val_map (f : Index.Map xs ys) (a : Expr xs) : (map f a).val = a.val.map f :=
   val_evalAt_sig ..
 
-public theorem evalAt_map (s : SemigroupSig γ) [CommSemigroup s] (g : Index ys → γ) (f : Index.Map xs ys) (a : Expr xs) :
+public theorem evalAt_map (s : SemigroupSig γ) [CommSemigroup s] (g : Index ys → γ)
+    (f : Index.Map xs ys) (a : Expr xs) :
     evalAt s g (map f a) = evalAt s (fun i => g (f i)) a := by
   simp only [map, hom_evalAt (sig ys) s (evalAt s g), evalAt_var]
 
 /-- Evaluation is natural: a map that keeps the values does not change the result. -/
-public theorem eval_map (s : SemigroupSig α) [CommSemigroup s] {xs ys : List α} (f : Index.Over xs ys) (a : Expr xs) :
+public theorem eval_map (s : SemigroupSig α) [CommSemigroup s] {xs ys : List α}
+    (f : Index.Over xs ys) (a : Expr xs) :
     eval s (map f.val a) = eval s a := by
   simp only [eval_eq_evalAt, evalAt_map, f.property]
 
@@ -252,7 +265,8 @@ public theorem lift_eq_map (x : α) (a : Expr xs) : lift x a = map Index.tail a 
 
 public theorem map_id (a : Expr xs) : map id a = a := evalAt_sig_var a
 
-public theorem map_map (g : Index.Map ys zs) (f : Index.Map xs ys) (a : Expr xs) : map g (map f a) = map (g ∘ f) a :=
+public theorem map_map (g : Index.Map ys zs) (f : Index.Map xs ys) (a : Expr xs) :
+    map g (map f a) = map (g ∘ f) a :=
   evalAt_map (sig zs) ..
 
 /-- The free commutative semigroup is a functor on lists. -/
@@ -286,7 +300,8 @@ public class Reflect {α} (s : SemigroupSig α) (x : α) (xs : List α) where
   expr : Expr xs
   eval_eq : expr.eval s = x
 
-public protected theorem Reflect.eq {α} (s : SemigroupSig α) (x xs) [inst : Reflect s x xs] : inst.expr.eval s = x := inst.eval_eq
+public protected theorem Reflect.eq {α} (s : SemigroupSig α) (x xs) [inst : Reflect s x xs] :
+    inst.expr.eval s = x := inst.eval_eq
 
 namespace Reflect
 variable {α} (s : SemigroupSig α) [CommSemigroup s]
@@ -294,7 +309,8 @@ variable {α} (s : SemigroupSig α) [CommSemigroup s]
 /-- `Var s x xs` finds the atom `x` in the list `xs`. -/
 public class Var (x : α) (xs : List α) extends Reflect s x xs
 
-public instance (priority:=low) instVarLift (x y : α) (xs : List α) [Var s y xs] : Var s y (x :: xs) where
+public instance (priority:=low) instVarLift (x y : α) (xs : List α) [Var s y xs] :
+    Var s y (x :: xs) where
   expr := Expr.lift x (expr s y)
   eval_eq := by simp [eval_eq]
 
@@ -302,13 +318,16 @@ public instance instVarSelf (x : α) (xs : List α) : Var s x (x :: xs) where
   expr := Expr.var Index.head
   eval_eq := by simp
 
-public instance instOp (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y xs] : Reflect s (no_index (s.op x y)) xs where
+public instance instOp (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y xs] :
+    Reflect s (no_index (s.op x y)) xs where
   expr := Expr.op (expr s x) (expr s y)
   eval_eq := by simp [eval_eq]
 
 end Reflect
 
-@[reflect, nolint unusedArguments] public theorem reflect {α} (s : SemigroupSig α) [CommSemigroup s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
+@[reflect, nolint unusedArguments] public theorem reflect {α} (s : SemigroupSig α)
+    [CommSemigroup s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] :
+    Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
   intro h
   rw [← Reflect.eq s a xs, ← Reflect.eq s b xs, h]
 

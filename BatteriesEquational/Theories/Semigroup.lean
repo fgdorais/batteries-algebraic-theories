@@ -55,7 +55,8 @@ public protected theorem op_right_comm (x y z) : (x ⋆ y) ⋆ z = (x ⋆ z) ⋆
   _ = (x ⋆ z) ⋆ y := by rw [op_assoc (.⋆.) x z y]
 public instance : OpRightComm (no_index s.op) := ⟨CommSemigroup.op_right_comm⟩
 
-public protected theorem op_cross_comm (x₁ x₂ y₁ y₂) : (x₁ ⋆ x₂) ⋆ (y₁ ⋆ y₂) = (x₁ ⋆ y₁) ⋆ (x₂ ⋆ y₂) := calc
+public protected theorem op_cross_comm (x₁ x₂ y₁ y₂) :
+    (x₁ ⋆ x₂) ⋆ (y₁ ⋆ y₂) = (x₁ ⋆ y₁) ⋆ (x₂ ⋆ y₂) := calc
   _ = x₁ ⋆ (x₂ ⋆ (y₁ ⋆ y₂)) := by rw [op_assoc (.⋆.) x₁ x₂ (y₁ ⋆ y₂)]
   _ = x₁ ⋆ (y₁ ⋆ (x₂ ⋆ y₂)) := by rw [op_left_comm (.⋆.) x₂ y₁ y₂]
   _ = (x₁ ⋆ y₁) ⋆ (x₂ ⋆ y₂) := by rw [op_assoc (.⋆.) x₁ y₁ (x₂ ⋆ y₂)]
@@ -69,7 +70,8 @@ public class CancelSemigroup : Prop extends Semigroup s where
   protected op_right_cancel (x) {y z} : y ⋆ x = z ⋆ x → y = z
 
 /-- Derive `CancelSemigroup s` from instances of its axioms. -/
-public protected abbrev CancelSemigroup.infer [OpAssoc s.op] [OpLeftCancel s.op] [OpRightCancel s.op] : CancelSemigroup s where
+public protected abbrev CancelSemigroup.infer [OpAssoc s.op] [OpLeftCancel s.op]
+    [OpRightCancel s.op] : CancelSemigroup s where
   op_assoc := op_assoc _
   op_left_cancel := op_left_cancel _
   op_right_cancel := op_right_cancel _
@@ -93,7 +95,8 @@ public class CancelCommSemigroup : Prop extends CommSemigroup s where
   protected op_right_cancel (x) {y z} : y ⋆ x = z ⋆ x → y = z
 
 /-- Derive `CancelCommSemigroup s` from instances of its axioms. -/
-public protected abbrev CancelCommSemigroup.infer [OpAssoc s.op] [OpComm s.op] [OpRightCancel s.op] : CancelCommSemigroup s where
+public protected abbrev CancelCommSemigroup.infer [OpAssoc s.op] [OpComm s.op]
+    [OpRightCancel s.op] : CancelCommSemigroup s where
   op_assoc := op_assoc _
   op_comm := op_comm _
   op_right_cancel := op_right_cancel _

@@ -22,7 +22,9 @@ public class Ring : Prop extends Semiring (no_index s.toSemiringSig) where
   protected add_right_inv (x) : x ⊹ ∼x = 𝟘
 
 /-- Derive `Ring s` from instances of its axioms. -/
-public protected abbrev Ring.infer [OpAssoc s.add] [OpComm s.add] [OpRightInv s.add s.neg s.zero] [OpRightId s.add s.zero] [OpAssoc s.mul] [OpLeftDistrib s.mul s.add] [OpRightDistrib s.mul s.add] : Ring s where
+public protected abbrev Ring.infer [OpAssoc s.add] [OpComm s.add] [OpRightInv s.add s.neg s.zero]
+    [OpRightId s.add s.zero] [OpAssoc s.mul] [OpLeftDistrib s.mul s.add]
+    [OpRightDistrib s.mul s.add] : Ring s where
   add_assoc := op_assoc _
   add_comm := op_comm _
   add_right_id := op_right_id _
@@ -35,7 +37,8 @@ namespace Ring
 variable {s} [self : Ring s]
 
 local instance : OpRightId (no_index s.add) (no_index s.zero) := ⟨Ring.add_right_id⟩
-local instance : OpRightInv (no_index s.add) (no_index s.neg) (no_index s.zero) := ⟨Ring.add_right_inv⟩
+local instance : OpRightInv (no_index s.add) (no_index s.neg) (no_index s.zero) :=
+  ⟨Ring.add_right_inv⟩
 
 public instance toAddCommGroup : CommGroup (no_index s.toAddGroupSig) := CommGroup.infer _
 
@@ -49,7 +52,9 @@ public class CommRing : Prop extends CommSemiring (no_index s.toSemiringSig) whe
   protected add_right_inv (x) : x ⊹ ∼x = 𝟘
 
 /-- Derive `CommRing s` from instances of its axioms. -/
-public protected abbrev CommRing.infer [OpAssoc s.add] [OpComm s.add] [OpRightInv s.add s.neg s.zero] [OpRightId s.add s.zero] [OpAssoc s.mul] [OpComm s.mul] [OpRightDistrib s.mul s.add] : CommRing s where
+public protected abbrev CommRing.infer [OpAssoc s.add] [OpComm s.add]
+    [OpRightInv s.add s.neg s.zero] [OpRightId s.add s.zero] [OpAssoc s.mul] [OpComm s.mul]
+    [OpRightDistrib s.mul s.add] : CommRing s where
   add_assoc := op_assoc _
   add_comm := op_comm _
   add_right_id := op_right_id _
@@ -62,7 +67,8 @@ namespace CommRing
 variable {s} [self : CommRing s]
 
 local instance : OpRightId (no_index s.add) (no_index s.zero) := ⟨CommRing.add_right_id⟩
-local instance : OpRightInv (no_index s.add) (no_index s.neg) (no_index s.zero) := ⟨CommRing.add_right_inv⟩
+local instance : OpRightInv (no_index s.add) (no_index s.neg) (no_index s.zero) :=
+  ⟨CommRing.add_right_inv⟩
 
 public instance toRing : Ring s := Ring.infer _
 

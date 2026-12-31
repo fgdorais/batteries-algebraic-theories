@@ -103,7 +103,8 @@ variable {α : Type _} {β : α → α → Type _}
 example (s : SemicategorySig β) [CancelSemicategory s] : Semicategory s := inferInstance
 example (s : CategorySig β) [Category s] : Semicategory s.toSemicategorySig := inferInstance
 example (s : CategorySig β) [CancelCategory s] : Category s := inferInstance
-example (s : CategorySig β) [CancelCategory s] : CancelSemicategory s.toSemicategorySig := inferInstance
+example (s : CategorySig β) [CancelCategory s] : CancelSemicategory s.toSemicategorySig :=
+  inferInstance
 example (s : GroupoidSig β) [Groupoid s] : CancelCategory s.toCategorySig := inferInstance
 end Category
 

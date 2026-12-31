@@ -19,6 +19,8 @@ parts of a ring are covered by the same theorems.
   laws. The `infer` function of a theory builds an instance from the laws that are already known.
 - `BatteriesEquational.Morphisms` defines the homomorphisms between models, including functors
   between categories.
+- `BatteriesEquational.Index` defines the positions of a list, which are the generators of the free
+  models.
 - `BatteriesEquational.Categories` defines the categories of types and of lists. A map between
   lists is a function between their positions.
 - `BatteriesEquational.Instances` provides the usual structures on `Nat`, `Int` and `Rat`,
