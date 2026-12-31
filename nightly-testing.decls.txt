@@ -1580,7 +1580,10 @@ Equational.Reflection.Lazy.Outcome.noConfusion
 Equational.Reflection.Lazy.Outcome.noConfusionType
 Equational.Reflection.Lazy.Outcome.notLaw
 Equational.Reflection.Lazy.Outcome.notLaw.elim
-Equational.Reflection.Lazy.Outcome.notLaw.sizeOf_spec	10931059517126329910
+Equational.Reflection.Lazy.Outcome.notLaw.inj	4893100174686309826
+Equational.Reflection.Lazy.Outcome.notLaw.injEq	3413745982042058682
+Equational.Reflection.Lazy.Outcome.notLaw.noConfusion
+Equational.Reflection.Lazy.Outcome.notLaw.sizeOf_spec	7642839006164520815
 Equational.Reflection.Lazy.Outcome.rec
 Equational.Reflection.Lazy.Outcome.recOn
 Equational.Reflection.Lazy.Outcome.tooLong
