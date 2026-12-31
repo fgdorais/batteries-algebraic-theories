@@ -1,0 +1,28 @@
+name: PR Title
+
+# Pull requests are squashed, so the title becomes the commit message. This is apart from the CI
+# pipeline so that editing a title runs only this check, not a build.
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+concurrency:
+  group: pr-title-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  pr-title:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the title
+        env:
+          # Anyone can write a title, so it must reach the script as a variable, never as code.
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if ! [[ "$TITLE" =~ ^(feat|fix|perf|refactor|style|doc|chore):\ [^[:space:]] ]]; then
+            echo "::error::Start the title with feat, fix, perf, refactor, style, doc or chore," \
+              "then a colon and a space, as in 'feat: free rings'"
+            exit 1
+          fi
