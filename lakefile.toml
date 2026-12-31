@@ -1,5 +1,5 @@
 name = "batteries-equational"
-defaultTargets = ["BatteriesEquational", "BatteriesEquationalTest"]
+defaultTargets = ["BatteriesEquational", "BatteriesEquationalTest", "BatteriesEquationalStyle"]
 testDriver = "BatteriesEquationalTest"
 lintDriver = "batteries/runLinter"
 
@@ -8,6 +8,33 @@ name = "BatteriesEquational"
 
 [[lean_lib]]
 name = "BatteriesEquationalTest"
+
+# The style linter reads the source files, so it must run again when one of them changes.
+[[lean_lib]]
+name = "BatteriesEquationalStyle"
+needs = ["librarySources", "libraryRoot", "testSources", "testRoot"]
+
+[[input_dir]]
+name = "librarySources"
+path = "BatteriesEquational"
+filter = {extension = ["lean"]}
+text = true
+
+[[input_file]]
+name = "libraryRoot"
+path = "BatteriesEquational.lean"
+text = true
+
+[[input_dir]]
+name = "testSources"
+path = "BatteriesEquationalTest"
+filter = {extension = ["lean"]}
+text = true
+
+[[input_file]]
+name = "testRoot"
+path = "BatteriesEquationalTest.lean"
+text = true
 
 [[require]]
 name = "batteries"
