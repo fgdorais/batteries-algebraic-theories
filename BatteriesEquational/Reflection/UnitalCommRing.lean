@@ -6,7 +6,7 @@ module
 
 import Batteries.Linter.Misc
 public meta import BatteriesEquational.Reflection.Tactic
-public import BatteriesEquational.Categories
+public import BatteriesEquational.ListFunctor
 public import BatteriesEquational.Instances
 public import BatteriesEquational.Theories.UnitalRing
 public import BatteriesEquational.Reflection.Polynomial
@@ -263,22 +263,12 @@ public theorem map_map (g : Index.Map ys zs) (f : Index.Map xs ys) (a : Expr xs)
   evalAt_map (sig zs) ..
 
 /-- The free unital commutative ring is a functor on lists. -/
-public instance : CategoryHom (Index.Map.sig α) Function.sig Expr fun _ _ => map where
-  dop_hom _ _ _ g f := funext fun a => (map_map g f a).symm
-  did_hom _ := funext map_id
+public instance : CategoryHom (Index.Map.sig α) Function.sig Expr fun _ _ => map :=
+  ListFunctor.categoryHom map map_id map_map α
 
 /-- A bijection between the generators extends to the free unital commutative rings. -/
-@[expose] public def mapEquiv (e : Index xs ≃ Index ys) : Expr xs ≃ Expr ys where
-  toFun := map e.toFun
-  invFun := map e.invFun
-  left_inv a := by rw [map_map, e.invFun_comp_toFun, map_id]
-  right_inv a := by rw [map_map, e.toFun_comp_invFun, map_id]
-
-public instance (e : Index xs ≃ Index ys) : UnitalRingHom (sig xs) (sig ys) (mapEquiv e).toFun :=
-  inferInstanceAs (UnitalRingHom (sig xs) (sig ys) (map e.toFun))
-
-public instance (e : Index xs ≃ Index ys) : UnitalRingHom (sig ys) (sig xs) (mapEquiv e).invFun :=
-  inferInstanceAs (UnitalRingHom (sig ys) (sig xs) (map e.invFun))
+public abbrev mapEquiv (e : Index xs ≃ Index ys) : Expr xs ≃ Expr ys :=
+  ListFunctor.mapEquiv map map_id map_map e
 
 /-- Free unital commutative rings with the same number of generators are isomorphic. -/
 public abbrev equiv (h : xs.length = ys.length) : Expr xs ≃ Expr ys := mapEquiv (Index.equiv h)

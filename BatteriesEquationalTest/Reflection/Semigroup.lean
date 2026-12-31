@@ -114,7 +114,7 @@ example :
     ((Expr.equiv (xs:=[(1 : Int), 2]) (ys:=[(3 : Nat), 5]) rfl).toFun
       (.app (.var .head) (.tail .head))).eval
     Nat.sig.toMulSemigroupSig = 15 := by
-  simp only [Expr.equiv, Expr.mapEquiv, Expr.map, Index.equiv, Expr.eval_app, Expr.eval_var]
+  simp only [Expr.map, Index.equiv, Expr.eval_app, Expr.eval_var]
   rfl
 
 /-- Any bijection between the positions gives an isomorphism, not only the one that keeps the order.
@@ -130,5 +130,6 @@ def swapEquiv (a b : α) : Index [a, b] ≃ Index [b, a] where
     | .tail .head => rfl
 
 example (a b : α) (e : Expr [a, b]) :
-    (Expr.mapEquiv (swapEquiv a b)).invFun ((Expr.mapEquiv (swapEquiv a b)).toFun e) = e := by simp
+    (Expr.mapEquiv (swapEquiv a b)).invFun ((Expr.mapEquiv (swapEquiv a b)).toFun e) = e :=
+  (Expr.mapEquiv (swapEquiv a b)).left_inv e
 end
