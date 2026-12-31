@@ -334,12 +334,4 @@ end Reflect
   intro h
   rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
 
-public meta section
-
-/-- `semiring s` proves an equation that holds in all semirings, where `s` is the signature.
-It is `reflect s using Semiring`, and it is available after `open Semiring`. -/
-scoped macro "semiring" opts:reflectOption* ppSpace s:term : tactic => `(tactic| reflect $[$opts:reflectOption]* $s using Semiring)
-
-end
-
 end Equational.Semiring

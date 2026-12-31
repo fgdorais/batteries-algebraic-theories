@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 import BatteriesEquational.Instances
+import BatteriesEquational.Reflection.EqTactics
 import BatteriesEquational.Reflection.UnitalCommSemiring
 
 open Equational
@@ -22,8 +23,7 @@ example : (a ⊹ b) ⋆ (a ⊹ b) = a ⋆ a ⊹ (a ⋆ b ⊹ a ⋆ b) ⊹ b ⋆ 
 example : (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) = ((d ⊹ b ⊹ c ⊹ a) ⋆ (a ⊹ d ⊹ c ⊹ b)) ⋆ (a ⊹ b ⊹ c ⊹ d) := by
   reflect s
 
-open UnitalCommSemiring in
-example : (a ⊹ b) ⋆ (c ⊹ d) = (a ⋆ c ⊹ b ⋆ d) ⊹ (b ⋆ c ⊹ a ⋆ d) := by unital_comm_semiring s
+example : (a ⊹ b) ⋆ (c ⊹ d) = (a ⋆ c ⊹ b ⋆ d) ⊹ (b ⋆ c ⊹ a ⋆ d) := by eq_semiring +unit +comm s
 
 example : (a ⊹ 𝟙) ⋆ (a ⊹ 𝟙) = a ⋆ a ⊹ (a ⊹ a) ⊹ 𝟙 := by reflect s
 

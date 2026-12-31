@@ -355,12 +355,4 @@ end Reflect
   intro h
   rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
 
-public meta section
-
-/-- `comm_ring s` proves an equation that holds in all commutative rings, where `s` is the signature.
-It is `reflect s using CommRing`, and it is available after `open CommRing`. -/
-scoped macro "comm_ring" opts:reflectOption* ppSpace s:term : tactic => `(tactic| reflect $[$opts:reflectOption]* $s using CommRing)
-
-end
-
 end Equational.CommRing

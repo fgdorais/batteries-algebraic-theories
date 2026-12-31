@@ -320,12 +320,4 @@ end Reflect
   intro h
   rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
 
-public meta section
-
-/-- `rig s` proves an equation that holds in all rigs, where `s` is the signature.
-It is `reflect s using Rig`, and it is available after `open Rig`. -/
-scoped macro "rig" opts:reflectOption* ppSpace s:term : tactic => `(tactic| reflect $[$opts:reflectOption]* $s using Rig)
-
-end
-
 end Equational.Rig

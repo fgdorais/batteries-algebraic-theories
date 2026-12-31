@@ -334,12 +334,4 @@ end Reflect
   intro h
   rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
 
-public meta section
-
-/-- `comm_semiring s` proves an equation that holds in all commutative semirings, where `s` is the signature.
-It is `reflect s using CommSemiring`, and it is available after `open CommSemiring`. -/
-scoped macro "comm_semiring" opts:reflectOption* ppSpace s:term : tactic => `(tactic| reflect $[$opts:reflectOption]* $s using CommSemiring)
-
-end
-
 end Equational.CommSemiring
