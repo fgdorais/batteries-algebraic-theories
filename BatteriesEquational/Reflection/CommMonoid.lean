@@ -272,12 +272,4 @@ end Reflect
   intro h
   rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
 
-public meta section
-
-/-- `comm_monoid s` proves an equation that holds in all commutative monoids, where `s` is the signature.
-It is `reflect s using CommMonoid`, and it is available after `open CommMonoid`. -/
-scoped macro "comm_monoid " s:term : tactic => `(tactic| reflect $s using CommMonoid)
-
-end
-
 end Equational.CommMonoid

@@ -319,12 +319,4 @@ end Reflect
   intro h
   rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
 
-public meta section
-
-/-- `comm_rig s` proves an equation that holds in all commutative rigs, where `s` is the signature.
-It is `reflect s using CommRig`, and it is available after `open CommRig`. -/
-scoped macro "comm_rig" opts:reflectOption* ppSpace s:term : tactic => `(tactic| reflect $[$opts:reflectOption]* $s using CommRig)
-
-end
-
 end Equational.CommRig

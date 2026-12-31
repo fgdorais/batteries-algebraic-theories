@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 import BatteriesEquational.Instances
+import BatteriesEquational.Reflection.EqTactics
 import BatteriesEquational.Reflection.UnitalCommRig
 
 open Equational
@@ -27,8 +28,7 @@ example : a ⋆ 𝟘 ⊹ b = b := by reflect s
 example : (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) = ((d ⊹ b ⊹ c ⊹ a) ⋆ (a ⊹ d ⊹ c ⊹ b)) ⋆ (a ⊹ b ⊹ c ⊹ d) := by
   reflect s
 
-open UnitalCommRig in
-example : (a ⊹ b) ⋆ (c ⊹ d) = (a ⋆ c ⊹ b ⋆ d) ⊹ (b ⋆ c ⊹ a ⋆ d) := by unital_comm_rig s
+example : (a ⊹ b) ⋆ (c ⊹ d) = (a ⋆ c ⊹ b ⋆ d) ⊹ (b ⋆ c ⊹ a ⋆ d) := by eq_rig +unit +comm s
 
 /--
 error: `reflect` can't prove

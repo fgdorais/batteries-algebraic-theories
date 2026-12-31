@@ -458,12 +458,4 @@ end Reflect
   intro h
   rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
 
-public meta section
-
-/-- `comm_group s` proves an equation that holds in all commutative groups, where `s` is the signature.
-It is `reflect s using CommGroup`, and it is available after `open CommGroup`. -/
-scoped macro "comm_group " s:term : tactic => `(tactic| reflect $s using CommGroup)
-
-end
-
 end Equational.CommGroup

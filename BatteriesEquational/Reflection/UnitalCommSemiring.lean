@@ -328,12 +328,4 @@ end Reflect
   intro h
   rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
 
-public meta section
-
-/-- `unital_comm_semiring s` proves an equation that holds in all unital commutative semirings, where `s` is the signature.
-It is `reflect s using UnitalCommSemiring`, and it is available after `open UnitalCommSemiring`. -/
-scoped macro "unital_comm_semiring" opts:reflectOption* ppSpace s:term : tactic => `(tactic| reflect $[$opts:reflectOption]* $s using UnitalCommSemiring)
-
-end
-
 end Equational.UnitalCommSemiring

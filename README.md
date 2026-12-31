@@ -31,10 +31,10 @@ parts of a ring are covered by the same theorems.
   these theories, and for new ones marked with `@[reflect]`. In semirings, rigs and rings, it can
   keep sums in products as atoms until they must be broken up. It decides by itself when to do so,
   and `reflect +lazy` and `reflect -lazy` force it or disable it.
-  The tactics `semigroup`, `comm_semigroup`, `monoid`, `comm_monoid`, `group`, `comm_group`,
-  `comm_semiring`, `comm_rig`, `comm_ring`, `unital_comm_semiring`, `unital_comm_rig`,
-  `unital_comm_ring`, `semiring`, `rig`, `ring`, `unital_semiring`, `unital_rig` and `unital_ring`
-  each use one theory, and are available after opening its namespace, such as `Equational.Group`.
+  The tactics `eq_semigroup`, `eq_monoid`, `eq_group`, `eq_semiring`, `eq_rig` and `eq_ring` each use
+  one kind of theory. By default, they use commutativity if it is known, and a one if the signature
+  has it. The options `+comm` and `+unit` require them, and `-comm` and `-unit` do not use them. For
+  example, `eq_rig +unit -comm s` uses only the laws of unital rigs.
 
 Declarations are in the `Equational` namespace.
 
@@ -53,6 +53,9 @@ example (x y z : Int) : x + (-y + z) + z = z + (x - y) + z :=
 
 example (x y z : Int) : x + (-y + z) + z = z + (x - y) + z := by
   reflect Int.sig.toAddGroupSig
+
+example (x y : Int) : (x + 1) * y = y * x + y := by
+  eq_ring Int.sig
 ```
 
 ## Usage

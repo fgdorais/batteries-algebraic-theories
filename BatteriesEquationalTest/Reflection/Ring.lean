@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 import BatteriesEquational.Instances
+import BatteriesEquational.Reflection.EqTactics
 import BatteriesEquational.Reflection.CommRing
 import BatteriesEquational.Reflection.Ring
 
@@ -28,8 +29,7 @@ example : ∼a ⋆ ∼b = a ⋆ b := by reflect s
 example : (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) = ((d ⊹ b ⊹ c ⊹ a) ⋆ (a ⊹ d ⊹ c ⊹ b)) ⋆ (a ⊹ b ⊹ c ⊹ d) := by
   reflect s
 
-open Ring in
-example : (a ⊹ b) ⋆ (c ⊹ d) = (a ⋆ c ⊹ b ⋆ d) ⊹ (b ⋆ c ⊹ a ⋆ d) := by ring s
+example : (a ⊹ b) ⋆ (c ⊹ d) = (a ⋆ c ⊹ b ⋆ d) ⊹ (b ⋆ c ⊹ a ⋆ d) := by eq_ring s
 
 /--
 error: `reflect` can't prove
