@@ -288,7 +288,7 @@ public instance instMul (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y 
 
 end Reflect
 
-@[reflect, nolint unusedArguments] public theorem reflect {α} (s : UnitalRingSig α) [UnitalCommRing s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
+@[reflect lazy, nolint unusedArguments] public theorem reflect {α} (s : UnitalRingSig α) [UnitalCommRing s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
   intro h
   rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
 
@@ -296,7 +296,7 @@ public meta section
 
 /-- `unital_comm_ring s` proves an equation that holds in all unital commutative rings, where `s` is the signature.
 It is `reflect s using UnitalCommRing`, and it is available after `open UnitalCommRing`. -/
-scoped macro "unital_comm_ring " s:term : tactic => `(tactic| reflect $s using UnitalCommRing)
+scoped macro "unital_comm_ring" opts:reflectOption* ppSpace s:term : tactic => `(tactic| reflect $[$opts:reflectOption]* $s using UnitalCommRing)
 
 end
 

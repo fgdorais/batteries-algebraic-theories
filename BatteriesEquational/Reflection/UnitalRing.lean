@@ -290,7 +290,7 @@ public instance instMul (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y 
 
 end Reflect
 
-@[reflect, nolint unusedArguments] public theorem reflect {α} (s : UnitalRingSig α) [UnitalRing s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
+@[reflect lazy, nolint unusedArguments] public theorem reflect {α} (s : UnitalRingSig α) [UnitalRing s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
   intro h
   rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
 
@@ -298,7 +298,7 @@ public meta section
 
 /-- `unital_ring s` proves an equation that holds in all unital rings, where `s` is the signature.
 It is `reflect s using UnitalRing`, and it is available after `open UnitalRing`. -/
-scoped macro "unital_ring " s:term : tactic => `(tactic| reflect $s using UnitalRing)
+scoped macro "unital_ring" opts:reflectOption* ppSpace s:term : tactic => `(tactic| reflect $[$opts:reflectOption]* $s using UnitalRing)
 
 end
 

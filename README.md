@@ -28,7 +28,9 @@ parts of a ring are covered by the same theorems.
   Both sides are interpreted as normal forms over a list of atoms, which are themselves a model of
   the theory, and the normal forms are compared by `rfl`.
   After `open Equational`, the `reflect` tactic finds the atoms and does the same for any of
-  these theories, and for new ones marked with `@[reflect]`.
+  these theories, and for new ones marked with `@[reflect]`. In semirings, rigs and rings, it can
+  keep sums in products as atoms until they must be broken up. It decides by itself when to do so,
+  and `reflect +lazy` and `reflect -lazy` force it or disable it.
   The tactics `semigroup`, `comm_semigroup`, `monoid`, `comm_monoid`, `group`, `comm_group`,
   `comm_semiring`, `comm_rig`, `comm_ring`, `unital_comm_semiring`, `unital_comm_rig`,
   `unital_comm_ring`, `semiring`, `rig`, `ring`, `unital_semiring`, `unital_rig` and `unital_ring`
