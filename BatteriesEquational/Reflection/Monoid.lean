@@ -217,24 +217,12 @@ public instance (f : Index.Map xs ys) : MonoidHom (sig xs) (sig ys) (map f) wher
   id_hom := rfl
 
 /-- The free monoid is a functor on lists. -/
-public instance : CategoryHom (Index.Map.sig α) Function.sig Expr fun _ _ => map where
-  dop_hom _ _ _ g f := funext fun a => (map_map g f a).symm
-  did_hom _ := funext map_id
+public instance : CategoryHom (Index.Map.sig α) Function.sig Expr fun _ _ => map :=
+  ListFunctor.categoryHom map map_id map_map α
 
 /-- A bijection between the generators extends to the free monoids. -/
-@[expose] public def mapEquiv (e : Index xs ≃ Index ys) : Expr xs ≃ Expr ys where
-  toFun := map e.toFun
-  invFun := map e.invFun
-  left_inv a := by rw [map_map, e.invFun_comp_toFun, map_id]
-  right_inv a := by rw [map_map, e.toFun_comp_invFun, map_id]
-
-public instance (e : Index xs ≃ Index ys) : MonoidHom (sig xs) (sig ys) (mapEquiv e).toFun where
-  op_hom := map_op e.toFun
-  id_hom := rfl
-
-public instance (e : Index xs ≃ Index ys) : MonoidHom (sig ys) (sig xs) (mapEquiv e).invFun where
-  op_hom := map_op e.invFun
-  id_hom := rfl
+public abbrev mapEquiv (e : Index xs ≃ Index ys) : Expr xs ≃ Expr ys :=
+  ListFunctor.mapEquiv map map_id map_map e
 
 /-- Free monoids with the same number of generators are isomorphic. -/
 public abbrev equiv (h : xs.length = ys.length) : Expr xs ≃ Expr ys := mapEquiv (Index.equiv h)
