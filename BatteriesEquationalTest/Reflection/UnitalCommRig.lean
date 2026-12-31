@@ -121,3 +121,20 @@ example (xs : List α) (ys : List β) (h : xs.length = ys.length) :
     UnitalRigHom (Expr.sig ys) (Expr.sig xs) (Expr.equiv h).invFun := inferInstance
 
 end Functor
+
+/-! The kernel must not slow down exponentially with the number of atoms. Sums that are nested to the
+right are the hardest. -/
+
+section ManyAtoms
+variable {α : Type _} (s : UnitalRigSig α) [UnitalCommRig s] (f : Nat → α)
+
+local infixr:65 " ⊹ " => s.add
+
+example :
+    f 0 ⊹ f 1 ⊹ f 2 ⊹ f 3 ⊹ f 4 ⊹ f 5 ⊹ f 6 ⊹ f 7 ⊹
+      f 8 ⊹ f 9 ⊹ f 10 ⊹ f 11 ⊹ f 12 ⊹ f 13 ⊹ f 14 ⊹ f 15 =
+    f 2 ⊹ f 10 ⊹ f 0 ⊹ f 14 ⊹ f 6 ⊹ f 5 ⊹ f 3 ⊹ f 8 ⊹
+      f 7 ⊹ f 11 ⊹ f 15 ⊹ f 1 ⊹ f 12 ⊹ f 13 ⊹ f 9 ⊹ f 4 := by
+  reflect s
+
+end ManyAtoms
