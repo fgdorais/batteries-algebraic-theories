@@ -7,6 +7,18 @@ open an issue first, so that we can agree on the design before you write the cod
 If a tactic fails on an equation that is a law, or is too slow, then an `example` that shows it makes
 the best bug report. Please include the Lean version.
 
+## Requirements
+
+Every contribution must meet these.
+
+- **License.** Contributions are released under the [Apache 2.0 license](LICENSE), and by
+  contributing you agree to this. Only submit work that you have the right to release this way. If
+  you adapt code from elsewhere, then its license must allow it, and the file must credit the source.
+- **Axioms.** Proofs may use only the three standard axioms of Lean: `propext`, `Classical.choice`
+  and `Quot.sound`. This rules out `sorry`, `native_decide` and new axioms. The command
+  `#print axioms` shows which axioms a theorem uses.
+- **Dependencies.** Batteries is the only dependency.
+
 ## Building and testing
 
 With [elan](https://github.com/leanprover/elan) installed, Lake downloads the right version of Lean.
@@ -36,14 +48,7 @@ yourself.
   [Batteries cell template](https://github.com/leanprover-community/batteries-cell-template), and the
   workflows keep the versions in step with Batteries.
 
-By contributing, you agree that your work is released under the [Apache 2.0 license](LICENSE).
-
 ## Code
-
-### Requirements
-
-- Batteries is the only dependency.
-- No `sorry`, no new axioms, and no `native_decide`.
 
 ### Modules
 
@@ -68,8 +73,8 @@ By contributing, you agree that your work is released under the [Apache 2.0 lice
 
 ### Style
 
+For anything not listed here, follow the code around yours.
+
 - Lines have at most 100 characters.
 - Use `lia` or `grind` instead of `omega`.
-- Write `<|` instead of `$`, and `rw [← h]` with a space after the arrow.
-- Align the arms of a `match` with the declaration or the `match`, without indentation.
 - Give definitions, classes and tactics a docstring. The linter reports the missing ones.
