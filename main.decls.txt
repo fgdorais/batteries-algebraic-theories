@@ -256,7 +256,6 @@ Equational.CommGroup.op_comm	2512469755785334203
 Equational.CommGroup.rec
 Equational.CommGroup.recOn
 Equational.CommGroup.reflect	13897418612831558013
-Equational.CommGroup.tacticComm_group_	2580921258152825194
 Equational.CommGroup.toCancelCommMonoid	5172514498082014273
 Equational.CommGroup.toCommMonoid	664807539209131709
 Equational.CommGroup.toGroup	15306079654762329873
@@ -364,7 +363,6 @@ Equational.CommMonoid.op_right_id	5936570521991113386
 Equational.CommMonoid.rec
 Equational.CommMonoid.recOn
 Equational.CommMonoid.reflect	12898174063797761525
-Equational.CommMonoid.tacticComm_monoid_	2580921258152825194
 Equational.CommMonoid.toCommSemigroup	10553314736012845128
 Equational.CommRig
 Equational.CommRig.Expr
@@ -462,7 +460,6 @@ Equational.CommRig.mul_right_zero	16656873423315412670
 Equational.CommRig.rec
 Equational.CommRig.recOn
 Equational.CommRig.reflect	9067569942781535200
-Equational.CommRig.tacticComm_rig___	2580921258152825194
 Equational.CommRig.toCommSemiring	9090296691856353545
 Equational.CommRig.toRig	7559004817119615775
 Equational.CommRing
@@ -564,7 +561,6 @@ Equational.CommRing.mk
 Equational.CommRing.rec
 Equational.CommRing.recOn
 Equational.CommRing.reflect	11584574400327318933
-Equational.CommRing.tacticComm_ring___	2580921258152825194
 Equational.CommRing.toCancelCommRig	17330489107157977467
 Equational.CommRing.toCommSemiring	1088022144243912361
 Equational.CommRing.toRing	10478425294117715710
@@ -663,7 +659,6 @@ Equational.CommSemigroup.op_right_comm	13982504831220983577
 Equational.CommSemigroup.rec
 Equational.CommSemigroup.recOn
 Equational.CommSemigroup.reflect	5907825947405799421
-Equational.CommSemigroup.tacticComm_semigroup_	2580921258152825194
 Equational.CommSemigroup.toSemigroup	16938817301336196749
 Equational.CommSemiring
 Equational.CommSemiring.Expr
@@ -763,7 +758,6 @@ Equational.CommSemiring.mul_right_distrib	5204322354211900606
 Equational.CommSemiring.rec
 Equational.CommSemiring.recOn
 Equational.CommSemiring.reflect	10747156114460614378
-Equational.CommSemiring.tacticComm_semiring___	2580921258152825194
 Equational.CommSemiring.toMulCommSemigroup	15253755555719756728
 Equational.CommSemiring.toSemiring	1989541410023068518
 Equational.DInvId
@@ -1013,7 +1007,6 @@ Equational.Group.op_right_inv	18410449277809062095
 Equational.Group.rec
 Equational.Group.recOn
 Equational.Group.reflect	4079170266239936978
-Equational.Group.tacticGroup_	2580921258152825194
 Equational.Group.toCancelMonoid	7260075032671102870
 Equational.Group.toSemigroup	4885930449978394777
 Equational.GroupHom
@@ -1383,7 +1376,6 @@ Equational.Monoid.op_right_id	8253969143684915825
 Equational.Monoid.rec
 Equational.Monoid.recOn
 Equational.Monoid.reflect	11803825780349946100
-Equational.Monoid.tacticMonoid_	2580921258152825194
 Equational.Monoid.toSemigroup	7405958451123428941
 Equational.MonoidHom
 Equational.MonoidHom.casesOn
@@ -1749,7 +1741,6 @@ Equational.Rig.mul_right_zero	6419399866641086818
 Equational.Rig.rec
 Equational.Rig.recOn
 Equational.Rig.reflect	12781209953330767030
-Equational.Rig.tacticRig___	2580921258152825194
 Equational.Rig.toAddCommMonoid	14226550969478623170
 Equational.Rig.toSemiring	10492496688333900503
 Equational.RigHom
@@ -1874,7 +1865,6 @@ Equational.Ring.mk
 Equational.Ring.rec
 Equational.Ring.recOn
 Equational.Ring.reflect	4166456887898749332
-Equational.Ring.tacticRing___	2580921258152825194
 Equational.Ring.toAddCommGroup	1279637824524598512
 Equational.Ring.toCancelRig	13106705872581121317
 Equational.Ring.toSemiring	638193239718469965
@@ -2029,7 +2019,6 @@ Equational.Semigroup.op_assoc	6899609630413078723
 Equational.Semigroup.rec
 Equational.Semigroup.recOn
 Equational.Semigroup.reflect	11770840878256200247
-Equational.Semigroup.tacticSemigroup_	2580921258152825194
 Equational.SemigroupHom
 Equational.SemigroupHom.casesOn
 Equational.SemigroupHom.mk
@@ -2149,7 +2138,6 @@ Equational.Semiring.mul_right_distrib	1602711552067088625
 Equational.Semiring.rec
 Equational.Semiring.recOn
 Equational.Semiring.reflect	8440574635271408234
-Equational.Semiring.tacticSemiring___	2580921258152825194
 Equational.Semiring.toAddCommSemigroup	8759020852735189235
 Equational.Semiring.toMulSemigroup	13614069502292046341
 Equational.SemiringHom
@@ -2259,7 +2247,6 @@ Equational.UnitalCommRig.mul_right_id	9033590791946229178
 Equational.UnitalCommRig.rec
 Equational.UnitalCommRig.recOn
 Equational.UnitalCommRig.reflect	10634607308257495761
-Equational.UnitalCommRig.tacticUnital_comm_rig___	2580921258152825194
 Equational.UnitalCommRig.toCommRig	7519711181877779433
 Equational.UnitalCommRig.toUnitalCommSemiring	10674388172662623105
 Equational.UnitalCommRig.toUnitalRig	9216728519230298023
@@ -2349,7 +2336,6 @@ Equational.UnitalCommRing.mul_right_id	4477495180669454550
 Equational.UnitalCommRing.rec
 Equational.UnitalCommRing.recOn
 Equational.UnitalCommRing.reflect	18186782268383435967
-Equational.UnitalCommRing.tacticUnital_comm_ring___	2580921258152825194
 Equational.UnitalCommRing.toCancelUnitalCommRig	10518493225155428796
 Equational.UnitalCommRing.toCommRing	14032311166350550995
 Equational.UnitalCommRing.toMulCommMonoid	12442198803772532495
@@ -2454,7 +2440,6 @@ Equational.UnitalCommSemiring.mul_right_id	2845713574136543583
 Equational.UnitalCommSemiring.rec
 Equational.UnitalCommSemiring.recOn
 Equational.UnitalCommSemiring.reflect	16208637568531044638
-Equational.UnitalCommSemiring.tacticUnital_comm_semiring___	2580921258152825194
 Equational.UnitalCommSemiring.toCommSemiring	12063955773085510699
 Equational.UnitalCommSemiring.toMulCommMonoid	13996767440955274612
 Equational.UnitalCommSemiring.toUnitalSemiring	3851759866878113920
@@ -2541,7 +2526,6 @@ Equational.UnitalRig.mul_right_id	16550810611437381647
 Equational.UnitalRig.rec
 Equational.UnitalRig.recOn
 Equational.UnitalRig.reflect	14486166944462394349
-Equational.UnitalRig.tacticUnital_rig___	2580921258152825194
 Equational.UnitalRig.toRig	11242100571355021890
 Equational.UnitalRig.toUnitalSemiring	4336150121554497596
 Equational.UnitalRigHom
@@ -2655,7 +2639,6 @@ Equational.UnitalRing.mul_right_id	14059837257762544617
 Equational.UnitalRing.rec
 Equational.UnitalRing.recOn
 Equational.UnitalRing.reflect	8357483419608265003
-Equational.UnitalRing.tacticUnital_ring___	2580921258152825194
 Equational.UnitalRing.toCancelUnitalRig	17046415061169312473
 Equational.UnitalRing.toRing	4825206331913593222
 Equational.UnitalRing.toUnitalSemiring	18011175550200338212
@@ -2783,7 +2766,6 @@ Equational.UnitalSemiring.mul_right_id	12115292669785496797
 Equational.UnitalSemiring.rec
 Equational.UnitalSemiring.recOn
 Equational.UnitalSemiring.reflect	6942520502017907766
-Equational.UnitalSemiring.tacticUnital_semiring___	2580921258152825194
 Equational.UnitalSemiring.toMulMonoid	3375524463401130192
 Equational.UnitalSemiring.toSemiring	18300865336476963250
 Equational.UnitalSemiringHom
@@ -2828,6 +2810,12 @@ Equational.dop_left_inv
 Equational.dop_right_cancel
 Equational.dop_right_id
 Equational.dop_right_inv
+Equational.eqGroupTac	2580921258152825194
+Equational.eqMonoidTac	2580921258152825194
+Equational.eqRigTac	2580921258152825194
+Equational.eqRingTac	2580921258152825194
+Equational.eqSemigroupTac	2580921258152825194
+Equational.eqSemiringTac	2580921258152825194
 Equational.fn_comm
 Equational.fn_fix
 Equational.fn_idem
