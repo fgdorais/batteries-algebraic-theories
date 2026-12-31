@@ -13,16 +13,16 @@ variable {α} (s : SemiringSig α)
 
 local macro_rules
   | `($x + $y) => `(s.add $x $y)
-  | `($x • $y) => `(s.mul $x $y)
+  | `($x * $y) => `(s.mul $x $y)
 
 /-- Semirings: addition is associative and commutative, multiplication is associative and
 distributes over addition. Neither zero nor one is required. -/
 public class Semiring : Prop where
   protected add_assoc (x y z) : (x + y) + z = x + (y + z)
   protected add_comm (x y) : x + y = y + x
-  protected mul_assoc (x y z) : (x • y) • z = x • (y • z)
-  protected mul_left_distrib (x y z) : x • (y + z) = x • y + x • z
-  protected mul_right_distrib (x y z) : (x + y) • z = x • z + y • z
+  protected mul_assoc (x y z) : (x * y) * z = x * (y * z)
+  protected mul_left_distrib (x y z) : x * (y + z) = x * y + x * z
+  protected mul_right_distrib (x y z) : (x + y) * z = x * z + y * z
 
 /-- Derive `Semiring s` from instances of its axioms. -/
 public protected abbrev Semiring.infer [OpAssoc s.add] [OpComm s.add] [OpAssoc s.mul]
@@ -54,9 +54,9 @@ right is enough, since distributivity from the left follows. -/
 public class CommSemiring : Prop where
   protected add_assoc (x y z) : (x + y) + z = x + (y + z)
   protected add_comm (x y) : x + y = y + x
-  protected mul_assoc (x y z) : (x • y) • z = x • (y • z)
-  protected mul_comm (x y) : x • y = y • x
-  protected mul_right_distrib (x y z) : (x + y) • z = x • z + y • z
+  protected mul_assoc (x y z) : (x * y) * z = x * (y * z)
+  protected mul_comm (x y) : x * y = y * x
+  protected mul_right_distrib (x y z) : (x + y) * z = x * z + y * z
 
 /-- Derive `CommSemiring s` from instances of its axioms. -/
 public protected abbrev CommSemiring.infer [OpAssoc s.add] [OpComm s.add] [OpAssoc s.mul]
@@ -77,11 +77,11 @@ local instance : OpComm (no_index s.mul) := ⟨CommSemiring.mul_comm⟩
 local instance : OpRightDistrib (no_index s.mul) (no_index s.add) :=
   ⟨CommSemiring.mul_right_distrib⟩
 
-public protected theorem mul_left_distrib (x y z) : x • (y + z) = x • y + x • z := calc
-  _ = (y + z) • x := by rw [op_comm (.•.) x (y + z)]
-  _ = y • x + z • x := by rw [op_right_distrib (.•.) y z x]
-  _ = x • y + z • x := by rw [op_comm (.•.) x y]
-  _ = x • y + x • z := by rw [op_comm (.•.) x z]
+public protected theorem mul_left_distrib (x y z) : x * (y + z) = x * y + x * z := calc
+  _ = (y + z) * x := by rw [op_comm (.*.) x (y + z)]
+  _ = y * x + z * x := by rw [op_right_distrib (.*.) y z x]
+  _ = x * y + z * x := by rw [op_comm (.*.) x y]
+  _ = x * y + x * z := by rw [op_comm (.*.) x z]
 local instance : OpLeftDistrib (no_index s.mul) (no_index s.add) := ⟨CommSemiring.mul_left_distrib⟩
 
 public instance toSemiring : Semiring s := Semiring.infer s

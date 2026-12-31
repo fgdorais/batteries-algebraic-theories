@@ -14,13 +14,13 @@ variable {α} (s : UnitalSemiringSig α)
 
 local macro_rules
   | `($x + $y) => `(s.add $x $y)
-  | `($x • $y) => `(s.mul $x $y)
+  | `($x * $y) => `(s.mul $x $y)
   | `(1) => `(s.one)
 
 /-- Unital semirings: semirings with an identity element for multiplication. -/
 public class UnitalSemiring : Prop extends Semiring (no_index s.toSemiringSig) where
-  protected mul_left_id (x) : 1 • x = x
-  protected mul_right_id (x) : x • 1 = x
+  protected mul_left_id (x) : 1 * x = x
+  protected mul_right_id (x) : x * 1 = x
 
 /-- Derive `UnitalSemiring s` from instances of its axioms. -/
 public protected abbrev UnitalSemiring.infer [OpAssoc s.add] [OpComm s.add] [OpAssoc s.mul]
@@ -46,7 +46,7 @@ end UnitalSemiring
 
 /-- Unital commutative semirings. -/
 public class UnitalCommSemiring : Prop extends CommSemiring (no_index s.toSemiringSig) where
-  protected mul_right_id (x) : x • 1 = x
+  protected mul_right_id (x) : x * 1 = x
 
 /-- Derive `UnitalCommSemiring s` from instances of its axioms. -/
 public protected abbrev UnitalCommSemiring.infer [OpAssoc s.add] [OpComm s.add] [OpAssoc s.mul]
@@ -63,9 +63,9 @@ variable {s} [self : UnitalCommSemiring s]
 
 local instance : OpRightId (no_index s.mul) (no_index s.one) := ⟨UnitalCommSemiring.mul_right_id⟩
 
-public protected theorem mul_left_id (x : α) : 1 • x = x := calc
-  _ = x • 1 := by rw [op_comm (.•.) 1 x]
-  _ = x := by rw [op_right_id (.•.) x]
+public protected theorem mul_left_id (x : α) : 1 * x = x := calc
+  _ = x * 1 := by rw [op_comm (.*.) 1 x]
+  _ = x := by rw [op_right_id (.*.) x]
 local instance : OpLeftId (no_index s.mul) (no_index s.one) := ⟨UnitalCommSemiring.mul_left_id⟩
 
 public instance toUnitalSemiring : UnitalSemiring s := UnitalSemiring.infer _

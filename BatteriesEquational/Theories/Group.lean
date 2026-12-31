@@ -14,14 +14,14 @@ namespace Equational
 variable {α} (s : GroupSig α)
 
 local macro_rules
-  | `($x • $y) => `(s.op $x $y)
+  | `($x * $y) => `(s.op $x $y)
   | `($x⁻¹) => `(s.inv $x)
   | `(1) => `(s.id)
 
 /-- Groups. A right identity and right inverses are enough, since the left laws follow. -/
 public class Group : Prop extends Semigroup (no_index s.toSemigroupSig) where
-  protected op_right_id (x) : x • 1 = x
-  protected op_right_inv (x) : x • x⁻¹ = 1
+  protected op_right_id (x) : x * 1 = x
+  protected op_right_inv (x) : x * x⁻¹ = 1
 
 /-- Derive `Group s` from instances of its axioms. -/
 public protected abbrev Group.infer [OpAssoc s.op] [OpRightInv s.op s.inv s.id]
@@ -79,9 +79,9 @@ public protected abbrev CommGroup.infer [OpAssoc s.op] [OpComm s.op] [OpRightId 
 namespace CommGroup
 variable {s} [self : CommGroup s]
 
-public protected theorem inv_hom (x y) : (x • y)⁻¹ = x⁻¹ • y⁻¹ := calc
-  _ = y⁻¹ • x⁻¹ := by rw [inv_op s.inv x y]
-  _ = x⁻¹ • y⁻¹ := by rw [op_comm (.•.) x⁻¹ y⁻¹]
+public protected theorem inv_hom (x y) : (x * y)⁻¹ = x⁻¹ * y⁻¹ := calc
+  _ = y⁻¹ * x⁻¹ := by rw [inv_op s.inv x y]
+  _ = x⁻¹ * y⁻¹ := by rw [op_comm (.*.) x⁻¹ y⁻¹]
 public instance : InvHom (no_index s.inv) (no_index s.op) := ⟨CommGroup.inv_hom⟩
 
 public instance toCancelCommMonoid : CancelCommMonoid (no_index s.toMonoidSig) :=

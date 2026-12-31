@@ -13,10 +13,10 @@ section Monoid
 variable {α : Type _} (s : MonoidSig α) [Monoid s] (a b c d : α)
 
 local macro_rules
-  | `($x • $y) => `(s.op $x $y)
+  | `($x * $y) => `(s.op $x $y)
   | `(1) => `(s.id)
 
-example : (a • b) • (c • (1 • d)) = (a • 1) • ((b • c) • d) :=
+example : (a * b) * (c * (1 * d)) = (a * 1) * ((b * c) * d) :=
   Monoid.reflect s [a,b,c,d] rfl
 
 end Monoid
