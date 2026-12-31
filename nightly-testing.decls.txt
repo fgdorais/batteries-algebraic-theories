@@ -192,9 +192,7 @@ Equational.CommGroup.Expr.instCategoryHomListMapForallSigSigMap	1149894951757098
 Equational.CommGroup.Expr.instDecidableEq
 Equational.CommGroup.Expr.instGroupHomConsSigLift	8744512439334506305
 Equational.CommGroup.Expr.instGroupHomSigEvalAt	18319232910452476512
-Equational.CommGroup.Expr.instGroupHomSigInvFunMapEquiv	6450356723312552303
 Equational.CommGroup.Expr.instGroupHomSigMap	16790929559112965840
-Equational.CommGroup.Expr.instGroupHomSigToFunMapEquiv	7460359194966903300
 Equational.CommGroup.Expr.instSig	1014862849507665887
 Equational.CommGroup.Expr.inv
 Equational.CommGroup.Expr.lift
@@ -302,9 +300,7 @@ Equational.CommMonoid.Expr.instCategoryHomListMapForallSigSigMap	110079554959750
 Equational.CommMonoid.Expr.instDecidableEq
 Equational.CommMonoid.Expr.instMonoidHomConsSigLift	8259656287826064770
 Equational.CommMonoid.Expr.instMonoidHomSigEvalAt	15888987182260635547
-Equational.CommMonoid.Expr.instMonoidHomSigInvFunMapEquiv	6534629468007637114
 Equational.CommMonoid.Expr.instMonoidHomSigMap	16230886171016374537
-Equational.CommMonoid.Expr.instMonoidHomSigToFunMapEquiv	1418523518877990916
 Equational.CommMonoid.Expr.instSig	1036692887548005148
 Equational.CommMonoid.Expr.lift
 Equational.CommMonoid.Expr.lift_eq_map	16377232776965308600
@@ -396,9 +392,7 @@ Equational.CommRig.Expr.instDecidableEq
 Equational.CommRig.Expr.instRigHomConsSigLift	4224972127725216803
 Equational.CommRig.Expr.instRigHomExprSigSigVal	658427517782315159
 Equational.CommRig.Expr.instRigHomSigEvalAt	18354276738232644054
-Equational.CommRig.Expr.instRigHomSigInvFunMapEquiv	18008774735921004180
 Equational.CommRig.Expr.instRigHomSigMap	6441331335175359392
-Equational.CommRig.Expr.instRigHomSigToFunMapEquiv	7440661030378093340
 Equational.CommRig.Expr.instSig	1346505583629921231
 Equational.CommRig.Expr.lift
 Equational.CommRig.Expr.lift_eq_map	10366320687731059692
@@ -495,9 +489,7 @@ Equational.CommRing.Expr.instDecidableEq
 Equational.CommRing.Expr.instRingHomConsSigLift	14957743436427457215
 Equational.CommRing.Expr.instRingHomExprSigSigVal	16139541507917472122
 Equational.CommRing.Expr.instRingHomSigEvalAt	7996138802961525452
-Equational.CommRing.Expr.instRingHomSigInvFunMapEquiv	9516982507047314566
 Equational.CommRing.Expr.instRingHomSigMap	17618103583409202121
-Equational.CommRing.Expr.instRingHomSigToFunMapEquiv	15762490215149419818
 Equational.CommRing.Expr.instSig	5171122236039335034
 Equational.CommRing.Expr.lift
 Equational.CommRing.Expr.lift_eq_map	6752712231705536755
@@ -590,9 +582,7 @@ Equational.CommSemigroup.Expr.instDecidableEq
 Equational.CommSemigroup.Expr.instSemigroupHomConsSigLift	7566559954562263881
 Equational.CommSemigroup.Expr.instSemigroupHomExprSigSigVal	1753793826068024652
 Equational.CommSemigroup.Expr.instSemigroupHomSigEvalAt	5174446172548956910
-Equational.CommSemigroup.Expr.instSemigroupHomSigInvFunMapEquiv	1207371010886079173
 Equational.CommSemigroup.Expr.instSemigroupHomSigMap	6575904375866507929
-Equational.CommSemigroup.Expr.instSemigroupHomSigToFunMapEquiv	14161980947104647747
 Equational.CommSemigroup.Expr.instSig	9924848600865932361
 Equational.CommSemigroup.Expr.lift
 Equational.CommSemigroup.Expr.lift_eq_map	7513801735481080312
@@ -689,9 +679,7 @@ Equational.CommSemiring.Expr.instDecidableEq
 Equational.CommSemiring.Expr.instSemiringHomConsSigLift	10048923376269283916
 Equational.CommSemiring.Expr.instSemiringHomExprSigSigVal	5036091166975914567
 Equational.CommSemiring.Expr.instSemiringHomSigEvalAt	140737368134547011
-Equational.CommSemiring.Expr.instSemiringHomSigInvFunMapEquiv	7327085271215528438
 Equational.CommSemiring.Expr.instSemiringHomSigMap	1848190430154912263
-Equational.CommSemiring.Expr.instSemiringHomSigToFunMapEquiv	771496493602557937
 Equational.CommSemiring.Expr.instSig	4378777696191408587
 Equational.CommSemiring.Expr.lift
 Equational.CommSemiring.Expr.lift_eq_map	9891575920964368430
@@ -885,9 +873,7 @@ Equational.Group.Expr.instCategoryHomListMapForallSigSigMap	14454412554158895779
 Equational.Group.Expr.instDecidableEq
 Equational.Group.Expr.instGroupHomConsSigLift	15207753103628182023
 Equational.Group.Expr.instGroupHomSigEvalAt	9369869577565185063
-Equational.Group.Expr.instGroupHomSigInvFunMapEquiv	3818709570348345334
 Equational.Group.Expr.instGroupHomSigMap	7973100978245716354
-Equational.Group.Expr.instGroupHomSigToFunMapEquiv	8678734342928031564
 Equational.Group.Expr.instSig	12062240897719612292
 Equational.Group.Expr.inv
 Equational.Group.Expr.isReduced	8588664332844747458
@@ -1313,6 +1299,8 @@ Equational.InvOp.inv_op	2381566706108333794
 Equational.InvOp.mk
 Equational.InvOp.rec
 Equational.InvOp.recOn
+Equational.ListFunctor.categoryHom	14921336393581643850
+Equational.ListFunctor.mapEquiv
 Equational.Monoid
 Equational.Monoid.Expr
 Equational.Monoid.Expr.casesOn
@@ -1344,9 +1332,7 @@ Equational.Monoid.Expr.instCancelMonoidSig	16270041207601874492
 Equational.Monoid.Expr.instCategoryHomListMapForallSigSigMap	8908865457428806085
 Equational.Monoid.Expr.instDecidableEq
 Equational.Monoid.Expr.instMonoidHomSigEvalAt	10753222093316605257
-Equational.Monoid.Expr.instMonoidHomSigInvFunMapEquiv	11821778315522258500
 Equational.Monoid.Expr.instMonoidHomSigMap	1676794049721625750
-Equational.Monoid.Expr.instMonoidHomSigToFunMapEquiv	9703769275059080183
 Equational.Monoid.Expr.instSig	18151189702678018454
 Equational.Monoid.Expr.lift
 Equational.Monoid.Expr.map
@@ -1708,9 +1694,7 @@ Equational.Rig.Expr.instDecidableEq
 Equational.Rig.Expr.instRigHomConsSigLift	13236504270232021390
 Equational.Rig.Expr.instRigHomExprSigSigVal	13036660402955054693
 Equational.Rig.Expr.instRigHomSigEvalAt	12692765087134196935
-Equational.Rig.Expr.instRigHomSigInvFunMapEquiv	6926849843730910327
 Equational.Rig.Expr.instRigHomSigMap	6401919232826701143
-Equational.Rig.Expr.instRigHomSigToFunMapEquiv	12252218928989950828
 Equational.Rig.Expr.instSig	4246044666783535767
 Equational.Rig.Expr.lift
 Equational.Rig.Expr.lift_eq_map	15235582819355037222
@@ -1832,9 +1816,7 @@ Equational.Ring.Expr.instDecidableEq
 Equational.Ring.Expr.instRingHomConsSigLift	17528651570902786311
 Equational.Ring.Expr.instRingHomExprSigSigVal	999256335321311451
 Equational.Ring.Expr.instRingHomSigEvalAt	11572639667978851947
-Equational.Ring.Expr.instRingHomSigInvFunMapEquiv	17791260658578668118
 Equational.Ring.Expr.instRingHomSigMap	16745994414646157688
-Equational.Ring.Expr.instRingHomSigToFunMapEquiv	9293486809611054010
 Equational.Ring.Expr.instSig	10449733560191099643
 Equational.Ring.Expr.lift
 Equational.Ring.Expr.lift_eq_map	13402133793497598205
@@ -1990,9 +1972,7 @@ Equational.Semigroup.Expr.instCancelSemigroupSig	3913852626241480990
 Equational.Semigroup.Expr.instCategoryHomListMapForallSigSigMap	13380174354716669652
 Equational.Semigroup.Expr.instDecidableEq
 Equational.Semigroup.Expr.instSemigroupHomSigEvalAt	16810020458176669578
-Equational.Semigroup.Expr.instSemigroupHomSigInvFunMapEquiv	68100725462588892
 Equational.Semigroup.Expr.instSemigroupHomSigMap	9346644292328736379
-Equational.Semigroup.Expr.instSemigroupHomSigToFunMapEquiv	2225519025801678148
 Equational.Semigroup.Expr.instSig	9044361005430183807
 Equational.Semigroup.Expr.lift
 Equational.Semigroup.Expr.map
@@ -2101,9 +2081,7 @@ Equational.Semiring.Expr.instDecidableEq
 Equational.Semiring.Expr.instSemiringHomConsSigLift	634437198225838264
 Equational.Semiring.Expr.instSemiringHomExprSigSigVal	14968050035272725066
 Equational.Semiring.Expr.instSemiringHomSigEvalAt	2706289421650337323
-Equational.Semiring.Expr.instSemiringHomSigInvFunMapEquiv	6928612390855266838
 Equational.Semiring.Expr.instSemiringHomSigMap	2572688793995798287
-Equational.Semiring.Expr.instSemiringHomSigToFunMapEquiv	8038771875861645087
 Equational.Semiring.Expr.instSig	9014092726995474575
 Equational.Semiring.Expr.lift
 Equational.Semiring.Expr.lift_eq_map	10883954654197541038
@@ -2228,9 +2206,7 @@ Equational.UnitalCommRig.Expr.instDecidableEq
 Equational.UnitalCommRig.Expr.instSig	13496844607946550662
 Equational.UnitalCommRig.Expr.instUnitalRigHomConsSigLift	13044851702693933845
 Equational.UnitalCommRig.Expr.instUnitalRigHomSigEvalAt	16680993744765306318
-Equational.UnitalCommRig.Expr.instUnitalRigHomSigInvFunMapEquiv	6281269305725225555
 Equational.UnitalCommRig.Expr.instUnitalRigHomSigMap	17739605520272927839
-Equational.UnitalCommRig.Expr.instUnitalRigHomSigToFunMapEquiv	9314280624768406919
 Equational.UnitalCommRig.Expr.lift
 Equational.UnitalCommRig.Expr.lift_eq_map	18289967037708630996
 Equational.UnitalCommRig.Expr.map
@@ -2314,9 +2290,7 @@ Equational.UnitalCommRing.Expr.instDecidableEq
 Equational.UnitalCommRing.Expr.instSig	14011034783332583586
 Equational.UnitalCommRing.Expr.instUnitalRingHomConsSigLift	17657611747336969949
 Equational.UnitalCommRing.Expr.instUnitalRingHomSigEvalAt	1505459991895937780
-Equational.UnitalCommRing.Expr.instUnitalRingHomSigInvFunMapEquiv	648576408189014641
 Equational.UnitalCommRing.Expr.instUnitalRingHomSigMap	13782645387231168259
-Equational.UnitalCommRing.Expr.instUnitalRingHomSigToFunMapEquiv	12269649192582026161
 Equational.UnitalCommRing.Expr.lift
 Equational.UnitalCommRing.Expr.lift_eq_map	17853558888497268884
 Equational.UnitalCommRing.Expr.map
@@ -2406,9 +2380,7 @@ Equational.UnitalCommSemiring.Expr.instSig	15363071048058719203
 Equational.UnitalCommSemiring.Expr.instUnitalSemiringHomConsSigLift	3239305079157604470
 Equational.UnitalCommSemiring.Expr.instUnitalSemiringHomExprSigToUnitalSemiringSigSigVal	11002678828013515652
 Equational.UnitalCommSemiring.Expr.instUnitalSemiringHomSigEvalAt	13934013848898218517
-Equational.UnitalCommSemiring.Expr.instUnitalSemiringHomSigInvFunMapEquiv	11850348469175140636
 Equational.UnitalCommSemiring.Expr.instUnitalSemiringHomSigMap	3512465742595450847
-Equational.UnitalCommSemiring.Expr.instUnitalSemiringHomSigToFunMapEquiv	1330817694267509223
 Equational.UnitalCommSemiring.Expr.lift
 Equational.UnitalCommSemiring.Expr.lift_eq_map	5696978847004766879
 Equational.UnitalCommSemiring.Expr.lift_ne_zero	14004307667530491133
@@ -2506,9 +2478,7 @@ Equational.UnitalRig.Expr.instDecidableEq
 Equational.UnitalRig.Expr.instSig	10948335213862537638
 Equational.UnitalRig.Expr.instUnitalRigHomConsSigLift	347850542557206303
 Equational.UnitalRig.Expr.instUnitalRigHomSigEvalAt	15791075737046184229
-Equational.UnitalRig.Expr.instUnitalRigHomSigInvFunMapEquiv	8734354485365179181
 Equational.UnitalRig.Expr.instUnitalRigHomSigMap	3523928363549603391
-Equational.UnitalRig.Expr.instUnitalRigHomSigToFunMapEquiv	13282327515631400156
 Equational.UnitalRig.Expr.lift
 Equational.UnitalRig.Expr.lift_eq_map	1627560382405131878
 Equational.UnitalRig.Expr.map
@@ -2616,9 +2586,7 @@ Equational.UnitalRing.Expr.instDecidableEq
 Equational.UnitalRing.Expr.instSig	4122670908052320761
 Equational.UnitalRing.Expr.instUnitalRingHomConsSigLift	10799740462445387080
 Equational.UnitalRing.Expr.instUnitalRingHomSigEvalAt	3927620271453198297
-Equational.UnitalRing.Expr.instUnitalRingHomSigInvFunMapEquiv	12223392799665772651
 Equational.UnitalRing.Expr.instUnitalRingHomSigMap	6691208987850972943
-Equational.UnitalRing.Expr.instUnitalRingHomSigToFunMapEquiv	13983240395151521899
 Equational.UnitalRing.Expr.lift
 Equational.UnitalRing.Expr.lift_eq_map	12972208036737895172
 Equational.UnitalRing.Expr.map
@@ -2732,9 +2700,7 @@ Equational.UnitalSemiring.Expr.instSig	8808098814342086525
 Equational.UnitalSemiring.Expr.instUnitalSemiringHomConsSigLift	12872470945727942828
 Equational.UnitalSemiring.Expr.instUnitalSemiringHomExprSigToUnitalSemiringSigSigVal	11633123525542043189
 Equational.UnitalSemiring.Expr.instUnitalSemiringHomSigEvalAt	10911219589694673722
-Equational.UnitalSemiring.Expr.instUnitalSemiringHomSigInvFunMapEquiv	8277035778264337440
 Equational.UnitalSemiring.Expr.instUnitalSemiringHomSigMap	5227324245533515490
-Equational.UnitalSemiring.Expr.instUnitalSemiringHomSigToFunMapEquiv	9922875254710036418
 Equational.UnitalSemiring.Expr.lift
 Equational.UnitalSemiring.Expr.lift_eq_map	15761973399826452026
 Equational.UnitalSemiring.Expr.lift_ne_zero	10586446703951634663
