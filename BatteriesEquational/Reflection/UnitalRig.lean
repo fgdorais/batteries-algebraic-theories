@@ -64,8 +64,13 @@ variable {α} (xs : List α)
   zero := Expr.zero
   one := Expr.one
 
+/-- The free unital rig is a unital rig. So if the two sides of an equation have different normal
+forms, then the equation fails here, and it is not a law of unital rigs. This is why `reflect` is
+complete. -/
 public instance : UnitalRig (sig xs) := Internal.NCPoly.instUnitalRig
 
+/-- The free unital rig is cancellative, so `reflect` is complete for cancellative unital rigs too.
+-/
 public instance : CancelUnitalRig (sig xs) :=
   have : OpRightCancel Nat.sig.add := ⟨fun _ _ _ => Nat.add_right_cancel⟩
   have : OpRightCancel (sig xs).add := Internal.NCPoly.instCancel (s:=Nat.sig)
@@ -265,6 +270,9 @@ public instance instMul (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y 
 
 end Reflect
 
+/-- If `a` and `b` have the same normal form over the atoms `xs`, then they are equal in the unital
+rig `s`. For example, `UnitalRig.reflect s [x, y] rfl` proves an equation with the atoms `x` and
+`y`. The tactic `eq_rig +unit s` finds the atoms by itself. -/
 @[reflect lazy, nolint unusedArguments] public theorem reflect {α} (s : UnitalRigSig α)
     [UnitalRig s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] :
     Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
