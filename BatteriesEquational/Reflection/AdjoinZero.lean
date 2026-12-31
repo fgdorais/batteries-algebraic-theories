@@ -187,14 +187,15 @@ instance adjoinZeroUnital_isSome {β : Type _} (s : UnitalSemiringSig β) :
   toRigHom := adjoinZero_isSome s.toSemiringSig
   one_hom := rfl
 
-theorem Poly.evalAt_bool {α : Type _} [DecidableEq α] {s : UnitalRigSig α} (c : α → Bool)
-    [UnitalRigHom s boolSig c] (hc : ∀ a, c a = false → a = s.zero) (p : Poly s) :
+theorem Poly.evalAt_bool {m : Model} (c : m.carrier → Bool)
+    [UnitalRigHom m.sig boolSig fun a => c a.raw]
+    (hc : ∀ a : m.Elem, c a.raw = false → a = m.sig.zero) (p : Poly m) :
     Poly.evalAt boolSig c true p = false → p = .zero := by
   induction p using Poly.ind with
   | h0 => intro _; rfl
   | h a p ih =>
     rw [Poly.evalAt_scons]
-    show (c a || (true && _)) = false → _
+    show (c a.raw || (true && _)) = false → _
     rw [Bool.true_and, Bool.or_eq_false_iff]
     intro ⟨h₁, h₂⟩
     rw [hc a h₁, ih h₂, Poly.scons_zero_zero]
@@ -203,9 +204,12 @@ theorem MPoly.evalAt_bool {α ι : Type _} [DecidableEq α] {s : UnitalRigSig α
     (c : α → Bool) [UnitalRigHom s boolSig c] (hc : ∀ a, c a = false → a = s.zero) :
     ∀ {xs : List ι} (a : MPoly s xs),
       MPoly.evalAt boolSig c (fun _ => true) a = false → a = (MPoly.sig s xs).zero
-| [], a => hc a
+| [], a => fun h => Model.Elem.eq (hc a.raw h)
 | _::xs, a =>
-  Poly.evalAt_bool (s:=MPoly.sig s xs) (MPoly.evalAt boolSig c fun _ => true)
+  have : UnitalRigHom (MPoly.model s xs).sig boolSig
+      fun a => MPoly.evalRaw boolSig c (fun _ => true) a.raw :=
+    MPoly.instHom boolSig c fun _ => true
+  Poly.evalAt_bool (m := MPoly.model s xs) (MPoly.evalRaw boolSig c fun _ => true)
     (MPoly.evalAt_bool c hc) a
 
 /-- Whether an element of the free unital commutative rig is not zero. -/
