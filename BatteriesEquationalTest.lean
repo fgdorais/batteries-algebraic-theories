@@ -1,5 +1,6 @@
 module
 
+import BatteriesEquationalTest.Arrows
 import BatteriesEquationalTest.Implications
 import BatteriesEquationalTest.Morphisms
 import BatteriesEquationalTest.Reflection.Blame

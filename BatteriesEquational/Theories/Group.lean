@@ -88,4 +88,16 @@ public instance toCancelCommMonoid : CancelCommMonoid (no_index s.toMonoidSig) :
 
 end CommGroup
 
+section Arrows
+variable {β : α → α → Sort _}
+
+/-- The arrows of a groupoid from an object to itself form a group. -/
+public instance Groupoid.toGroup (s : GroupoidSig β) [Groupoid s] (a : α) :
+    Group (no_index (s.toGroupSig a)) where
+  op_assoc := dop_assoc s.op (a:=a) (b:=a) (c:=a) (d:=a)
+  op_right_id := dop_right_id s.op (a:=a) (b:=a)
+  op_right_inv := dop_right_inv s.op (a:=a) (b:=a)
+
+end Arrows
+
 end Equational
