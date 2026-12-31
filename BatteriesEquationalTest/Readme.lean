@@ -28,6 +28,33 @@ example (x y : Int) : (x + 1) * y = x * y + y := by
 example (x y z : Int) : x + (-y + z) + z = z + (x - y) + z := by
   reflect Int.sig.toAddGroupSig
 
+example (x y z : Nat) : (x + y) + (z + 0) = z + (y + x) := by
+  eq_monoid Nat.sig.toAddMonoidSig
+
+example (x y z : Nat) : (x * y) * (z * 1) = z * (y * x) := by
+  eq_monoid Nat.sig.toMulMonoidSig
+
+def maxSig : MonoidSig Nat where
+  op := max
+  id := 0
+
+instance : CommMonoid maxSig where
+  op_assoc := Nat.max_assoc
+  op_comm := Nat.max_comm
+  op_right_id := Nat.max_zero
+
+example (x y z : Nat) : max (max x y) (max z 0) = max z (max y x) := by
+  eq_monoid maxSig
+
+section
+variable {α : Type _} (s : MonoidSig α) [CommMonoid s]
+local infixl:70 " ⋆ " => s.op
+
+example (x y z : α) : (x ⋆ y) ⋆ (z ⋆ s.id) = z ⋆ (y ⋆ x) := by
+  eq_monoid s
+
+end
+
 def maxPlus : UnitalSemiringSig Nat where
   add := max
   mul := (· + ·)

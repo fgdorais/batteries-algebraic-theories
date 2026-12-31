@@ -21,9 +21,10 @@ example (x y : Int) : (x + y) * (x - y) = x * x - y * y := by
   forms are a model of the theory, so two different normal forms are a counterexample.
 - **Eighteen theories.** Rings, rigs (no negation) and semirings (no zero), each with or without a
   one, commutative or not, and semigroups, monoids and groups, commutative or not.
+- **Notation agnostic.** The laws are about operations, not about symbols. The same theorems and
+  tactics work for `x + y`, `x * y`, `x ++ y`, `max x y`, your own notation, or none at all.
 - **Any structure on any type.** Structures are ordinary arguments, not instances, so one type can
-  have many of them. The same theorems and tactics cover addition, multiplication and your own
-  operations.
+  have many of them.
 - **Helpful errors.** If an equation is not a law, then the message shows which part is to blame.
 - **Extensible.** The `reflect` tactic knows no theories by itself. Yours can be added with the
   attribute `@[reflect]`.
@@ -79,6 +80,46 @@ example (x y z : Int) : x + (-y + z) + z = z + (x - y) + z := by
 
 Subterms that are not built with the operations of the signature are *atoms*. The tactics treat them
 as variables.
+
+### Any notation
+
+A signature names the operations, and the tactics recognize them however they are written. Here is
+one law of commutative monoids, proved by one tactic for a sum, a product and a maximum, and for an
+operation with its own symbol:
+
+```lean
+example (x y z : Nat) : (x + y) + (z + 0) = z + (y + x) := by
+  eq_monoid Nat.sig.toAddMonoidSig
+
+example (x y z : Nat) : (x * y) * (z * 1) = z * (y * x) := by
+  eq_monoid Nat.sig.toMulMonoidSig
+
+def maxSig : MonoidSig Nat where
+  op := max
+  id := 0
+
+instance : CommMonoid maxSig where
+  op_assoc := Nat.max_assoc
+  op_comm := Nat.max_comm
+  op_right_id := Nat.max_zero
+
+example (x y z : Nat) : max (max x y) (max z 0) = max z (max y x) := by
+  eq_monoid maxSig
+
+section
+variable {α : Type _} (s : MonoidSig α) [CommMonoid s]
+local infixl:70 " ⋆ " => s.op
+
+example (x y z : α) : (x ⋆ y) ⋆ (z ⋆ s.id) = z ⋆ (y ⋆ x) := by
+  eq_monoid s
+
+end
+```
+
+This is a difference from Mathlib, where the algebraic classes are tied to notation. There, a group
+is either a `Group`, written with `*`, or an `AddGroup`, written with `+`. Each has its own copy of
+the theorems, usually generated with `to_additive`, and an operation with another symbol must first
+be restated with one of these. Here, there is one `Group`, and each theorem is stated once.
 
 ### When an equation is not a law
 
