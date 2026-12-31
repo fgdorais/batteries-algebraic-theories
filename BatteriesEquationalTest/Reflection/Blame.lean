@@ -137,6 +137,8 @@ it is not a law of UnitalCommRing for the atoms
   [x, y]
 it would follow from
   (x + y) * (x + y) = x * x + y * y
+which is equivalent to
+  x * y + x * y = 0
 -/
 #guard_msgs in
 example (x y : Int) : (x + y) * (x + y) + 1 = 1 + x * x + y * y := by eq_ring Int.sig
@@ -153,3 +155,92 @@ it would follow from
 example (x y z : Int) : x * (y + z) = x * (y + y) := by eq_ring -comm Int.sig
 
 end Rings
+
+section Difference
+variable {α : Type _} (a b c d : α)
+
+/-! If there is something to multiply out, then the terms that are left are shown too, unless they
+are longer than the equation. -/
+
+/--
+error: `reflect` can't prove
+  (x + y) * (x + y) = x * x + x * y + y * y
+it is not a law of UnitalCommRing for the atoms
+  [x, y]
+it is equivalent to
+  x * y = 0
+-/
+#guard_msgs in
+example (x y : Int) : (x + y) * (x + y) = x * x + x * y + y * y := by eq_ring Int.sig
+
+/--
+error: `reflect` can't prove
+  (x - y) * (x - y) = x * x - y * y
+it is not a law of UnitalCommRing for the atoms
+  [x, y]
+it is equivalent to
+  y * y + y * y = x * y + x * y
+-/
+#guard_msgs in
+example (x y : Int) : (x - y) * (x - y) = x * x - y * y := by eq_ring Int.sig
+
+/--
+error: `reflect` can't prove
+  (x + 1) * (x + 1) = x * x + x + x
+it is not a law of UnitalCommRing for the atoms
+  [x]
+it is equivalent to
+  1 = 0
+-/
+#guard_msgs in
+example (x : Int) : (x + 1) * (x + 1) = x * x + x + x := by eq_ring Int.sig
+
+/--
+error: `reflect` can't prove
+  x * (y + z) = y
+it is not a law of UnitalCommRing for the atoms
+  [x, y, z]
+-/
+#guard_msgs in
+example (x y z : Int) : x * (y + z) = y := by eq_ring Int.sig
+
+/--
+error: `reflect` can't prove
+  s.mul (s.add a b) (s.add a b) = s.add (s.mul a a) (s.mul b b)
+it is not a law of UnitalRing for the atoms
+  [a, b]
+it is equivalent to
+  s.add (s.mul a b) (s.mul b a) = s.zero
+-/
+#guard_msgs in
+example (s : UnitalRingSig α) [UnitalRing s] :
+    s.mul (s.add a b) (s.add a b) = s.add (s.mul a a) (s.mul b b) := by reflect s
+
+/-! Without negation, sums need not be cancellative, so what is left is only sufficient. -/
+
+/--
+error: `reflect` can't prove
+  (x + y) * (x + z) + z = z + x * x + x * y + x * z + y * y
+it is not a law of UnitalCommRig for the atoms
+  [x, y, z]
+it would follow from
+  (x + y) * (x + z) = x * x + x * y + x * z + y * y
+which would follow from
+  y * z = y * y
+-/
+#guard_msgs in
+example (x y z : Nat) : (x + y) * (x + z) + z = z + x * x + x * y + x * z + y * y := by
+  eq_rig Nat.sig
+
+/-! Without a zero, there may be no way to write what is left. -/
+
+/--
+error: `reflect` can't prove
+  (x + y) * (x + y) = x * x + y * y
+it is not a law of UnitalCommSemiring for the atoms
+  [x, y]
+-/
+#guard_msgs in
+example (x y : Nat) : (x + y) * (x + y) = x * x + y * y := by eq_semiring Nat.sig
+
+end Difference

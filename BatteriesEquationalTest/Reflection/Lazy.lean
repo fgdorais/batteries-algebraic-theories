@@ -105,6 +105,8 @@ error: `reflect` can't prove
   s.mul (s.add a b) (s.add a b) = s.add (s.mul a a) (s.mul b b)
 it is not a law of UnitalCommRing for the atoms
   [a, b]
+it is equivalent to
+  s.add (s.mul a b) (s.mul a b) = s.zero
 -/
 #guard_msgs in
 example : (a ⊹ b) ⋆ (a ⊹ b) = a ⋆ a ⊹ b ⋆ b := by reflect s

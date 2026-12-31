@@ -407,15 +407,84 @@ meta partial def find (c : Context) (a b : Term) : StateRefT Nat MetaM (Term × 
     let #[(a', b')] := different | return (a, b)
     find c a' b'
 
+/-- The operations and atoms in a tree. -/
+meta partial def nodes (a : Term) : Array Term :=
+  match a.2 with
+  | .node _ xs ts => #[a] ++ (xs.zip ts).flatMap nodes
+  | _ => #[a]
+
+/-- Write an operation of a ring in the notation of the given terms, if it occurs there. -/
+meta def mkOp (c : Context) (ops : Array Lazy.Op) (terms : Array Term) (op : Lazy.Op)
+    (ys : Array Expr) : MetaM (Option Expr) := do
+  let some r := ops.idxOf? op | return none
+  let rule := c.rules[r]!
+  let uses := terms.filterMap fun
+    | (e, .node r' xs _) => if r == r' then some (e.consumeMData, xs) else none
+    | _ => none
+  let direct? := uses.find? fun (e, xs) =>
+    e.getAppNumArgs ≥ xs.size && e.getBoundedAppArgs xs.size == xs
+  if let some (e, xs) := direct? <|> uses[0]? then return some (← replaceOperands rule e xs ys)
+  -- a zero or one that does not occur is written as a numeral, if it has one
+  let numeral? : Option Nat := match op with
+    | .zero => some 0
+    | .one => some 1
+    | _ => none
+  if let some n := numeral? then
+    if let some e ← observing? (mkNumeral c.α n) then
+      if (← rule.match? e).isSome then return some e
+  return rule.forms.head?.map (·.beta ys)
+
+/-- What is left of an equation when everything is multiplied out and the terms that the two sides
+have in common are removed. This is only for theories with the operations of a ring, and only if
+there is something to multiply out and the result is not longer. -/
+meta def difference? (c : Context) (a b : Term) : MetaM (Option Expr) := do
+  unless c.thy.lazy do return none
+  let ops ← lazyOps c.thy c.rules
+  unless Lazy.hasSumFactor ops a.2 || Lazy.hasSumFactor ops b.2 do return none
+  let (_, _, _, .notLaw d) ← Lazy.search c.thy.comm ops a.2 b.2 | return none
+  let terms := nodes a ++ nodes b
+  let length := terms.countP fun (_, t) => match t with
+    | .node _ xs _ => xs.isEmpty
+    | _ => true
+  let length' := d.foldl (init := 0) fun n m k => n + k.natAbs * max m.length 1
+  if length' > length then return none
+  let mkOp := mkOp c ops terms
+  let combine (op unit : Lazy.Op) (es : List Expr) : MetaM (Option Expr) := do
+    let e :: es := es | mkOp unit #[]
+    es.foldlM (init := some e) fun
+      | some e, e' => mkOp op #[e, e']
+      | none, _ => return none
+  let side (sign : Int) : MetaM (Option Expr) := do
+    let mut es := #[]
+    for (m, k) in d do
+      let some e ← combine .mul .one (m.map fun i => c.atoms[i/2]!) | return none
+      es := es ++ Array.replicate (sign * k).toNat e
+    combine .add .zero es.toList
+  -- a side with nothing left goes to the right
+  let sign := if d.any fun _ k => k > 0 then 1 else -1
+  let some l ← side sign | return none
+  let some r ← side (-sign) | return none
+  return some (← mkEq l r)
+
 end Blame
 
 /-- The part of a message that explains why an equation is not a law. -/
 meta def notLaw (c : Context) (a b : Expr) (ta tb : Tree) : MetaM MessageData := do
   let msg := m!"it is not a law of {.ofConstName c.thy.cls} for the atoms\
     {indentExpr (← mkListLit c.α c.atoms.toList)}"
-  let ((a', _), (b', _)) ← (Blame.find c (a, ta) (b, tb)).run' Blame.maxComparisons
-  if a' == a && b' == b then return msg
-  return m!"{msg}\nit would follow from{indentExpr (← mkEq a' b')}"
+  let ((a', ta'), (b', tb')) ← (Blame.find c (a, ta) (b, tb)).run' Blame.maxComparisons
+  let whole := a' == a && b' == b
+  let mut msg := msg
+  unless whole do msg := m!"{msg}\nit would follow from{indentExpr (← mkEq a' b')}"
+  if let some d ← Blame.difference? c (a', ta') (b', tb') then
+    -- without negation, sums need not be cancellative
+    let relation := match whole, (← lazyOps c.thy c.rules).contains .neg with
+      | true, true => "it is equivalent to"
+      | true, false => "it would follow from"
+      | false, true => "which is equivalent to"
+      | false, false => "which would follow from"
+    msg := m!"{msg}\n{relation}{indentExpr d}"
+  return msg
 
 /-- Prove `a = b` in a theory, or explain why not if the normal forms are different. -/
 meta def proveIn (thy : Theory) (u : Level) (α s inst a b : Expr) (lazy? : Option Bool) :
@@ -434,7 +503,7 @@ meta def proveIn (thy : Theory) (u : Level) (α s inst a b : Expr) (lazy? : Opti
       match outcome with
       | .law opened =>
         if let some h ← (compare { c with coarse } opened a b ta' tb').run' {} then return .ok h
-      | .notLaw => return .error (← notLaw c a b ta tb)
+      | .notLaw _ => return .error (← notLaw c a b ta tb)
       | .tooLong => trace[reflect] "the polynomials are too long, everything is broken up"
   let some h ← (compare c {} a b ta tb).run' {} | return .error (← notLaw c a b ta tb)
   return .ok h
@@ -512,7 +581,9 @@ satisfy.
 Both sides are interpreted as normal forms over their atoms, the subterms that are not built with
 the operations of `s`. If the normal forms are models of the theory, then the tactic is complete: it
 only fails if the equation is not a law of the theory. The error message then shows a smaller
-equation that is not a law either, and from which this one would follow, if there is one.
+equation that is not a law either, and from which this one would follow, if there is one. In
+semirings, rigs and rings, it also shows what is left when everything is multiplied out, if that is
+not longer.
 
 `reflect s using T` uses the theory `T`.
 
