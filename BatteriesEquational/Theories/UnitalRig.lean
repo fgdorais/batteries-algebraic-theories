@@ -12,11 +12,6 @@ public import BatteriesEquational.Theories.UnitalSemiring
 namespace Equational
 variable {α} (s : UnitalRigSig α)
 
-local infixr:65 " ⊹ " => s.add
-local notation "𝟘" => s.zero
-local infixr:70 " ⋆ " => s.mul
-local notation "𝟙" => s.one
-
 /-- Unital rigs: rigs with an identity element for multiplication. -/
 public class UnitalRig : Prop
     extends Rig (no_index s.toRigSig), UnitalSemiring (no_index s.toUnitalSemiringSig)
