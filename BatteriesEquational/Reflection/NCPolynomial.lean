@@ -94,9 +94,9 @@ theorem NF.mono : {p : Raw α xs} → {m n : Nat} → m ≤ n → NF s p n → N
 theorem deriv_lt {x : Index xs} : {p : Raw α xs} → {n : Nat} → NF s p n → pos x < n → deriv s x p = const s.zero
 | const _, _, _, _ => rfl
 | cons y p q, n, ⟨h, _, _, hq⟩, l => by
-  have : x ≠ y := by rintro rfl; omega
+  have : x ≠ y := by rintro rfl; lia
   rw [deriv, ite_eq_right this]
-  exact deriv_lt hq (by omega)
+  exact deriv_lt hq (by lia)
 
 theorem deriv_nf (x : Index xs) : {p : Raw α xs} → {n : Nat} → NF s p n → NF s (deriv s x p) 0
 | const _, _, _ => trivial
@@ -122,16 +122,16 @@ protected theorem ext {p q : Raw α xs} {m n : Nat} (hp : NF s p m) (hq : NF s q
         apply pos_inj
         apply Nat.le_antisymm
         · refine Nat.le_of_not_lt fun h => ?_
-          have hne : y ≠ x := by rintro rfl; omega
+          have hne : y ≠ x := by rintro rfl; lia
           have := d y
           simp only [deriv, ite_true, ite_eq_right hne] at this
-          rw [deriv_lt hp' (by omega)] at this
+          rw [deriv_lt hp' (by lia)] at this
           exact hq0 this.symm
         · refine Nat.le_of_not_lt fun h => ?_
-          have hne : x ≠ y := by rintro rfl; omega
+          have hne : x ≠ y := by rintro rfl; lia
           have := d x
           simp only [deriv, ite_true, ite_eq_right hne] at this
-          rw [deriv_lt hq' (by omega)] at this
+          rw [deriv_lt hq' (by lia)] at this
           exact hp0 this
       subst hxy
       have h1 := d x
@@ -139,7 +139,7 @@ protected theorem ext {p q : Raw α xs} {m n : Nat} (hp : NF s p m) (hq : NF s q
       subst h1
       rw [ih hp' hq' e fun z => ?_]
       by_cases hz : z = x
-      · subst hz; rw [deriv_lt hp' (by omega), deriv_lt hq' (by omega)]
+      · subst hz; rw [deriv_lt hp' (by lia), deriv_lt hq' (by lia)]
       · have := d z; simpa only [deriv, ite_eq_right hz] using this
 
 end Uniqueness
@@ -185,13 +185,13 @@ variable {α ι : Type _} {xs : List ι} {s : UnitalRigSig α} [DecidableEq α]
 
 theorem mk_nf {x : Index xs} {p q : Raw α xs} {n} (h : n ≤ pos x) (hp : NF s p 0) (hq : NF s q (pos x + 1)) : NF s (mk s x p q) n := by
   rw [mk]; split
-  · exact hq.mono (by omega)
+  · exact hq.mono (by lia)
   · next h0 => exact ⟨h, h0, hp, hq⟩
 
 theorem deriv_mk {x : Index xs} {p q : Raw α xs} (hq : NF s q (pos x + 1)) (z) : deriv s z (mk s x p q) = if z = x then p else deriv s z q := by
   rw [mk]; split
   · next h0 => split
-               · next h => subst h; rw [h0, deriv_lt hq (by omega)]
+               · next h => subst h; rw [h0, deriv_lt hq (by lia)]
                · rfl
   · rfl
 
@@ -237,7 +237,7 @@ theorem add_nf {p : Raw α xs} : ∀ {q : Raw α xs} {n}, NF s p n → NF s q n 
         · next h => subst h; exact mk_nf hp.1 (ih hp.2.2.1 hq.2.2.1) (ih' hp.2.2.2 hq.2.2.2)
         · next h h' =>
           have : pos y ≠ pos x := fun e => h' (pos_inj e).symm
-          exact ⟨hq.1, hq.2.1, hq.2.2.1, jh' ⟨by omega, hp.2⟩ hq.2.2.2⟩
+          exact ⟨hq.1, hq.2.1, hq.2.2.1, jh' ⟨by lia, hp.2⟩ hq.2.2.2⟩
 
 theorem constTerm_add (p : Raw α xs) : ∀ q, constTerm (add s p q) = s.add (constTerm p) (constTerm q) := by
   induction p with
@@ -320,7 +320,7 @@ theorem deriv_add {p : Raw α xs} (z) : ∀ {q : Raw α xs} {m n}, NF s p m → 
           split
           · next e =>
             subst e
-            rw [deriv_lt (p:=cons x p p') (n:=pos x) ⟨Nat.le_refl _, hp.2⟩ (by omega), zero_add]
+            rw [deriv_lt (p:=cons x p p') (n:=pos x) ⟨Nat.le_refl _, hp.2⟩ (by lia), zero_add]
           · exact jh' hp hq.2.2.2
 
 theorem deriv_mulConst (c z) : {p : Raw α xs} → {n : Nat} → NF s p n → deriv s z (mulConst s c p) = mulConst s c (deriv s z p)

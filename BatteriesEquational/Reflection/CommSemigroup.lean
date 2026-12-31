@@ -76,7 +76,7 @@ public theorem op_ne_id {α} : ∀ {xs : List α} {a : CommMonoid.Expr xs} (b : 
 | _::_, .cons m a, .cons n b, h => fun h' => by
   rw [CommMonoid.Expr.op, CommMonoid.Expr.id] at h'
   injection h' with _ _ hn h'
-  obtain rfl : m = 0 := by omega
+  obtain rfl : m = 0 := by lia
   exact op_ne_id b (fun e => h (by rw [e, CommMonoid.Expr.id])) h'
 
 public theorem var_ne_id {α} : ∀ {xs : List α} (i : Index xs), CommMonoid.Expr.var i ≠ .id

@@ -39,10 +39,10 @@ private theorem subNatNat_succ_succ (m n) :
 
 private theorem subNatNat_add (m₁ n₁ m₂ n₂) :
     Int.subNatNat m₁ n₁ + Int.subNatNat m₂ n₂ = Int.subNatNat (m₁ + m₂) (n₁ + n₂) := by
-  simp only [Int.subNatNat_eq_coe]; omega
+  simp only [Int.subNatNat_eq_coe]; lia
 
 private theorem subNatNat_neg (m n) : -Int.subNatNat m n = Int.subNatNat n m := by
-  simp only [Int.subNatNat_eq_coe]; omega
+  simp only [Int.subNatNat_eq_coe]; lia
 
 end SubNatNat
 

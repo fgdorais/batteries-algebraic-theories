@@ -118,14 +118,14 @@ public theorem op_ne_left {xs : List α} (a b : Expr xs) : op a b ≠ a := fun h
   have := congrArg length h
   have := length_pos b
   rw [length_op] at *
-  omega
+  lia
 
 /-- The free semigroup has no left identity, not even for one element. -/
 public theorem op_ne_right {xs : List α} (a b : Expr xs) : op a b ≠ b := fun h => by
   have := congrArg length h
   have := length_pos a
   rw [length_op] at *
-  omega
+  lia
 
 public protected theorem op_left_cancel {xs : List α} (a : Expr xs) : ∀ {b c : Expr xs}, op a b = op a c → b = c
 | var _, var _, h => by injection h with _ h; rw [h]
