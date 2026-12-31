@@ -26,7 +26,9 @@ example (x y z : Nat) : x + (z + y) + 1 = 1 + (x + y) + z :=
 /-! The free commutative semigroup is a part of the free commutative monoid. -/
 
 example {α : Type _} (xs : List α) :
-    SemigroupHom (CommSemigroup.Expr.sig xs) (CommMonoid.Expr.sig xs).toSemigroupSig CommSemigroup.Expr.val := inferInstance
+    SemigroupHom (CommSemigroup.Expr.sig xs) (CommMonoid.Expr.sig xs).toSemigroupSig
+      CommSemigroup.Expr.val :=
+  inferInstance
 
 /-! The free commutative semigroup has the universal property. -/
 
@@ -39,14 +41,16 @@ example (s : SemigroupSig β) [CommSemigroup s] (xs : List α) (f : Index xs →
     SemigroupHom (Expr.sig xs) s (Expr.evalAt s f) := inferInstance
 
 /-- Homomorphisms that agree on the generators are equal. -/
-example (s : SemigroupSig β) (xs : List α) (g h : Expr xs → β) [SemigroupHom (Expr.sig xs) s g] [SemigroupHom (Expr.sig xs) s h]
+example (s : SemigroupSig β) (xs : List α) (g h : Expr xs → β) [SemigroupHom (Expr.sig xs) s g]
+    [SemigroupHom (Expr.sig xs) s h]
     (w : ∀ i, g (.var i) = h (.var i)) : g = h := by
   funext a
   rw [Expr.hom_eq_evalAt s g a, Expr.hom_eq_evalAt s h a]
   simp only [w]
 
 /-- Evaluation at two natural numbers, whatever the list is. -/
-example (a b : α) (m n : Nat) : Expr.evalAt (xs:=[a,b]) Nat.sig.toMulSemigroupSig (fun | .head => m | .tail .head => n)
+example (a b : α) (m n : Nat) :
+    Expr.evalAt (xs:=[a,b]) Nat.sig.toMulSemigroupSig (fun | .head => m | .tail .head => n)
     (.op (.var .head) (.op (.var (.tail .head)) (.var .head))) = m * (n * m) := by
   simp only [Expr.evalAt_op, Expr.evalAt_var]
   rfl
@@ -61,9 +65,11 @@ open CommSemigroup
 
 example (xs : List α) : CancelCommSemigroup (Expr.sig xs) := inferInstance
 
-/-- An equation that holds in all cancellative commutative semigroups holds in all commutative semigroups. -/
+/-- An equation that holds in all cancellative commutative semigroups holds in all commutative
+semigroups. -/
 example (xs : List α) (a b : Expr xs)
-    (h : ∀ (s : SemigroupSig (Expr xs)) [CancelCommSemigroup s] (f : Index xs → Expr xs), a.evalAt s f = b.evalAt s f)
+    (h : ∀ (s : SemigroupSig (Expr xs)) [CancelCommSemigroup s] (f : Index xs → Expr xs),
+      a.evalAt s f = b.evalAt s f)
     {β : Type _} (s : SemigroupSig β) (f : Index xs → β) : a.evalAt s f = b.evalAt s f := by
   have h := h (Expr.sig xs) .var
   rw [Expr.evalAt_sig_var, Expr.evalAt_sig_var] at h
@@ -82,7 +88,9 @@ example (xs ys : List α) (f : Index.Map xs ys) :
     SemigroupHom (Expr.sig xs) (Expr.sig ys) (Expr.map f) := inferInstance
 
 /-- If two generators go to the same one, then their exponents are added. -/
-example (a b c : α) : Expr.map (xs:=[a,b]) (ys:=[c]) (fun _ => .head) (.op (.var .head) (.var (.tail .head))) = ⟨.cons 2 .nil, nofun⟩ := by
+example (a b c : α) :
+    Expr.map (xs:=[a,b]) (ys:=[c]) (fun _ => .head) (.op (.var .head) (.var (.tail .head))) =
+      ⟨.cons 2 .nil, nofun⟩ := by
   simp only [Expr.map_op, Expr.map_var]
   rfl
 

@@ -19,7 +19,8 @@ either. -/
 
 namespace Equational.Rig
 
-/-- The free rig: noncommutative polynomials with natural number coefficients and no constant term. -/
+/-- The free rig: noncommutative polynomials with natural number coefficients and no constant term.
+-/
 public structure Expr {α : Type _} (xs : List α) where
   /-- The element of the free unital rig. -/
   val : UnitalRig.Expr xs
@@ -92,7 +93,8 @@ public instance : RigHom (sig xs) (UnitalRig.Expr.sig xs).toRigSig val where
   zero_hom := rfl
 
 public instance : CancelRig (sig xs) :=
-  have : OpRightCancel (sig xs).add := ⟨fun a _ _ h => Expr.eq (op_right_cancel (UnitalRig.Expr.sig xs).add a.val (congrArg val h))⟩
+  have : OpRightCancel (sig xs).add :=
+    ⟨fun a _ _ h => Expr.eq (op_right_cancel (UnitalRig.Expr.sig xs).add a.val (congrArg val h))⟩
   CancelRig.infer _
 
 end Completeness
@@ -103,11 +105,14 @@ variable {β γ : Type _} (s : RigSig β) (t : RigSig γ)
 /-- Adjoin a one to a rig. -/
 private def withOne : UnitalRigSig (Nat × β) := Internal.adjoinOne Nat.sig s (Internal.natMul s)
 
-private instance [Rig s] : UnitalRig (withOne s) := Internal.adjoinOne_unitalRig (Internal.natMul_action s)
+private instance [Rig s] : UnitalRig (withOne s) :=
+  Internal.adjoinOne_unitalRig (Internal.natMul_action s)
 
-private instance withOne_fst : UnitalRigHom (withOne s) Nat.sig Prod.fst := Internal.adjoinOne_fst ..
+private instance withOne_fst : UnitalRigHom (withOne s) Nat.sig Prod.fst :=
+  Internal.adjoinOne_fst ..
 
-private theorem withOne_map (h : β → γ) [RigHom s t h] : UnitalRigHom (withOne s) (withOne t) (Prod.map id h) :=
+private theorem withOne_map (h : β → γ) [RigHom s t h] :
+    UnitalRigHom (withOne s) (withOne t) (Prod.map id h) :=
   Internal.adjoinOne_map _ _ _ _ _ h (Internal.hom_natMul s t h)
 
 end WithOne
@@ -121,13 +126,15 @@ public def evalAt (f : Index xs → β) (a : Expr xs) : β :=
 
 private theorem pair_evalAt [Rig s] (f : Index xs → β) (a : Expr xs) :
     (Nat.sig.zero, evalAt s f a) = a.val.evalAt (withOne s) fun i => (Nat.sig.zero, f i) :=
-  Prod.ext ((UnitalRig.Expr.hom_evalAt (withOne s) Nat.sig Prod.fst _ a.val).trans a.const_eq_zero).symm rfl
+  Prod.ext ((UnitalRig.Expr.hom_evalAt (withOne s) Nat.sig Prod.fst _ a.val).trans
+    a.const_eq_zero).symm rfl
 
 @[simp] public theorem evalAt_lift {x : α} (f : Index (x :: xs) → β) (a : Expr xs) :
     evalAt s f (lift x a) = evalAt s (fun i => f i.tail) a :=
   congrArg Prod.snd (UnitalRig.Expr.evalAt_lift ..)
 
-@[simp] public theorem evalAt_var [Rig s] (f : Index xs → β) (i : Index xs) : evalAt s f (var i) = f i :=
+@[simp] public theorem evalAt_var [Rig s] (f : Index xs → β) (i : Index xs) :
+    evalAt s f (var i) = f i :=
   congrArg Prod.snd (UnitalRig.Expr.evalAt_var ..)
 
 @[simp] public theorem evalAt_zero [Rig s] (f : Index xs → β) : evalAt s f Expr.zero = s.zero :=
@@ -166,9 +173,11 @@ public theorem eval_eq_evalAt (a : Expr xs) : eval s a = evalAt s Index.val a :=
 
 @[simp] public theorem eval_zero [Rig s] : eval s (Expr.zero (xs:=xs)) = s.zero := evalAt_zero ..
 
-@[simp] public theorem eval_add [Rig s] (a b : Expr xs) : eval s (Expr.add a b) = s.add (eval s a) (eval s b) := evalAt_add ..
+@[simp] public theorem eval_add [Rig s] (a b : Expr xs) :
+    eval s (Expr.add a b) = s.add (eval s a) (eval s b) := evalAt_add ..
 
-@[simp] public theorem eval_mul [Rig s] (a b : Expr xs) : eval s (Expr.mul a b) = s.mul (eval s a) (eval s b) := evalAt_mul ..
+@[simp] public theorem eval_mul [Rig s] (a b : Expr xs) :
+    eval s (Expr.mul a b) = s.mul (eval s a) (eval s b) := evalAt_mul ..
 
 end Eval
 
@@ -191,12 +200,14 @@ private theorem ofWithOne_zero (a : Expr xs) : ofWithOne (Nat.sig.zero, a) = a.v
 
 private instance : UnitalRigHom (withOne (sig xs)) (UnitalRig.Expr.sig xs) ofWithOne :=
   let s := UnitalRig.Expr.sig xs
-  Internal.adjoinOne_extend _ _ _ s (Internal.natMul s.toRigSig · s.one) (Internal.natMul_one_comm s) val fun n x =>
+  Internal.adjoinOne_extend _ _ _ s (Internal.natMul s.toRigSig · s.one)
+    (Internal.natMul_one_comm s) val fun n x =>
     (Internal.hom_natMul (sig xs) s.toRigSig val n x).trans (Internal.natMul_eq_mul s n x.val)
 
 private theorem val_evalAt_sig {ys : List β} (f : Index xs → Index ys) (a : Expr xs) :
     (evalAt (sig ys) (fun i => var (f i)) a).val = a.val.map f := by
-  rw [← ofWithOne_zero, pair_evalAt, UnitalRig.Expr.hom_evalAt (withOne (sig ys)) (UnitalRig.Expr.sig ys) ofWithOne]
+  rw [← ofWithOne_zero, pair_evalAt,
+    UnitalRig.Expr.hom_evalAt (withOne (sig ys)) (UnitalRig.Expr.sig ys) ofWithOne]
   simp only [ofWithOne_zero]
   rfl
 
@@ -210,9 +221,15 @@ public theorem hom_eq_evalAt (h : Expr xs → β) [RigHom (sig xs) s h] (a : Exp
   rw [← hom_evalAt (sig xs) s h var a, evalAt_sig_var]
 
 public instance (x : α) : RigHom (sig xs) (sig (x :: xs)) (lift x) where
-  add_hom a b := Expr.eq ((inferInstance : UnitalRigHom (UnitalRig.Expr.sig xs) (UnitalRig.Expr.sig (x :: xs)) (.lift x)).add_hom a.val b.val)
-  mul_hom a b := Expr.eq ((inferInstance : UnitalRigHom (UnitalRig.Expr.sig xs) (UnitalRig.Expr.sig (x :: xs)) (.lift x)).mul_hom a.val b.val)
-  zero_hom := Expr.eq (inferInstance : UnitalRigHom (UnitalRig.Expr.sig xs) (UnitalRig.Expr.sig (x :: xs)) (.lift x)).zero_hom
+  add_hom a b :=
+    Expr.eq ((inferInstance : UnitalRigHom (UnitalRig.Expr.sig xs) (UnitalRig.Expr.sig (x :: xs))
+      (.lift x)).add_hom a.val b.val)
+  mul_hom a b :=
+    Expr.eq ((inferInstance : UnitalRigHom (UnitalRig.Expr.sig xs) (UnitalRig.Expr.sig (x :: xs))
+      (.lift x)).mul_hom a.val b.val)
+  zero_hom :=
+    Expr.eq (inferInstance : UnitalRigHom (UnitalRig.Expr.sig xs) (UnitalRig.Expr.sig (x :: xs))
+      (.lift x)).zero_hom
 
 end Universal
 
@@ -220,7 +237,8 @@ section Functor
 variable {α β γ : Type _} {xs : List α} {ys : List β} {zs : List γ}
 
 /-- Send each generator to its image. -/
-@[expose] public def map (f : Index.Map xs ys) : Expr xs → Expr ys := evalAt (sig ys) fun i => var (f i)
+@[expose] public def map (f : Index.Map xs ys) : Expr xs → Expr ys :=
+  evalAt (sig ys) fun i => var (f i)
 
 @[simp] public theorem map_var (f : Index.Map xs ys) (i : Index xs) : map f (var i) = var (f i) :=
   evalAt_var (sig ys) ..
@@ -228,22 +246,26 @@ variable {α β γ : Type _} {xs : List α} {ys : List β} {zs : List γ}
 public instance (f : Index.Map xs ys) : RigHom (sig xs) (sig ys) (map f) :=
   inferInstanceAs (RigHom (sig xs) (sig ys) (evalAt (sig ys) fun i => var (f i)))
 
-public theorem map_add (f : Index.Map xs ys) (a b : Expr xs) : map f (Expr.add a b) = Expr.add (map f a) (map f b) :=
+public theorem map_add (f : Index.Map xs ys) (a b : Expr xs) :
+    map f (Expr.add a b) = Expr.add (map f a) (map f b) :=
   evalAt_add (sig ys) ..
 
-public theorem map_mul (f : Index.Map xs ys) (a b : Expr xs) : map f (Expr.mul a b) = Expr.mul (map f a) (map f b) :=
+public theorem map_mul (f : Index.Map xs ys) (a b : Expr xs) :
+    map f (Expr.mul a b) = Expr.mul (map f a) (map f b) :=
   evalAt_mul (sig ys) ..
 
 /-- The map on free rigs is the one on free unital rigs. -/
 public theorem val_map (f : Index.Map xs ys) (a : Expr xs) : (map f a).val = a.val.map f :=
   val_evalAt_sig ..
 
-public theorem evalAt_map (s : RigSig γ) [Rig s] (g : Index ys → γ) (f : Index.Map xs ys) (a : Expr xs) :
+public theorem evalAt_map (s : RigSig γ) [Rig s] (g : Index ys → γ) (f : Index.Map xs ys)
+    (a : Expr xs) :
     evalAt s g (map f a) = evalAt s (fun i => g (f i)) a := by
   simp only [map, hom_evalAt (sig ys) s (evalAt s g), evalAt_var]
 
 /-- Evaluation is natural: a map that keeps the values does not change the result. -/
-public theorem eval_map (s : RigSig α) [Rig s] {xs ys : List α} (f : Index.Over xs ys) (a : Expr xs) :
+public theorem eval_map (s : RigSig α) [Rig s] {xs ys : List α} (f : Index.Over xs ys)
+    (a : Expr xs) :
     eval s (map f.val a) = eval s a := by
   simp only [eval_eq_evalAt, evalAt_map, f.property]
 
@@ -252,7 +274,8 @@ public theorem lift_eq_map (x : α) (a : Expr xs) : lift x a = map Index.tail a 
 
 public theorem map_id (a : Expr xs) : map id a = a := evalAt_sig_var a
 
-public theorem map_map (g : Index.Map ys zs) (f : Index.Map xs ys) (a : Expr xs) : map g (map f a) = map (g ∘ f) a :=
+public theorem map_map (g : Index.Map ys zs) (f : Index.Map xs ys) (a : Expr xs) :
+    map g (map f a) = map (g ∘ f) a :=
   evalAt_map (sig zs) ..
 
 /-- The free rig is a functor on lists. -/
@@ -286,7 +309,8 @@ public class Reflect {α} (s : RigSig α) (x : α) (xs : List α) where
   expr : Expr xs
   eval_eq : expr.eval s = x
 
-public protected theorem Reflect.eq {α} (s : RigSig α) (x xs) [inst : Reflect s x xs] : inst.expr.eval s = x := inst.eval_eq
+public protected theorem Reflect.eq {α} (s : RigSig α) (x xs) [inst : Reflect s x xs] :
+    inst.expr.eval s = x := inst.eval_eq
 
 namespace Reflect
 variable {α} (s : RigSig α) [Rig s]
@@ -294,7 +318,8 @@ variable {α} (s : RigSig α) [Rig s]
 /-- `Var s x xs` finds the atom `x` in the list `xs`. -/
 public class Var (x : α) (xs : List α) extends Reflect s x xs
 
-public instance (priority:=low) instVarLift (x y : α) (xs : List α) [Var s y xs] : Var s y (x :: xs) where
+public instance (priority:=low) instVarLift (x y : α) (xs : List α) [Var s y xs] :
+    Var s y (x :: xs) where
   expr := Expr.lift x (expr s y)
   eval_eq := by simp [eval_eq]
 
@@ -306,18 +331,22 @@ public instance instZero {xs : List α} : Reflect s (no_index (s.zero)) xs where
   expr := Expr.zero
   eval_eq := by simp
 
-public instance instAdd (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y xs] : Reflect s (no_index (s.add x y)) xs where
+public instance instAdd (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y xs] :
+    Reflect s (no_index (s.add x y)) xs where
   expr := Expr.add (expr s x) (expr s y)
   eval_eq := by simp [eval_eq]
 
-public instance instMul (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y xs] : Reflect s (no_index (s.mul x y)) xs where
+public instance instMul (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y xs] :
+    Reflect s (no_index (s.mul x y)) xs where
   expr := Expr.mul (expr s x) (expr s y)
   eval_eq := by simp [eval_eq]
 
 end Reflect
 
-@[reflect lazy, nolint unusedArguments] public theorem reflect {α} (s : RigSig α) [Rig s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
+@[reflect lazy, nolint unusedArguments] public theorem reflect {α} (s : RigSig α) [Rig s]
+    (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] :
+    Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
   intro h
-  rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
+  rw [← Reflect.eq s a xs, ← Reflect.eq s b xs, h]
 
 end Equational.Rig

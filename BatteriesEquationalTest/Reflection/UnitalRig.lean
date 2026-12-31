@@ -26,7 +26,9 @@ example : (a ⊹ 𝟙) ⋆ (a ⊹ 𝟙) = a ⋆ a ⊹ (𝟙 ⊹ 𝟙) ⋆ a ⊹ 
 
 example : a ⋆ 𝟘 ⊹ b = b := by reflect s
 
-example : (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) = ((d ⊹ b ⊹ c ⊹ a) ⋆ (a ⊹ d ⊹ c ⊹ b)) ⋆ (a ⊹ b ⊹ c ⊹ d) := by
+example :
+    (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) =
+      ((d ⊹ b ⊹ c ⊹ a) ⋆ (a ⊹ d ⊹ c ⊹ b)) ⋆ (a ⊹ b ⊹ c ⊹ d) := by
   reflect s
 
 example : (a ⊹ b) ⋆ (c ⊹ d) = (a ⋆ c ⊹ b ⋆ d) ⊹ (b ⋆ c ⊹ a ⋆ d) := by eq_rig +unit s
@@ -50,7 +52,8 @@ it is not a law of UnitalRig for the atoms
 example : a ⋆ b = b ⋆ a := by reflect s
 
 /-- In a commutative rig, the same equation is a law. -/
-example {β : Type _} (t : UnitalRigSig β) [UnitalCommRig t] (x y : β) : t.mul x y = t.mul y x := by reflect t
+example {β : Type _} (t : UnitalRigSig β) [UnitalCommRig t] (x y : β) : t.mul x y = t.mul y x := by
+  reflect t
 
 end UnitalRig
 
@@ -65,14 +68,16 @@ example (s : UnitalRigSig β) [UnitalRig s] (xs : List α) (f : Index xs → β)
     UnitalRigHom (Expr.sig xs) s (Expr.evalAt s f) := inferInstance
 
 /-- Homomorphisms that agree on the generators are equal. -/
-example (s : UnitalRigSig β) [UnitalRig s] (xs : List α) (g h : Expr xs → β) [UnitalRigHom (Expr.sig xs) s g] [UnitalRigHom (Expr.sig xs) s h]
+example (s : UnitalRigSig β) [UnitalRig s] (xs : List α) (g h : Expr xs → β)
+    [UnitalRigHom (Expr.sig xs) s g] [UnitalRigHom (Expr.sig xs) s h]
     (w : ∀ i, g (.var i) = h (.var i)) : g = h := by
   funext a
   rw [Expr.hom_eq_evalAt s g a, Expr.hom_eq_evalAt s h a]
   simp only [w]
 
 /-- Evaluation at two natural numbers, whatever the list is. -/
-example (a b : α) (m n : Nat) : Expr.evalAt (xs:=[a,b]) Nat.sig (fun | .head => m | .tail .head => n)
+example (a b : α) (m n : Nat) :
+    Expr.evalAt (xs:=[a,b]) Nat.sig (fun | .head => m | .tail .head => n)
     (.mul (.var .head) (.add (.var (.tail .head)) .one)) = m * (n + 1) := by
   simp only [Expr.evalAt_mul, Expr.evalAt_add, Expr.evalAt_var, Expr.evalAt_one]
   rfl
@@ -89,7 +94,8 @@ example (xs : List α) : CancelUnitalRig (Expr.sig xs) := inferInstance
 
 /-- An equation that holds in all cancellative unital rigs holds in all unital rigs. -/
 example (xs : List α) (a b : Expr xs)
-    (h : ∀ (s : UnitalRigSig (Expr xs)) [CancelUnitalRig s] (f : Index xs → Expr xs), a.evalAt s f = b.evalAt s f)
+    (h : ∀ (s : UnitalRigSig (Expr xs)) [CancelUnitalRig s] (f : Index xs → Expr xs),
+      a.evalAt s f = b.evalAt s f)
     {β : Type _} (s : UnitalRigSig β) (f : Index xs → β) : a.evalAt s f = b.evalAt s f := by
   have h := h (Expr.sig xs) .var
   rw [Expr.evalAt_sig_var, Expr.evalAt_sig_var] at h
@@ -109,7 +115,8 @@ example (xs ys : List α) (f : Index.Map xs ys) :
     UnitalRigHom (Expr.sig xs) (Expr.sig ys) (Expr.map f) := inferInstance
 
 /-- If two generators go to the same one, then their product goes to its square. -/
-example (a b c : α) : Expr.map (xs:=[a,b]) (ys:=[c]) (fun _ => .head) (.mul (.var .head) (.var (.tail .head))) =
+example (a b c : α) :
+    Expr.map (xs:=[a,b]) (ys:=[c]) (fun _ => .head) (.mul (.var .head) (.var (.tail .head))) =
     .mul (.var .head) (.var .head) := by
   simp only [Expr.map_mul, Expr.map_var]
 

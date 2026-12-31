@@ -12,22 +12,30 @@ open Equational
 section Tactic
 variable {α : Type _} (a b c d : α)
 
-example (s : SemigroupSig α) [Semigroup s] : s.op (s.op a b) (s.op c d) = s.op a (s.op (s.op b c) d) := by
+example (s : SemigroupSig α) [Semigroup s] :
+    s.op (s.op a b) (s.op c d) = s.op a (s.op (s.op b c) d) := by
   reflect s
 
-example (s : SemigroupSig α) [CommSemigroup s] : s.op (s.op a b) (s.op c d) = s.op (s.op d c) (s.op b a) := by
+example (s : SemigroupSig α) [CommSemigroup s] :
+    s.op (s.op a b) (s.op c d) = s.op (s.op d c) (s.op b a) := by
   reflect s
 
-example (s : MonoidSig α) [Monoid s] : s.op (s.op a b) (s.op c (s.op s.id d)) = s.op (s.op a s.id) (s.op (s.op b c) d) := by
+example (s : MonoidSig α) [Monoid s] :
+    s.op (s.op a b) (s.op c (s.op s.id d)) = s.op (s.op a s.id) (s.op (s.op b c) d) := by
   reflect s
 
-example (s : MonoidSig α) [CommMonoid s] : s.op (s.op a b) (s.op c (s.op s.id d)) = s.op (s.op d c) (s.op b a) := by
+example (s : MonoidSig α) [CommMonoid s] :
+    s.op (s.op a b) (s.op c (s.op s.id d)) = s.op (s.op d c) (s.op b a) := by
   reflect s
 
-example (s : GroupSig α) [Group s] : s.op (s.inv (s.op a b)) (s.op c (s.inv d)) = s.op s.id (s.op (s.inv b) (s.op (s.op (s.inv a) (s.op s.id c)) (s.inv d))) := by
+example (s : GroupSig α) [Group s] :
+    s.op (s.inv (s.op a b)) (s.op c (s.inv d)) =
+      s.op s.id (s.op (s.inv b) (s.op (s.op (s.inv a) (s.op s.id c)) (s.inv d))) := by
   reflect s
 
-example (s : GroupSig α) [CommGroup s] : s.op (s.inv (s.op a b)) (s.op c (s.inv d)) = s.op s.id (s.op (s.op c (s.op (s.inv a) s.id)) (s.op (s.inv b) (s.inv d))) := by
+example (s : GroupSig α) [CommGroup s] :
+    s.op (s.inv (s.op a b)) (s.op c (s.inv d)) =
+      s.op s.id (s.op (s.op c (s.op (s.inv a) s.id)) (s.op (s.inv b) (s.inv d))) := by
   reflect s
 
 example (s : GroupSig α) [Group s] : s.op a (s.inv a) = s.id := by
@@ -38,15 +46,18 @@ example (s : GroupSig α) [Group s] : s.inv s.id = s.id := by
 
 /-! Other subterms are atoms. -/
 
-example (f : α → α) (s : MonoidSig α) [CommMonoid s] : s.op (f a) (f (s.op a b)) = s.op (f (s.op a b)) (f a) := by
+example (f : α → α) (s : MonoidSig α) [CommMonoid s] :
+    s.op (f a) (f (s.op a b)) = s.op (f (s.op a b)) (f a) := by
   reflect s
 
 /-! The parts of a ring. -/
 
-example (s : UnitalRingSig α) [UnitalCommRing s] : s.add (s.mul a b) (s.neg (s.mul a b)) = s.zero := by
+example (s : UnitalRingSig α) [UnitalCommRing s] :
+    s.add (s.mul a b) (s.neg (s.mul a b)) = s.zero := by
   reflect s.toAddGroupSig
 
-example (s : UnitalRingSig α) [UnitalCommRing s] : s.mul (s.add a b) (s.mul s.one c) = s.mul c (s.add a b) := by
+example (s : UnitalRingSig α) [UnitalCommRing s] :
+    s.mul (s.add a b) (s.mul s.one c) = s.mul c (s.add a b) := by
   reflect s.toMulMonoidSig
 
 /-! Core notation works with and without `open Notation`. -/
@@ -88,7 +99,8 @@ variable (s : GroupSig α) [CommGroup s]
 local infixl:70 " ⋆ " => s.op
 
 example :
-    a ⋆ b ⋆ c ⋆ d ⋆ a ⋆ b ⋆ c ⋆ d ⋆ a ⋆ b ⋆ c ⋆ d ⋆ a ⋆ b ⋆ c ⋆ d ⋆ a ⋆ b ⋆ c ⋆ d ⋆ a ⋆ b ⋆ c ⋆ d ⋆ a ⋆ b ⋆ c ⋆ d ⋆ a ⋆ b ⋆ c ⋆ d =
+    a ⋆ b ⋆ c ⋆ d ⋆ a ⋆ b ⋆ c ⋆ d ⋆ a ⋆ b ⋆ c ⋆ d ⋆ a ⋆ b ⋆ c ⋆ d ⋆ a ⋆ b ⋆ c ⋆ d ⋆ a ⋆ b ⋆ c ⋆ d ⋆
+      a ⋆ b ⋆ c ⋆ d ⋆ a ⋆ b ⋆ c ⋆ d =
     (a ⋆ a ⋆ a ⋆ a ⋆ a ⋆ a ⋆ a ⋆ a) ⋆ (b ⋆ b ⋆ b ⋆ b ⋆ b ⋆ b ⋆ b ⋆ b) ⋆
     ((d ⋆ d ⋆ d ⋆ d ⋆ d ⋆ d ⋆ d ⋆ d) ⋆ (c ⋆ c ⋆ c ⋆ c ⋆ c ⋆ c ⋆ c ⋆ c)) := by
   reflect s

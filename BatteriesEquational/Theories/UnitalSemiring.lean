@@ -4,9 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import BatteriesEquational.Theories.Basic
 public import BatteriesEquational.Theories.Monoid
-public import BatteriesEquational.Theories.Semigroup
 public import BatteriesEquational.Theories.Semiring
 
 namespace Equational
@@ -22,7 +20,9 @@ public class UnitalSemiring : Prop extends Semiring (no_index s.toSemiringSig) w
   protected mul_right_id (x) : x ⋆ e = x
 
 /-- Derive `UnitalSemiring s` from instances of its axioms. -/
-public protected abbrev UnitalSemiring.infer [OpAssoc s.add] [OpComm s.add] [OpAssoc s.mul] [OpLeftDistrib s.mul s.add] [OpRightDistrib s.mul s.add] [OpLeftId s.mul s.one] [OpRightId s.mul s.one] : UnitalSemiring s where
+public protected abbrev UnitalSemiring.infer [OpAssoc s.add] [OpComm s.add] [OpAssoc s.mul]
+    [OpLeftDistrib s.mul s.add] [OpRightDistrib s.mul s.add] [OpLeftId s.mul s.one]
+    [OpRightId s.mul s.one] : UnitalSemiring s where
   add_assoc := op_assoc _
   add_comm := op_comm _
   mul_assoc := op_assoc _
@@ -46,7 +46,8 @@ public class UnitalCommSemiring : Prop extends CommSemiring (no_index s.toSemiri
   protected mul_right_id (x) : x ⋆ e = x
 
 /-- Derive `UnitalCommSemiring s` from instances of its axioms. -/
-public protected abbrev UnitalCommSemiring.infer [OpAssoc s.add] [OpComm s.add] [OpAssoc s.mul] [OpComm s.mul] [OpRightDistrib s.mul s.add] [OpRightId s.mul s.one] : UnitalCommSemiring s where
+public protected abbrev UnitalCommSemiring.infer [OpAssoc s.add] [OpComm s.add] [OpAssoc s.mul]
+    [OpComm s.mul] [OpRightDistrib s.mul s.add] [OpRightId s.mul s.one] : UnitalCommSemiring s where
   add_assoc := op_assoc _
   add_comm := op_comm _
   mul_assoc := op_assoc _

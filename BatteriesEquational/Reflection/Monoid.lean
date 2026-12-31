@@ -50,14 +50,16 @@ public def evalAt (f : Index xs → β) : Expr xs → β
 | ofSemigroup a => a.evalAt s.toSemigroupSig f
 | id => s.id
 
-@[simp] public theorem evalAt_ofSemigroup (f : Index xs → β) (a : Semigroup.Expr xs) : evalAt s f (ofSemigroup a) = a.evalAt s.toSemigroupSig f := by rfl
+@[simp] public theorem evalAt_ofSemigroup (f : Index xs → β) (a : Semigroup.Expr xs) :
+    evalAt s f (ofSemigroup a) = a.evalAt s.toSemigroupSig f := by rfl
 
 @[simp] public theorem evalAt_id (f : Index xs → β) : evalAt s f id = s.id := by rfl
 
 @[simp] public theorem evalAt_var (f : Index xs → β) (i : Index xs) : evalAt s f (var i) = f i :=
   Semigroup.Expr.evalAt_var s.toSemigroupSig f i
 
-@[simp] public theorem evalAt_op [Monoid s] (f : Index xs → β) : ∀ (a b : Expr xs), evalAt s f (op a b) = s.op (evalAt s f a) (evalAt s f b)
+@[simp] public theorem evalAt_op [Monoid s] (f : Index xs → β) :
+    ∀ (a b : Expr xs), evalAt s f (op a b) = s.op (evalAt s f a) (evalAt s f b)
 | ofSemigroup a, ofSemigroup b => Semigroup.Expr.evalAt_op s.toSemigroupSig f a b
 | id, b => by rw [op, evalAt_id, Equational.op_left_id s.op]
 | ofSemigroup a, id => by rw [op, evalAt_id, Equational.op_right_id s.op]; nofun
@@ -69,13 +71,16 @@ variable (s : MonoidSig α)
 
 public def eval {xs : List α} : Expr xs → α := evalAt s Index.val
 
-public theorem eval_eq_evalAt {xs : List α} (a : Expr xs) : eval s a = evalAt s Index.val a := by rfl
+public theorem eval_eq_evalAt {xs : List α} (a : Expr xs) : eval s a = evalAt s Index.val a := by
+  rfl
 
-@[simp] public theorem eval_ofSemigroup {xs} (a : Semigroup.Expr xs) : (ofSemigroup a).eval s = a.eval s.toSemigroupSig :=
+@[simp] public theorem eval_ofSemigroup {xs} (a : Semigroup.Expr xs) :
+    (ofSemigroup a).eval s = a.eval s.toSemigroupSig :=
   (Semigroup.Expr.eval_eq_evalAt s.toSemigroupSig a).symm
 
 /-- Evaluation is natural: a map that keeps the values does not change the result. -/
-public theorem eval_map {xs ys : List α} (f : Index.Over xs ys) : ∀ (a : Expr xs), (map f.val a).eval s = a.eval s
+public theorem eval_map {xs ys : List α} (f : Index.Over xs ys) :
+    ∀ (a : Expr xs), (map f.val a).eval s = a.eval s
 | ofSemigroup a => by rw [map, eval_ofSemigroup, eval_ofSemigroup, Semigroup.Expr.eval_map]
 | id => rfl
 
@@ -87,7 +92,8 @@ public theorem eval_map {xs ys : List α} (f : Index.Over xs ys) : ∀ (a : Expr
 @[simp] public theorem eval_var {xs : List α} (i : Index xs) : (var i).eval s = i.val :=
   evalAt_var s Index.val i
 
-@[simp] public theorem eval_op [Monoid s] {xs} (a b : Expr xs) : (Expr.op a b).eval s = s.op (a.eval s) (b.eval s) :=
+@[simp] public theorem eval_op [Monoid s] {xs} (a b : Expr xs) :
+    (Expr.op a b).eval s = s.op (a.eval s) (b.eval s) :=
   evalAt_op s Index.val a b
 
 end Eval
@@ -118,19 +124,27 @@ public instance : Monoid (Expr.sig xs) where
   | Expr.ofSemigroup _ => rfl
   | Expr.id => rfl
 
-public protected theorem op_left_cancel {xs : List α} : ∀ (a : Expr xs) {b c : Expr xs}, op a b = op a c → b = c
+public protected theorem op_left_cancel {xs : List α} :
+    ∀ (a : Expr xs) {b c : Expr xs}, op a b = op a c → b = c
 | id, _, _, h => h
 | ofSemigroup _, id, id, _ => rfl
-| ofSemigroup a, id, ofSemigroup c, h => by injection h with h; exact absurd h.symm (Semigroup.Expr.op_ne_left a c)
-| ofSemigroup a, ofSemigroup b, id, h => by injection h with h; exact absurd h (Semigroup.Expr.op_ne_left a b)
-| ofSemigroup a, ofSemigroup _, ofSemigroup _, h => by injection h with h; rw [Semigroup.Expr.op_left_cancel a h]
+| ofSemigroup a, id, ofSemigroup c, h => by
+  injection h with h; exact absurd h.symm (Semigroup.Expr.op_ne_left a c)
+| ofSemigroup a, ofSemigroup b, id, h => by
+  injection h with h; exact absurd h (Semigroup.Expr.op_ne_left a b)
+| ofSemigroup a, ofSemigroup _, ofSemigroup _, h => by
+  injection h with h; rw [Semigroup.Expr.op_left_cancel a h]
 
-public protected theorem op_right_cancel {xs : List α} : ∀ (a : Expr xs) {b c : Expr xs}, op b a = op c a → b = c
+public protected theorem op_right_cancel {xs : List α} :
+    ∀ (a : Expr xs) {b c : Expr xs}, op b a = op c a → b = c
 | id, b, c, h => by cases b <;> cases c <;> exact h
 | ofSemigroup _, id, id, _ => rfl
-| ofSemigroup a, id, ofSemigroup c, h => by injection h with h; exact absurd h.symm (Semigroup.Expr.op_ne_right c a)
-| ofSemigroup a, ofSemigroup b, id, h => by injection h with h; exact absurd h (Semigroup.Expr.op_ne_right b a)
-| ofSemigroup a, ofSemigroup _, ofSemigroup _, h => by injection h with h; rw [Semigroup.Expr.op_right_cancel a h]
+| ofSemigroup a, id, ofSemigroup c, h => by
+  injection h with h; exact absurd h.symm (Semigroup.Expr.op_ne_right c a)
+| ofSemigroup a, ofSemigroup b, id, h => by
+  injection h with h; exact absurd h (Semigroup.Expr.op_ne_right b a)
+| ofSemigroup a, ofSemigroup _, ofSemigroup _, h => by
+  injection h with h; rw [Semigroup.Expr.op_right_cancel a h]
 
 public instance : CancelMonoid (Expr.sig xs) where
   op_left_cancel := Expr.op_left_cancel
@@ -154,12 +168,14 @@ public theorem hom_evalAt (h : β → γ) [MonoidHom s t h] (f : Index xs → β
 /-- Evaluation at the generators changes nothing. -/
 @[simp] public theorem evalAt_sig_var : ∀ (a : Expr xs), evalAt (sig xs) var a = a
 | ofSemigroup a => by
-  have : SemigroupHom (Semigroup.Expr.sig xs) (sig xs).toSemigroupSig ofSemigroup := ⟨fun _ _ => rfl⟩
+  have : SemigroupHom (Semigroup.Expr.sig xs) (sig xs).toSemigroupSig ofSemigroup :=
+    ⟨fun _ _ => rfl⟩
   exact (Semigroup.Expr.hom_eq_evalAt (sig xs).toSemigroupSig ofSemigroup a).symm
 | id => rfl
 
 /-- The universal property: a homomorphism is evaluation at its values on the generators. -/
-public theorem hom_eq_evalAt (h : Expr xs → β) [MonoidHom (sig xs) s h] (a : Expr xs) : h a = evalAt s (fun i => h (var i)) a := by
+public theorem hom_eq_evalAt (h : Expr xs → β) [MonoidHom (sig xs) s h] (a : Expr xs) :
+    h a = evalAt s (fun i => h (var i)) a := by
   rw [← hom_evalAt (sig xs) s h var a, evalAt_sig_var]
 
 end Universal
@@ -167,25 +183,30 @@ end Universal
 section Functor
 variable {β γ : Type _} {ys : List β} {zs : List γ}
 
-@[simp] public theorem map_var (f : Index.Map xs ys) (i : Index xs) : map f (var i) = var (f i) := rfl
+@[simp] public theorem map_var (f : Index.Map xs ys) (i : Index xs) : map f (var i) = var (f i) :=
+  rfl
 
-public theorem evalAt_map (s : MonoidSig γ) (g : Index ys → γ) (f : Index.Map xs ys) : ∀ (a : Expr xs),
+public theorem evalAt_map (s : MonoidSig γ) (g : Index ys → γ) (f : Index.Map xs ys) :
+    ∀ (a : Expr xs),
     evalAt s g (map f a) = evalAt s (fun i => g (f i)) a
 | ofSemigroup a => Semigroup.Expr.evalAt_map s.toSemigroupSig g f a
 | id => rfl
 
-public theorem map_eq_evalAt (f : Index.Map xs ys) (a : Expr xs) : map f a = evalAt (sig ys) (fun i => var (f i)) a := by
+public theorem map_eq_evalAt (f : Index.Map xs ys) (a : Expr xs) :
+    map f a = evalAt (sig ys) (fun i => var (f i)) a := by
   rw [← evalAt_map, evalAt_sig_var]
 
 public theorem map_id : ∀ (a : Expr xs), map _root_.id a = a
 | ofSemigroup a => by rw [map, Semigroup.Expr.map_id]
 | id => rfl
 
-public theorem map_map (g : Index.Map ys zs) (f : Index.Map xs ys) : ∀ (a : Expr xs), map g (map f a) = map (g ∘ f) a
+public theorem map_map (g : Index.Map ys zs) (f : Index.Map xs ys) :
+    ∀ (a : Expr xs), map g (map f a) = map (g ∘ f) a
 | ofSemigroup a => by simp only [map, Semigroup.Expr.map_map]
 | id => rfl
 
-public theorem map_op (f : Index.Map xs ys) : ∀ (a b : Expr xs), map f (op a b) = op (map f a) (map f b)
+public theorem map_op (f : Index.Map xs ys) :
+    ∀ (a b : Expr xs), map f (op a b) = op (map f a) (map f b)
 | ofSemigroup a, ofSemigroup b => by simp only [map, op, Semigroup.Expr.map_op]
 | id, ofSemigroup _ => rfl
 | ofSemigroup _, id => rfl
@@ -226,14 +247,16 @@ public class Reflect (s : MonoidSig α) (x : α) (xs : List α) where
   expr : Expr xs
   eval_eq : expr.eval s = x
 
-public protected theorem Reflect.eq {α} (s : MonoidSig α) (x xs) [inst : Reflect s x xs] : inst.expr.eval s = x := inst.eval_eq
+public protected theorem Reflect.eq {α} (s : MonoidSig α) (x xs) [inst : Reflect s x xs] :
+    inst.expr.eval s = x := inst.eval_eq
 
 namespace Reflect
 variable {α} (s : MonoidSig α) [Monoid s]
 
 public class Var (x : α) (xs : List α) extends Reflect s x xs
 
-public instance (priority:=low) instVarLift (x y : α) (xs : List α) [Var s y xs] : Var s y (x :: xs) where
+public instance (priority:=low) instVarLift (x y : α) (xs : List α) [Var s y xs] :
+    Var s y (x :: xs) where
   expr := Expr.lift x (expr s y)
   eval_eq := by simp [eval_eq]
 
@@ -245,14 +268,17 @@ public instance instId {xs : List α} : Reflect s (no_index s.id) xs where
   expr := Expr.id
   eval_eq := by simp
 
-public instance instOp (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y xs] : Reflect s (no_index (s.op x y)) xs where
+public instance instOp (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y xs] :
+    Reflect s (no_index (s.op x y)) xs where
   expr := Expr.op (expr s x) (expr s y)
   eval_eq := by simp [eval_eq]
 
 end Reflect
 
-@[reflect, nolint unusedArguments] public theorem reflect {α} (s : MonoidSig α) [Monoid s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
+@[reflect, nolint unusedArguments] public theorem reflect {α} (s : MonoidSig α) [Monoid s]
+    (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] :
+    Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
   intro h
-  rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
+  rw [← Reflect.eq s a xs, ← Reflect.eq s b xs, h]
 
 end Equational.Monoid

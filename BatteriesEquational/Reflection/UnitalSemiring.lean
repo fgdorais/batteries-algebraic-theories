@@ -46,15 +46,18 @@ public theorem one_ne_zero : (UnitalRig.Expr.one : UnitalRig.Expr xs) ≠ .zero 
   Internal.nc_ne_zero (UnitalRig.Expr.evalAt_one Internal.boolSig _)
 
 public theorem lift_ne_zero (x : α) {a : UnitalRig.Expr xs} (h : a ≠ .zero) : a.lift x ≠ .zero :=
-  Internal.nc_ne_zero ((UnitalRig.Expr.evalAt_lift Internal.boolSig (x:=x) (fun _ => true) a).trans (Internal.ncNeZero_eq_true h))
+  Internal.nc_ne_zero ((UnitalRig.Expr.evalAt_lift Internal.boolSig (x:=x) (fun _ => true) a).trans
+    (Internal.ncNeZero_eq_true h))
 
-public theorem add_ne_zero {a : UnitalRig.Expr xs} (b : UnitalRig.Expr xs) (h : a ≠ .zero) : a.add b ≠ .zero := by
+public theorem add_ne_zero {a : UnitalRig.Expr xs} (b : UnitalRig.Expr xs) (h : a ≠ .zero) :
+    a.add b ≠ .zero := by
   apply Internal.nc_ne_zero
   refine (UnitalRig.Expr.evalAt_add Internal.boolSig _ a b).trans ?_
   show (Internal.ncNeZero a || Internal.ncNeZero b) = true
   rw [Internal.ncNeZero_eq_true h, Bool.true_or]
 
-public theorem mul_ne_zero {a b : UnitalRig.Expr xs} (h : a ≠ .zero) (k : b ≠ .zero) : a.mul b ≠ .zero := by
+public theorem mul_ne_zero {a b : UnitalRig.Expr xs} (h : a ≠ .zero) (k : b ≠ .zero) :
+    a.mul b ≠ .zero := by
   apply Internal.nc_ne_zero
   refine (UnitalRig.Expr.evalAt_mul Internal.boolSig _ a b).trans ?_
   show (Internal.ncNeZero a && Internal.ncNeZero b) = true
@@ -127,21 +130,25 @@ public def evalAt (f : Index xs → β) (a : Expr xs) : β :=
 private theorem some_evalAt [UnitalSemiring s] (f : Index xs → β) (a : Expr xs) :
     some (evalAt s f a) = a.val.evalAt (Internal.adjoinZeroUnital s) fun i => some (f i) := by
   have h : (a.val.evalAt (Internal.adjoinZeroUnital s) fun i => some (f i)).isSome = true := by
-    rw [UnitalRig.Expr.hom_evalAt (Internal.adjoinZeroUnital s) Internal.boolSig Option.isSome, ← Internal.ncNeZero_eq_true a.ne_zero]
+    rw [UnitalRig.Expr.hom_evalAt (Internal.adjoinZeroUnital s) Internal.boolSig Option.isSome,
+      ← Internal.ncNeZero_eq_true a.ne_zero]
     rfl
   obtain ⟨b, hb⟩ := Option.isSome_iff_exists.mp h
   rw [evalAt, hb, Option.getD_some]
 
-@[simp] public theorem evalAt_lift [UnitalSemiring s] {x : α} (f : Index (x :: xs) → β) (a : Expr xs) :
+@[simp] public theorem evalAt_lift [UnitalSemiring s] {x : α} (f : Index (x :: xs) → β)
+    (a : Expr xs) :
     evalAt s f (lift x a) = evalAt s (fun i => f i.tail) a := by
   apply Option.some.inj
   rw [some_evalAt, some_evalAt, lift, UnitalRig.Expr.evalAt_lift]
 
-@[simp] public theorem evalAt_var [UnitalSemiring s] (f : Index xs → β) (i : Index xs) : evalAt s f (var i) = f i := by
+@[simp] public theorem evalAt_var [UnitalSemiring s] (f : Index xs → β) (i : Index xs) :
+    evalAt s f (var i) = f i := by
   apply Option.some.inj
   rw [some_evalAt, var, UnitalRig.Expr.evalAt_var]
 
-@[simp] public theorem evalAt_one [UnitalSemiring s] (f : Index xs → β) : evalAt s f Expr.one = s.one := by
+@[simp] public theorem evalAt_one [UnitalSemiring s] (f : Index xs → β) :
+    evalAt s f Expr.one = s.one := by
   apply Option.some.inj
   rw [some_evalAt, Expr.one, UnitalRig.Expr.evalAt_one]
   rfl
@@ -158,7 +165,8 @@ private theorem some_evalAt [UnitalSemiring s] (f : Index xs → β) (a : Expr x
   rw [some_evalAt, Expr.mul, UnitalRig.Expr.evalAt_mul, ← some_evalAt, ← some_evalAt]
   rfl
 
-public instance [UnitalSemiring s] (f : Index xs → β) : UnitalSemiringHom (sig xs) s (evalAt s f) where
+public instance [UnitalSemiring s] (f : Index xs → β) :
+    UnitalSemiringHom (sig xs) s (evalAt s f) where
   add_hom := evalAt_add s f
   mul_hom := evalAt_mul s f
   one_hom := evalAt_one s f
@@ -173,16 +181,21 @@ public def eval : Expr xs → α := evalAt s Index.val
 
 public theorem eval_eq_evalAt (a : Expr xs) : eval s a = evalAt s Index.val a := by rfl
 
-@[simp] public theorem eval_lift [UnitalSemiring s] {x : α} (a : Expr xs) : eval s (lift x a) = eval s a := by
+@[simp] public theorem eval_lift [UnitalSemiring s] {x : α} (a : Expr xs) :
+    eval s (lift x a) = eval s a := by
   simp only [eval, evalAt_lift, Index.val_tail]
 
-@[simp] public theorem eval_var [UnitalSemiring s] (i : Index xs) : eval s (var i) = i.val := evalAt_var ..
+@[simp] public theorem eval_var [UnitalSemiring s] (i : Index xs) : eval s (var i) = i.val :=
+  evalAt_var ..
 
-@[simp] public theorem eval_one [UnitalSemiring s] : eval s (Expr.one (xs:=xs)) = s.one := evalAt_one ..
+@[simp] public theorem eval_one [UnitalSemiring s] : eval s (Expr.one (xs:=xs)) = s.one :=
+  evalAt_one ..
 
-@[simp] public theorem eval_add [UnitalSemiring s] (a b : Expr xs) : eval s (Expr.add a b) = s.add (eval s a) (eval s b) := evalAt_add ..
+@[simp] public theorem eval_add [UnitalSemiring s] (a b : Expr xs) :
+    eval s (Expr.add a b) = s.add (eval s a) (eval s b) := evalAt_add ..
 
-@[simp] public theorem eval_mul [UnitalSemiring s] (a b : Expr xs) : eval s (Expr.mul a b) = s.mul (eval s a) (eval s b) := evalAt_mul ..
+@[simp] public theorem eval_mul [UnitalSemiring s] (a b : Expr xs) :
+    eval s (Expr.mul a b) = s.mul (eval s a) (eval s b) := evalAt_mul ..
 
 end Eval
 
@@ -190,23 +203,29 @@ section Universal
 variable {α} {β γ : Type _} {xs : List α} (s : UnitalSemiringSig β) (t : UnitalSemiringSig γ)
 
 /-- A homomorphism after evaluation is evaluation at the images of the values. -/
-public theorem hom_evalAt [UnitalSemiring s] [UnitalSemiring t] (h : β → γ) [UnitalSemiringHom s t h] (f : Index xs → β) (a : Expr xs) :
+public theorem hom_evalAt [UnitalSemiring s] [UnitalSemiring t] (h : β → γ)
+    [UnitalSemiringHom s t h] (f : Index xs → β) (a : Expr xs) :
     h (evalAt s f a) = evalAt t (fun i => h (f i)) a := by
   have := Internal.adjoinZeroUnital_map s t h
   apply Option.some.inj
-  rw [some_evalAt, ← Option.map_some, some_evalAt, UnitalRig.Expr.hom_evalAt (Internal.adjoinZeroUnital s) (Internal.adjoinZeroUnital t) (Option.map h)]
+  rw [some_evalAt, ← Option.map_some, some_evalAt,
+    UnitalRig.Expr.hom_evalAt (Internal.adjoinZeroUnital s) (Internal.adjoinZeroUnital t)
+    (Option.map h)]
   rfl
 
 /-- The free unital rig is the free unital semiring with a zero. -/
-private def ofOption (a : Option (Expr xs)) : UnitalRig.Expr xs := a.elim (UnitalRig.Expr.sig xs).zero val
+private def ofOption (a : Option (Expr xs)) : UnitalRig.Expr xs :=
+  a.elim (UnitalRig.Expr.sig xs).zero val
 
-private instance : UnitalRigHom (Internal.adjoinZeroUnital (sig xs)) (UnitalRig.Expr.sig xs) ofOption :=
+private instance :
+    UnitalRigHom (Internal.adjoinZeroUnital (sig xs)) (UnitalRig.Expr.sig xs) ofOption :=
   Internal.adjoinZeroUnital_extend (sig xs) (UnitalRig.Expr.sig xs) val
 
 private theorem val_evalAt_sig {ys : List β} (f : Index xs → Index ys) (a : Expr xs) :
     (evalAt (sig ys) (fun i => var (f i)) a).val = a.val.map f := by
   show ofOption (some _) = _
-  rw [some_evalAt, UnitalRig.Expr.hom_evalAt (Internal.adjoinZeroUnital (sig ys)) (UnitalRig.Expr.sig ys) ofOption]
+  rw [some_evalAt, UnitalRig.Expr.hom_evalAt (Internal.adjoinZeroUnital (sig ys))
+    (UnitalRig.Expr.sig ys) ofOption]
   rfl
 
 /-- Evaluation at the generators changes nothing. -/
@@ -214,14 +233,21 @@ private theorem val_evalAt_sig {ys : List β} (f : Index xs → Index ys) (a : E
   Expr.eq <| (val_evalAt_sig id a).trans (UnitalRig.Expr.map_id a.val)
 
 /-- The universal property: a homomorphism is evaluation at its values on the generators. -/
-public theorem hom_eq_evalAt [UnitalSemiring s] (h : Expr xs → β) [UnitalSemiringHom (sig xs) s h] (a : Expr xs) :
+public theorem hom_eq_evalAt [UnitalSemiring s] (h : Expr xs → β) [UnitalSemiringHom (sig xs) s h]
+    (a : Expr xs) :
     h a = evalAt s (fun i => h (var i)) a := by
   rw [← hom_evalAt (sig xs) s h var a, evalAt_sig_var]
 
 public instance (x : α) : UnitalSemiringHom (sig xs) (sig (x :: xs)) (lift x) where
-  add_hom a b := Expr.eq ((inferInstance : UnitalRigHom (UnitalRig.Expr.sig xs) (UnitalRig.Expr.sig (x :: xs)) (.lift x)).add_hom a.val b.val)
-  mul_hom a b := Expr.eq ((inferInstance : UnitalRigHom (UnitalRig.Expr.sig xs) (UnitalRig.Expr.sig (x :: xs)) (.lift x)).mul_hom a.val b.val)
-  one_hom := Expr.eq (inferInstance : UnitalRigHom (UnitalRig.Expr.sig xs) (UnitalRig.Expr.sig (x :: xs)) (.lift x)).one_hom
+  add_hom a b :=
+    Expr.eq ((inferInstance : UnitalRigHom (UnitalRig.Expr.sig xs) (UnitalRig.Expr.sig (x :: xs))
+      (.lift x)).add_hom a.val b.val)
+  mul_hom a b :=
+    Expr.eq ((inferInstance : UnitalRigHom (UnitalRig.Expr.sig xs) (UnitalRig.Expr.sig (x :: xs))
+      (.lift x)).mul_hom a.val b.val)
+  one_hom :=
+    Expr.eq (inferInstance : UnitalRigHom (UnitalRig.Expr.sig xs) (UnitalRig.Expr.sig (x :: xs))
+      (.lift x)).one_hom
 
 end Universal
 
@@ -229,7 +255,8 @@ section Functor
 variable {α β γ : Type _} {xs : List α} {ys : List β} {zs : List γ}
 
 /-- Send each generator to its image. -/
-@[expose] public def map (f : Index.Map xs ys) : Expr xs → Expr ys := evalAt (sig ys) fun i => var (f i)
+@[expose] public def map (f : Index.Map xs ys) : Expr xs → Expr ys :=
+  evalAt (sig ys) fun i => var (f i)
 
 @[simp] public theorem map_var (f : Index.Map xs ys) (i : Index xs) : map f (var i) = var (f i) :=
   evalAt_var (sig ys) ..
@@ -237,22 +264,26 @@ variable {α β γ : Type _} {xs : List α} {ys : List β} {zs : List γ}
 public instance (f : Index.Map xs ys) : UnitalSemiringHom (sig xs) (sig ys) (map f) :=
   inferInstanceAs (UnitalSemiringHom (sig xs) (sig ys) (evalAt (sig ys) fun i => var (f i)))
 
-public theorem map_add (f : Index.Map xs ys) (a b : Expr xs) : map f (Expr.add a b) = Expr.add (map f a) (map f b) :=
+public theorem map_add (f : Index.Map xs ys) (a b : Expr xs) :
+    map f (Expr.add a b) = Expr.add (map f a) (map f b) :=
   evalAt_add (sig ys) ..
 
-public theorem map_mul (f : Index.Map xs ys) (a b : Expr xs) : map f (Expr.mul a b) = Expr.mul (map f a) (map f b) :=
+public theorem map_mul (f : Index.Map xs ys) (a b : Expr xs) :
+    map f (Expr.mul a b) = Expr.mul (map f a) (map f b) :=
   evalAt_mul (sig ys) ..
 
 /-- The map on free unital semirings is the one on free unital rigs. -/
 public theorem val_map (f : Index.Map xs ys) (a : Expr xs) : (map f a).val = a.val.map f :=
   val_evalAt_sig ..
 
-public theorem evalAt_map (s : UnitalSemiringSig γ) [UnitalSemiring s] (g : Index ys → γ) (f : Index.Map xs ys) (a : Expr xs) :
+public theorem evalAt_map (s : UnitalSemiringSig γ) [UnitalSemiring s] (g : Index ys → γ)
+    (f : Index.Map xs ys) (a : Expr xs) :
     evalAt s g (map f a) = evalAt s (fun i => g (f i)) a := by
   simp only [map, hom_evalAt (sig ys) s (evalAt s g), evalAt_var]
 
 /-- Evaluation is natural: a map that keeps the values does not change the result. -/
-public theorem eval_map (s : UnitalSemiringSig α) [UnitalSemiring s] {xs ys : List α} (f : Index.Over xs ys) (a : Expr xs) :
+public theorem eval_map (s : UnitalSemiringSig α) [UnitalSemiring s] {xs ys : List α}
+    (f : Index.Over xs ys) (a : Expr xs) :
     eval s (map f.val a) = eval s a := by
   simp only [eval_eq_evalAt, evalAt_map, f.property]
 
@@ -261,7 +292,8 @@ public theorem lift_eq_map (x : α) (a : Expr xs) : lift x a = map Index.tail a 
 
 public theorem map_id (a : Expr xs) : map id a = a := evalAt_sig_var a
 
-public theorem map_map (g : Index.Map ys zs) (f : Index.Map xs ys) (a : Expr xs) : map g (map f a) = map (g ∘ f) a :=
+public theorem map_map (g : Index.Map ys zs) (f : Index.Map xs ys) (a : Expr xs) :
+    map g (map f a) = map (g ∘ f) a :=
   evalAt_map (sig zs) ..
 
 /-- The free unital semiring is a functor on lists. -/
@@ -276,10 +308,12 @@ public instance : CategoryHom (Index.Map.sig α) Function.sig Expr fun _ _ => ma
   left_inv a := by rw [map_map, e.invFun_comp_toFun, map_id]
   right_inv a := by rw [map_map, e.toFun_comp_invFun, map_id]
 
-public instance (e : Index xs ≃ Index ys) : UnitalSemiringHom (sig xs) (sig ys) (mapEquiv e).toFun :=
+public instance (e : Index xs ≃ Index ys) :
+    UnitalSemiringHom (sig xs) (sig ys) (mapEquiv e).toFun :=
   inferInstanceAs (UnitalSemiringHom (sig xs) (sig ys) (map e.toFun))
 
-public instance (e : Index xs ≃ Index ys) : UnitalSemiringHom (sig ys) (sig xs) (mapEquiv e).invFun :=
+public instance (e : Index xs ≃ Index ys) :
+    UnitalSemiringHom (sig ys) (sig xs) (mapEquiv e).invFun :=
   inferInstanceAs (UnitalSemiringHom (sig ys) (sig xs) (map e.invFun))
 
 /-- Free unital semirings with the same number of generators are isomorphic. -/
@@ -295,7 +329,8 @@ public class Reflect {α} (s : UnitalSemiringSig α) (x : α) (xs : List α) whe
   expr : Expr xs
   eval_eq : expr.eval s = x
 
-public protected theorem Reflect.eq {α} (s : UnitalSemiringSig α) (x xs) [inst : Reflect s x xs] : inst.expr.eval s = x := inst.eval_eq
+public protected theorem Reflect.eq {α} (s : UnitalSemiringSig α) (x xs) [inst : Reflect s x xs] :
+    inst.expr.eval s = x := inst.eval_eq
 
 namespace Reflect
 variable {α} (s : UnitalSemiringSig α) [UnitalSemiring s]
@@ -303,7 +338,8 @@ variable {α} (s : UnitalSemiringSig α) [UnitalSemiring s]
 /-- `Var s x xs` finds the atom `x` in the list `xs`. -/
 public class Var (x : α) (xs : List α) extends Reflect s x xs
 
-public instance (priority:=low) instVarLift (x y : α) (xs : List α) [Var s y xs] : Var s y (x :: xs) where
+public instance (priority:=low) instVarLift (x y : α) (xs : List α) [Var s y xs] :
+    Var s y (x :: xs) where
   expr := Expr.lift x (expr s y)
   eval_eq := by simp [eval_eq]
 
@@ -315,18 +351,22 @@ public instance instOne {xs : List α} : Reflect s (no_index (s.one)) xs where
   expr := Expr.one
   eval_eq := by simp
 
-public instance instAdd (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y xs] : Reflect s (no_index (s.add x y)) xs where
+public instance instAdd (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y xs] :
+    Reflect s (no_index (s.add x y)) xs where
   expr := Expr.add (expr s x) (expr s y)
   eval_eq := by simp [eval_eq]
 
-public instance instMul (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y xs] : Reflect s (no_index (s.mul x y)) xs where
+public instance instMul (x y : α) {xs : List α} [Reflect s x xs] [Reflect s y xs] :
+    Reflect s (no_index (s.mul x y)) xs where
   expr := Expr.mul (expr s x) (expr s y)
   eval_eq := by simp [eval_eq]
 
 end Reflect
 
-@[reflect lazy, nolint unusedArguments] public theorem reflect {α} (s : UnitalSemiringSig α) [UnitalSemiring s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] : Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
+@[reflect lazy, nolint unusedArguments] public theorem reflect {α} (s : UnitalSemiringSig α)
+    [UnitalSemiring s] (xs : List α) {a b : α} [Reflect s a xs] [Reflect s b xs] :
+    Reflect.expr s a (xs:=xs) = Reflect.expr s b → a = b := by
   intro h
-  rw [←Reflect.eq s a xs, ←Reflect.eq s b xs, h]
+  rw [← Reflect.eq s a xs, ← Reflect.eq s b xs, h]
 
 end Equational.UnitalSemiring
