@@ -71,6 +71,18 @@ instance : UnitalCommSemiring maxPlus where
 example (x y z : Nat) : max x y + max z 0 = max (max (x + z) x) (max (z + y) y) := by
   eq_semiring maxPlus
 
+example {α : Type _} (s : GroupSig α) [Group s] : Groupoid s.toGroupoidSig := inferInstance
+
+-- in a groupoid, for arrows `x` from `a` to `b` and `y` from `c` to `a`
+example {α : Type _} {β : α → α → Type _} (s : GroupoidSig β) [Groupoid s] {a b c : α}
+    (x : β a b) (y : β c a) : s.inv (s.op x y) = s.op (s.inv y) (s.inv x) :=
+  dinv_op s.inv x y
+
+-- in a group
+example {α : Type _} (s : GroupSig α) [Group s] (x y : α) :
+    s.inv (s.op x y) = s.op (s.inv y) (s.inv x) :=
+  inv_op s.inv x y
+
 example {α : Type _} (s : GroupSig α) [Group s] (a b : α) :
     s.inv (s.op a (s.inv b)) = s.op b (s.inv a) :=
   Group.reflect s [a, b] rfl

@@ -25,6 +25,8 @@ example (x y : Int) : (x + y) * (x - y) = x * x - y * y := by
   tactics work for `x + y`, `x * y`, `x ++ y`, `max x y`, your own notation, or none at all.
 - **Any structure on any type.** Structures are ordinary arguments, not instances, so one type can
   have many of them.
+- **Groups are groupoids.** The laws of groups are first proved for groupoids, and a group is a
+  groupoid with one object.
 - **Helpful errors.** If an equation is not a law, then the message shows which part is to blame.
 - **Extensible.** The `reflect` tactic knows no theories by itself. Yours can be added with the
   attribute `@[reflect]`.
@@ -194,6 +196,28 @@ and `OpComm`, then the `infer` function of the theory builds the instance from t
 To add a new *theory* to `reflect`, define normal forms and mark a theorem with `@[reflect]`. There
 are complete examples in
 [NewTheories.lean](BatteriesEquationalTest/Reflection/NewTheories.lean).
+
+## Groups from groupoids
+
+A group is a groupoid with one object, a monoid is a category with one object, and a semigroup is a
+semicategory with one object. The library takes this literally. From associativity, right identities
+and right inverses, it proves for groupoids that identities and inverses also work on the left, that
+arrows can be cancelled on both sides, and how inverses act on compositions, inverses and
+identities. All of these laws of groups are then special cases, and none is proved twice.
+
+```lean
+example {α : Type _} (s : GroupSig α) [Group s] : Groupoid s.toGroupoidSig := inferInstance
+
+-- in a groupoid, for arrows `x` from `a` to `b` and `y` from `c` to `a`
+example {α : Type _} {β : α → α → Type _} (s : GroupoidSig β) [Groupoid s] {a b c : α}
+    (x : β a b) (y : β c a) : s.inv (s.op x y) = s.op (s.inv y) (s.inv x) :=
+  dinv_op s.inv x y
+
+-- in a group
+example {α : Type _} (s : GroupSig α) [Group s] (x y : α) :
+    s.inv (s.op x y) = s.op (s.inv y) (s.inv x) :=
+  inv_op s.inv x y
+```
 
 ## Free models
 
