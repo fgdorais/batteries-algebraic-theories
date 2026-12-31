@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/batteries-equational",
  "branch": "main",
- "sha": "9568de05a2505e9d4fa3b08ec501d397302ca558",
- "run": "https://github.com/fgdorais/batteries-equational/actions/runs/52902261837",
- "time": "2026-12-31T04:36:13+00:00",
+ "sha": "a50b8916e2735ef470ccbbd25b47ad3de73a2867",
+ "run": "https://github.com/fgdorais/batteries-equational/actions/runs/52905972951",
+ "time": "2026-12-31T05:07:08+00:00",
  "toolchain": "leanprover/lean4:v4.38.0-rc2",
  "packages": [
   {
@@ -69,6 +69,7 @@
   "BatteriesEquationalTest",
   "BatteriesEquationalTest.Implications",
   "BatteriesEquationalTest.Morphisms",
+  "BatteriesEquationalTest.Readme",
   "BatteriesEquationalTest.Reflection.Blame",
   "BatteriesEquationalTest.Reflection.CommGroup",
   "BatteriesEquationalTest.Reflection.CommMonoid",
