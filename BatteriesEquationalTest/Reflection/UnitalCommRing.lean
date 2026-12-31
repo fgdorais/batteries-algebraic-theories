@@ -13,27 +13,28 @@ open Equational
 section UnitalCommRing
 variable {α : Type _} (s : UnitalRingSig α) [UnitalCommRing s] (a b c d : α)
 
-local infixr:65 " ⊹ " => s.add
-local infixr:70 " ⋆ " => s.mul
-local prefix:max "∼" => s.neg
-local notation "𝟘" => s.zero
-local notation "𝟙" => s.one
+local macro_rules
+  | `($x + $y) => `(s.add $x $y)
+  | `($x * $y) => `(s.mul $x $y)
+  | `(-$x) => `(s.neg $x)
+  | `(0) => `(s.zero)
+  | `(1) => `(s.one)
 
-example : (a ⊹ b) ⋆ (a ⊹ ∼b) = a ⋆ a ⊹ ∼(b ⋆ b) :=
+example : (a + b) * (a + -b) = a * a + -(b * b) :=
   UnitalCommRing.reflect s [a,b] rfl
 
-example : (a ⊹ 𝟙) ⋆ (a ⊹ 𝟙) = a ⋆ a ⊹ (𝟙 ⊹ 𝟙) ⋆ a ⊹ 𝟙 := by reflect s
+example : (a + 1) * (a + 1) = a * a + (1 + 1) * a + 1 := by reflect s
 
-example : a ⋆ 𝟘 ⊹ b = b := by reflect s
+example : a * 0 + b = b := by reflect s
 
-example : ∼a = ∼𝟙 ⋆ a := by reflect s
+example : -a = -1 * a := by reflect s
 
 example :
-    (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) =
-      ((d ⊹ b ⊹ c ⊹ a) ⋆ (a ⊹ d ⊹ c ⊹ b)) ⋆ (a ⊹ b ⊹ c ⊹ d) := by
+    (a + b + c + d) * (a + b + c + d) * (a + b + c + d) =
+      ((d + b + c + a) * (a + d + c + b)) * (a + b + c + d) := by
   reflect s
 
-example : (a ⊹ b) ⋆ (c ⊹ d) = (a ⋆ c ⊹ b ⋆ d) ⊹ (b ⋆ c ⊹ a ⋆ d) := by eq_ring +unit +comm s
+example : (a + b) * (c + d) = (a * c + b * d) + (b * c + a * d) := by eq_ring +unit +comm s
 
 /--
 error: `reflect` can't prove
@@ -42,7 +43,7 @@ it is not a law of UnitalCommRing for the atoms
   [a]
 -/
 #guard_msgs in
-example : a ⊹ a = a := by reflect s
+example : a + a = a := by reflect s
 
 end UnitalCommRing
 
@@ -110,13 +111,14 @@ the right are the hardest. -/
 section ManyAtoms
 variable {α : Type _} (s : UnitalRingSig α) [UnitalCommRing s] (f : Nat → α)
 
-local infixr:65 " ⊹ " => s.add
+local macro_rules
+  | `($x + $y) => `(s.add $x $y)
 
 example :
-    f 0 ⊹ f 1 ⊹ f 2 ⊹ f 3 ⊹ f 4 ⊹ f 5 ⊹ f 6 ⊹ f 7 ⊹
-      f 8 ⊹ f 9 ⊹ f 10 ⊹ f 11 ⊹ f 12 ⊹ f 13 ⊹ f 14 ⊹ f 15 =
-    f 2 ⊹ f 10 ⊹ f 0 ⊹ f 14 ⊹ f 6 ⊹ f 5 ⊹ f 3 ⊹ f 8 ⊹
-      f 7 ⊹ f 11 ⊹ f 15 ⊹ f 1 ⊹ f 12 ⊹ f 13 ⊹ f 9 ⊹ f 4 := by
+    f 0 + f 1 + f 2 + f 3 + f 4 + f 5 + f 6 + f 7 +
+      f 8 + f 9 + f 10 + f 11 + f 12 + f 13 + f 14 + f 15 =
+    f 2 + f 10 + f 0 + f 14 + f 6 + f 5 + f 3 + f 8 +
+      f 7 + f 11 + f 15 + f 1 + f 12 + f 13 + f 9 + f 4 := by
   reflect s
 
 end ManyAtoms

@@ -12,12 +12,6 @@ public import BatteriesEquational.Theories.UnitalRig
 namespace Equational
 variable {α} (s : UnitalRingSig α)
 
-local infixr:65 " ⊹ " => s.add
-local prefix:100 "∼" => s.neg
-local notation "𝟘" => s.zero
-local infixr:70 " ⋆ " => s.mul
-local notation "𝟙" => s.one
-
 /-- Unital rings: rings with an identity element for multiplication. -/
 public class UnitalRing : Prop
     extends Ring (no_index s.toRingSig),

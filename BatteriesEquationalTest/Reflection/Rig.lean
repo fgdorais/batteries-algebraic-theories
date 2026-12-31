@@ -14,21 +14,22 @@ open Equational
 section Rig
 variable {α : Type _} (s : RigSig α) [Rig s] (a b c d : α)
 
-local infixr:65 " ⊹ " => s.add
-local infixr:70 " ⋆ " => s.mul
-local notation "𝟘" => s.zero
+local macro_rules
+  | `($x + $y) => `(s.add $x $y)
+  | `($x * $y) => `(s.mul $x $y)
+  | `(0) => `(s.zero)
 
-example : (a ⊹ b) ⋆ (a ⊹ b) = a ⋆ a ⊹ (a ⋆ b ⊹ b ⋆ a) ⊹ b ⋆ b :=
+example : (a + b) * (a + b) = a * a + (a * b + b * a) + b * b :=
   Rig.reflect s [a,b] rfl
 
-example : a ⋆ 𝟘 ⊹ b = b := by reflect s
+example : a * 0 + b = b := by reflect s
 
 example :
-    (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) =
-      ((d ⊹ b ⊹ c ⊹ a) ⋆ (a ⊹ d ⊹ c ⊹ b)) ⋆ (a ⊹ b ⊹ c ⊹ d) := by
+    (a + b + c + d) * (a + b + c + d) * (a + b + c + d) =
+      ((d + b + c + a) * (a + d + c + b)) * (a + b + c + d) := by
   reflect s
 
-example : (a ⊹ b) ⋆ (c ⊹ d) = (a ⋆ c ⊹ b ⋆ d) ⊹ (b ⋆ c ⊹ a ⋆ d) := by eq_rig s
+example : (a + b) * (c + d) = (a * c + b * d) + (b * c + a * d) := by eq_rig s
 
 /--
 error: `reflect` can't prove
@@ -37,7 +38,7 @@ it is not a law of Rig for the atoms
   [a]
 -/
 #guard_msgs in
-example : a ⊹ a = a := by reflect s
+example : a + a = a := by reflect s
 
 /--
 error: `reflect` can't prove
@@ -46,7 +47,7 @@ it is not a law of Rig for the atoms
   [a, b]
 -/
 #guard_msgs in
-example : a ⋆ b = b ⋆ a := by reflect s
+example : a * b = b * a := by reflect s
 
 /-- In a commutative rig, the same equation is a law. -/
 example {β : Type _} (t : RigSig β) [CommRig t] (x y : β) : t.mul x y = t.mul y x := by reflect t

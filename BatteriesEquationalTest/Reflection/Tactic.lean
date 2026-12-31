@@ -96,13 +96,14 @@ end
 section Long
 variable (s : GroupSig α) [CommGroup s]
 
-local infixl:70 " ⋆ " => s.op
+local macro_rules
+  | `($x * $y) => `(s.op $x $y)
 
 example :
-    a ⋆ b ⋆ c ⋆ d ⋆ a ⋆ b ⋆ c ⋆ d ⋆ a ⋆ b ⋆ c ⋆ d ⋆ a ⋆ b ⋆ c ⋆ d ⋆ a ⋆ b ⋆ c ⋆ d ⋆ a ⋆ b ⋆ c ⋆ d ⋆
-      a ⋆ b ⋆ c ⋆ d ⋆ a ⋆ b ⋆ c ⋆ d =
-    (a ⋆ a ⋆ a ⋆ a ⋆ a ⋆ a ⋆ a ⋆ a) ⋆ (b ⋆ b ⋆ b ⋆ b ⋆ b ⋆ b ⋆ b ⋆ b) ⋆
-    ((d ⋆ d ⋆ d ⋆ d ⋆ d ⋆ d ⋆ d ⋆ d) ⋆ (c ⋆ c ⋆ c ⋆ c ⋆ c ⋆ c ⋆ c ⋆ c)) := by
+    a * b * c * d * a * b * c * d * a * b * c * d * a * b * c * d * a * b * c * d * a * b * c * d *
+      a * b * c * d * a * b * c * d =
+    (a * a * a * a * a * a * a * a) * (b * b * b * b * b * b * b * b) *
+    ((d * d * d * d * d * d * d * d) * (c * c * c * c * c * c * c * c)) := by
   reflect s
 
 end Long

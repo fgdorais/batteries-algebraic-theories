@@ -13,13 +13,14 @@ object. -/
 namespace Equational
 variable {α} (s : MonoidSig α)
 
-local infixr:70 " ⋆ " => s.op
-local notation "e" => s.id
+local macro_rules
+  | `($x * $y) => `(s.op $x $y)
+  | `(1) => `(s.id)
 
 /-- Monoids: semigroups with an identity element. -/
 public class Monoid : Prop extends Semigroup (no_index s.toSemigroupSig) where
-  protected op_left_id (x) : e ⋆ x = x
-  protected op_right_id (x) : x ⋆ e = x
+  protected op_left_id (x) : 1 * x = x
+  protected op_right_id (x) : x * 1 = x
 
 /-- Derive `Monoid s` from instances of its axioms. -/
 public protected abbrev Monoid.infer [OpAssoc s.op] [OpLeftId s.op s.id] [OpRightId s.op s.id] :
@@ -43,7 +44,7 @@ end Monoid
 
 /-- Commutative monoids. A right identity is enough, since the left identity law follows. -/
 public class CommMonoid : Prop extends CommSemigroup (no_index s.toSemigroupSig) where
-  protected op_right_id (x) : x ⋆ e = x
+  protected op_right_id (x) : x * 1 = x
 
 /-- Derive `CommMonoid s` from instances of its axioms. -/
 public protected abbrev CommMonoid.infer [OpAssoc s.op] [OpComm s.op] [OpRightId s.op s.id] :
@@ -57,9 +58,9 @@ variable {s} [self : CommMonoid s]
 
 local instance : OpRightId (no_index s.op) (no_index s.id) := ⟨CommMonoid.op_right_id⟩
 
-public protected theorem op_left_id (x) : e ⋆ x = x := calc
-  _ = x ⋆ e := by rw [op_comm (.⋆.)]
-  _ = x := by rw [op_right_id (.⋆.)]
+public protected theorem op_left_id (x) : 1 * x = x := calc
+  _ = x * 1 := by rw [op_comm (.*.)]
+  _ = x := by rw [op_right_id (.*.)]
 local instance : OpLeftId (no_index s.op) (no_index s.id) := ⟨CommMonoid.op_left_id⟩
 
 public instance : Monoid s := Monoid.infer s

@@ -14,24 +14,25 @@ open Equational
 section UnitalSemiring
 variable {α : Type _} (s : UnitalSemiringSig α) [UnitalSemiring s] (a b c d : α)
 
-local infixr:65 " ⊹ " => s.add
-local infixr:70 " ⋆ " => s.mul
-local notation "𝟙" => s.one
+local macro_rules
+  | `($x + $y) => `(s.add $x $y)
+  | `($x * $y) => `(s.mul $x $y)
+  | `(1) => `(s.one)
 
-example : (a ⊹ b) ⋆ (a ⊹ b) = a ⋆ a ⊹ (a ⋆ b ⊹ b ⋆ a) ⊹ b ⋆ b :=
+example : (a + b) * (a + b) = a * a + (a * b + b * a) + b * b :=
   UnitalSemiring.reflect s [a,b] rfl
 
 example :
-    (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) ⋆ (a ⊹ b ⊹ c ⊹ d) =
-      ((d ⊹ b ⊹ c ⊹ a) ⋆ (a ⊹ d ⊹ c ⊹ b)) ⋆ (a ⊹ b ⊹ c ⊹ d) := by
+    (a + b + c + d) * (a + b + c + d) * (a + b + c + d) =
+      ((d + b + c + a) * (a + d + c + b)) * (a + b + c + d) := by
   reflect s
 
-example : (a ⊹ b) ⋆ (c ⊹ d) = (a ⋆ c ⊹ b ⋆ d) ⊹ (b ⋆ c ⊹ a ⋆ d) := by eq_semiring +unit s
+example : (a + b) * (c + d) = (a * c + b * d) + (b * c + a * d) := by eq_semiring +unit s
 
-example : (a ⊹ 𝟙) ⋆ (a ⊹ 𝟙) = a ⋆ a ⊹ (a ⊹ a) ⊹ 𝟙 := by reflect s
+example : (a + 1) * (a + 1) = a * a + (a + a) + 1 := by reflect s
 
 /-- Without atoms, the expressions are the positive natural numbers. -/
-example : (𝟙 ⊹ 𝟙) ⋆ (𝟙 ⊹ 𝟙) = 𝟙 ⊹ 𝟙 ⊹ 𝟙 ⊹ 𝟙 := by reflect s
+example : (1 + 1) * (1 + 1) = 1 + 1 + 1 + 1 := by reflect s
 
 /--
 error: `reflect` can't prove
@@ -40,7 +41,7 @@ it is not a law of UnitalSemiring for the atoms
   [a]
 -/
 #guard_msgs in
-example : a ⊹ a = a := by reflect s
+example : a + a = a := by reflect s
 
 /--
 error: `reflect` can't prove
@@ -49,7 +50,7 @@ it is not a law of UnitalSemiring for the atoms
   [a, b]
 -/
 #guard_msgs in
-example : a ⋆ b = b ⋆ a := by reflect s
+example : a * b = b * a := by reflect s
 
 /-- In a commutative unital semiring, the same equation is a law. -/
 example {β : Type _} (t : UnitalSemiringSig β) [UnitalCommSemiring t] (x y : β) :
