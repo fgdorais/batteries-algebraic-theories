@@ -55,6 +55,9 @@ example (x y z : α) : (x ⋆ y) ⋆ (z ⋆ s.id) = z ⋆ (y ⋆ x) := by
 
 end Notation
 
+example (x y : Int) : (x + y) * (x - y) = x * x - y * y := by
+  generic_point Int.sig
+
 def maxPlus : UnitalSemiringSig Nat where
   add := max
   mul := (· + ·)
