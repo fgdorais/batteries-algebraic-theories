@@ -147,6 +147,23 @@ semirings, rigs and rings, `reflect` can be *lazy*: it keeps a sum in a product 
 must be broken up. By default, it does so if multiplication is commutative. The options `+lazy` and
 `-lazy` turn this on and off, and `set_option trace.reflect true` shows which sums were kept.
 
+### Generic points
+
+The tactic `generic_point s` decides equations without normal forms. It computes both sides at one
+point of a concrete model, chosen so that only laws hold there.
+
+```lean
+example (x y : Int) : (x + y) * (x - y) = x * x - y * y := by
+  generic_point Int.sig
+```
+
+It works for groups, and for commutative rigs and rings with a one. For groups, the point is a
+vector in `ℤ × ℤ`, and the atoms act on it as matrices. For rigs and rings, its coordinates are
+numbers that are large enough to read off all coefficients. If there are so many atoms that the
+numbers would get too long, then some atoms stay symbols. For rings, this is often much faster than
+`reflect` when everything must be multiplied out, but slower for large products of sums that need not
+be.
+
 ### Compared with `grind`
 
 Lean's `grind` does much more than equations, and it uses hypotheses. The tactics here do one thing,
@@ -253,6 +270,7 @@ Declarations are in the `Equational` namespace, apart from a few signatures such
 | [`Categories`](BatteriesEquational/Categories.lean) | The categories of types and of lists. A map between lists is a function between their positions. |
 | [`ListFunctor`](BatteriesEquational/ListFunctor.lean) | What the free models share as functors on lists. |
 | [`Reflection`](BatteriesEquational/Reflection.lean) | The free models and the tactics. |
+| [`GenericPoint`](BatteriesEquational/GenericPoint.lean) | The generic points and the tactic `generic_point`. |
 
 ## Contributing
 

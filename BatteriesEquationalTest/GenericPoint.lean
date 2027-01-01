@@ -89,6 +89,25 @@ example : 1 + 1 = 0 := by generic_point s
 #guard_msgs (substring := true) in
 example : a + 1 = b := by generic_point s
 
+/-! With many atoms, some of them stay symbols. -/
+
+/--
+trace: [generic_point] numbers: [n, m, l, k, j, i, h, g, f, e, d, c, b, a]
+    symbols: [o, p, q, r, t, u, v, w, x, y]
+-/
+#guard_msgs (whitespace := lax) in
+set_option trace.generic_point true in
+example (j k l m n o p q r t u v w x y : α) :
+    (a + b + c + d + e + f + g + h + i + j + k + l + m + n + o + p + q + r + t + u + v + w +
+        x + y) *
+      (a + b + c + d + e + f + g + h + i + j + k + l + m + n + o + p + q + r + t + u + v + w +
+        x + y) =
+    (y + x + w + v + u + t + r + q + p + o + n + m + l + k + j + i + h + g + f + e + d + c +
+        b + a) *
+      (y + x + w + v + u + t + r + q + p + o + n + m + l + k + j + i + h + g + f + e + d + c +
+        b + a) := by
+  generic_point s
+
 end UnitalCommRing
 
 section UnitalCommRig
@@ -107,6 +126,33 @@ example : (x + 1) * (y + 1) + 0 * x = x * y + x + y + 1 := by generic_point s
 example : (x + 1) * (y + 1) = x * y + x + y := by generic_point s
 
 end UnitalCommRig
+
+section Check
+
+/-! Any number of variables can be numbers. Without numbers, normal forms are compared. -/
+
+open UnitalCommRing in
+example (n : Nat) : Term.check n (.mul (.var 0) (.add (.var 1) .one))
+    (.add (.mul (.var 0) (.var 1)) (.var 0)) :=
+  (check_iff n ..).mpr <| (check_iff 0 ..).mp (by decide +kernel)
+
+open UnitalCommRing in
+example : Term.check 1 (.mul (.var 0) (.add (.var 1) .one))
+    (.add (.mul (.var 0) (.var 1)) (.var 0)) := by decide +kernel
+
+/-! At the small point `2, 3`, the two sides are equal, but not at any generic point. -/
+
+open UnitalCommRing in
+example : Term.check 0 (.add (.var 0) .one) (.var 1) = false ∧
+    Term.check 1 (.add (.var 0) .one) (.var 1) = false ∧
+    Term.check 2 (.add (.var 0) .one) (.var 1) = false := by decide +kernel
+
+open UnitalCommRig in
+example : Term.check 0 (.add (.var 0) .one) (.var 1) = false ∧
+    Term.check 1 (.add (.var 0) .one) (.var 1) = false ∧
+    Term.check 2 (.add (.var 0) .one) (.var 1) = false := by decide +kernel
+
+end Check
 
 section Concrete
 

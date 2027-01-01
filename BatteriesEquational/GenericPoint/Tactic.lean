@@ -12,11 +12,14 @@ public meta import Lean.Elab.Tactic.ElabTerm
 
 /-! The `generic_point` tactic. It knows no theories: they are registered with `@[generic_point]`,
 and their operations are read from the function that evaluates terms. The tactic only writes the two
-sides of the equation as terms. The kernel computes their values at the generic point. -/
+sides of the equation as terms, and for rigs and rings it chooses which variables become numbers.
+The kernel computes the values at the generic point. -/
 
 open Lean Meta Elab Tactic
 
 namespace Equational.GenericPoint
+
+meta initialize registerTraceClass `generic_point
 
 /-- An operation of a theory. -/
 meta structure Operation where
@@ -78,6 +81,85 @@ meta partial def read (ops : Array Operation) (var e : Expr) :
   set (atoms.push e)
   return .app var (mkRawNatLit atoms.size)
 
+/-! For rigs and rings, the values of the two sides grow fast with the number of variables. So the
+tactic only makes variables numbers as long as the values stay short enough. -/
+
+/-- A term without its signs. -/
+meta inductive Shape where
+/-- A variable. -/
+| var (i : Nat)
+/-- Zero. -/
+| zero
+/-- One. -/
+| one
+/-- A sum. -/
+| add (a b : Shape)
+/-- A product. -/
+| mul (a b : Shape)
+
+namespace Shape
+
+/-- Read the shape of a term from the names of its constructors. -/
+meta partial def ofTerm (e : Expr) : MetaM Shape := do
+  let args := e.getAppArgs
+  match e.getAppFn.constName?.map (·.getString!), args with
+  | some "zero", #[] => return zero
+  | some "one", #[] => return one
+  | some "neg", #[a] => ofTerm a
+  | some "add", #[a, b] => return add (← ofTerm a) (← ofTerm b)
+  | some "mul", #[a, b] => return mul (← ofTerm a) (← ofTerm b)
+  | _, #[.lit (.natVal i)] => return var i
+  | _, _ => throwError "`generic_point` can't choose a point, because it does not know \
+      the operation of{indentExpr e}"
+
+/-- The degrees in all variables, for `n` variables. -/
+meta def degrees (n : Nat) : Shape → Array Nat
+| var i => (Array.replicate n 0).set! i 1
+| add a b => (a.degrees n).zipWith max (b.degrees n)
+| mul a b => (a.degrees n).zipWith (· + ·) (b.degrees n)
+| _ => Array.replicate n 0
+
+/-- An estimate of the binary logarithm of a sum, given those of the two terms. -/
+meta def logAdd (x y : Float) : Float :=
+  let (x, y) := if x < y then (y, x) else (x, y)
+  if x - y > 60 then x else x + Float.log2 (1 + Float.exp2 (y - x))
+
+/-- An estimate of the binary logarithm of the value, given those of the variables. Zero counts as a
+very small number. -/
+meta def log (g : Array Float) : Shape → Float
+| var i => g[i]!
+| zero => -1e18
+| one => 0
+| add a b => logAdd (a.log g) (b.log g)
+| mul a b => max (-1e18) (a.log g + b.log g)
+
+/-- The largest number of bits that the values at the point may have. In our tests, anything from
+100,000 to 1,000,000 was about as good. -/
+meta def maxBits : Float := 300000
+
+/-- The order of the `n` variables, and how many of them become numbers. Variables of high degree
+are the first choice, because numbers are best for them. They get the largest numbers, which was a
+little faster in our tests. -/
+meta def choose (n : Nat) (a : Shape) : Array Nat × Nat := Id.run do
+  let degs := a.degrees n
+  let order := (Array.range n).qsort fun i j =>
+    degs[i]! > degs[j]! || (degs[i]! == degs[j]! && i < j)
+  let mut g := Array.replicate n 0
+  let mut k := 0
+  for i in order do
+    g := g.set! i (logAdd 0 (a.log g))
+    if a.log g > maxBits then break
+    k := k + 1
+  return ((order.take k).reverse ++ order.drop k, k)
+
+end Shape
+
+/-- Renumber the variables of a term. -/
+meta def renumber (var : Expr) (number : Nat → Nat) (t : Expr) : Expr :=
+  t.replace fun
+    | .app f (.lit (.natVal i)) => if f == var then some (.app f (mkRawNatLit (number i))) else none
+    | _ => none
+
 /-- Prove `a = b` with the generic point of a theory, or return `none` if the two sides have
 different values there. -/
 meta def proveIn? (thy : Theory) (u : Level) (α s inst a b : Expr) : MetaM (Option Expr) := do
@@ -86,11 +168,18 @@ meta def proveIn? (thy : Theory) (u : Level) (α s inst a b : Expr) : MetaM (Opt
     StateRefT (Array Expr) MetaM (Expr × Expr)).run #[]
   -- without atoms, the values of the variables do not matter
   let atoms := if atoms.isEmpty then #[a] else atoms
+  -- choose which atoms become numbers, and put them first
+  let (ta, tb, atoms, n) ← if !thy.mixed then pure (ta, tb, atoms, #[]) else do
+    let (order, k) := (Shape.add (← Shape.ofTerm ta) (← Shape.ofTerm tb)).choose atoms.size
+    let number i := (order.idxOf? i).getD i
+    trace[generic_point] "numbers: {(order.take k).map (atoms[·]!)}\n\
+      symbols: {(order.drop k).map (atoms[·]!)}"
+    pure (renumber var number ta, renumber var number tb, order.map (atoms[·]!), #[mkRawNatLit k])
   let f ← if h : 0 < atoms.size then
       let xs ← (RArray.ofArray atoms h).toExpr α id
       pure (mkApp2 (mkConst ``RArray.get [u]) α xs)
     else unreachable!
-  let pf := mkAppN (mkConst thy.thm [u]) #[α, s, inst, f, ta, tb]
+  let pf := mkAppN (mkConst thy.thm [u]) (#[α, s, inst, f] ++ n ++ #[ta, tb])
   let .forallE _ check _ _ ← instantiateForall (← inferType pf) #[] | unreachable!
   -- the kernel computes the values once, when it checks this lemma
   let lem? ← try
@@ -145,6 +234,10 @@ there is a law. It works for every theory with a theorem marked `@[generic_point
 
 The atoms are the subterms that are not built with the operations of `s`. If `check` decides the
 laws of the theory, then the tactic is complete: it only fails if the equation is not a law.
+
+For rigs and rings, the coordinates of the point are numbers, which can get very long. So the tactic
+only makes atoms numbers while the values stay short enough, and keeps the others as symbols. Then
+it compares two polynomials in these symbols. The option `trace.generic_point` shows the choice.
 
 `generic_point s using T` uses the theory `T`.
 

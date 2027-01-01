@@ -5,8 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public meta import BatteriesEquational.GenericPoint.Attr
-public import BatteriesEquational.GenericPoint.Point
+public import BatteriesEquational.GenericPoint.Mixed
 public import BatteriesEquational.Instances
+import all BatteriesEquational.Reflection.Polynomial
 
 /-! Generic points for unital commutative rigs. An equation between two terms is a law if it holds
 at one point of `ℕ`, as long as the value of each variable is larger than the values of both sides
@@ -15,7 +16,10 @@ with that variable and the later ones set to `1`.
 To see why, write both sides as polynomials in the last variable, with coefficients in the others.
 The values of the coefficients are then smaller than the value of the last variable, so they are
 digits in that base, and digits are unique. So the coefficients have the same values, and by
-induction, they are equal by law. -/
+induction, they are equal by law.
+
+Some variables can also stay symbols. Then the two sides are polynomials in the symbols, and if they
+are equal, they remain equal when the symbols get the values that would have been chosen next. -/
 
 namespace Equational.UnitalCommRig
 
@@ -337,41 +341,67 @@ public theorem eq_of_generic {n : Nat} {g : Nat → Nat} {a b : Term} (ha : a.Be
 @[expose] public noncomputable def agree (a b : Term) (g : Nat → Nat) : Bool :=
   Nat.beq (a.value g) (b.value g)
 
-/-- Whether `a` and `b` have the same value at a point that is generic for both. The values there
-can be very large, so `check` tries the point `small` first. Most equations that are not laws
-already fail there. -/
-@[expose] public noncomputable def check (a b : Term) : Bool :=
+/-- Whether `a` and `b` have the same value at a point that is generic for both, where the first `n`
+coordinates are numbers and the others are symbols. The values there can be very large, so `check`
+tries the point `small` first. Most equations that are not laws already fail there. -/
+@[expose] public noncomputable def check (n : Nat) (a b : Term) : Bool :=
   (agree a b small).rec false <|
-    withPoint (Nat.max a.bound b.bound) (fun g => Nat.add (a.value g) (b.value g)) (agree a b)
+    withPoint n (fun g => Nat.add (a.value g) (b.value g)) fun g =>
+      let p := Internal.mixed Nat.sig id n (Nat.sub (Nat.max a.bound b.bound) n) g
+      decide (a.eval (Internal.MPoly.sig ..) p = b.eval (Internal.MPoly.sig ..) p)
 
-theorem of_check {a b : Term} (h : check a b = true) :
-    withPoint (Nat.max a.bound b.bound) (fun g => Nat.add (a.value g) (b.value g)) (agree a b) =
-      true := by
+/-- Homomorphisms preserve the values of terms. -/
+public theorem hom_eval {α β : Type _} (s : UnitalRigSig α) (t : UnitalRigSig β) (h : α → β)
+    [hh : UnitalRigHom s t h] (f : Nat → α) (a : Term) :
+    h (a.eval s f) = a.eval t fun i => h (f i) := by
+  induction a with
+  | var => rfl
+  | zero => exact hh.zero_hom
+  | one => exact hh.one_hom
+  | add a b iha ihb => exact (hh.add_hom ..).trans (by rw [iha, ihb]; rfl)
+  | mul a b iha ihb => exact (hh.mul_hom ..).trans (by rw [iha, ihb]; rfl)
+
+/-- If the check succeeds, then the two sides have the same value at a point of `ℕ` that is generic
+for both: the symbols become the numbers that would have been chosen next. -/
+theorem of_check {n : Nat} {a b : Term} (h : check n a b = true) :
+    ∃ m, a.bound ≤ m ∧ b.bound ≤ m ∧
+      a.eval Nat.sig (point (fun g => Nat.add (a.value g) (b.value g)) m) =
+        b.eval Nat.sig (point (fun g => Nat.add (a.value g) (b.value g)) m) := by
   rw [check] at h
   cases hq : agree a b small <;> rw [hq] at h
   · contradiction
-  · exact h
+  · replace h := of_decide_eq_true ((withPoint_eq ..).symm.trans h)
+    have hm : max a.bound b.bound ≤ n + Nat.sub (Nat.max a.bound b.bound) n := by
+      show _ ≤ n + (max _ _ - n)
+      lia
+    refine ⟨n + Nat.sub (Nat.max a.bound b.bound) n, Nat.le_trans (Nat.le_max_left ..) hm,
+      Nat.le_trans (Nat.le_max_right ..) hm, ?_⟩
+    have ⟨e, he, hv⟩ := Internal.exists_hom_mixed Nat.sig (c := id) rfl
+      (fun g => Nat.add (a.value g) (b.value g)) n (Nat.sub (Nat.max a.bound b.bound) n)
+    have h := congrArg e h
+    rwa [hom_eval _ Nat.sig e, hom_eval _ Nat.sig e, funext hv] at h
 
 end Term
 
 /-- If both sides of an equation have the same value at a generic point, then it holds in every
-unital commutative rig. -/
+unital commutative rig. Any number `n` of coordinates can be numbers. -/
 @[generic_point] public theorem generic_point {α : Type _} (s : UnitalRigSig α) [UnitalCommRig s]
-    (f : Nat → α) {a b : Term} (h : Term.check a b = true) : a.eval s f = b.eval s f := by
-  have h : Term.agree a b _ = true := (withPoint_eq ..).symm.trans (Term.of_check h)
-  rw [Term.agree, Nat.beq_eq, Term.value_eq, Term.value_eq] at h
-  refine Term.eq_of_generic (Term.below_bound.mono (Nat.le_max_left ..))
-    (Term.below_bound.mono (Nat.le_max_right ..)) ?_ ?_ h s f <;>
+    (f : Nat → α) {n : Nat} {a b : Term} (h : Term.check n a b = true) :
+    a.eval s f = b.eval s f := by
+  have ⟨m, ha, hb, h⟩ := Term.of_check h
+  refine Term.eq_of_generic (Term.below_bound.mono ha) (Term.below_bound.mono hb) ?_ ?_ h s f <;>
   · intro k hk
     rw [first_point (Nat.le_of_lt hk), point_self hk, Term.value_eq, Term.value_eq, Nat.add_eq]
     lia
 
-/-- The generic point decides which equations are laws of unital commutative rigs. -/
-public theorem check_iff (a b : Term) : Term.check a b = true ↔
+/-- The check decides which equations are laws of unital commutative rigs, for any number of
+coordinates that are numbers. Without numbers, it compares normal forms. -/
+public theorem check_iff (n : Nat) (a b : Term) : Term.check n a b = true ↔
     ∀ {α : Type} (s : UnitalRigSig α) [UnitalCommRig s] (f : Nat → α), a.eval s f = b.eval s f :=
   ⟨fun h _ s _ f => generic_point s f h, fun h => by
-    have agree (g) : Term.agree a b g = true := by
+    have agree : Term.agree a b small = true := by
       rw [Term.agree, Nat.beq_eq, Term.value_eq, Term.value_eq, h Nat.sig]
-    rw [Term.check, agree, withPoint_eq, agree]⟩
+    rw [Term.check, agree, withPoint_eq]
+    exact decide_eq_true (h ..)⟩
 
 end Equational.UnitalCommRig
