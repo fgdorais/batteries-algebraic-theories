@@ -160,9 +160,11 @@ example (x y : Int) : (x + y) * (x - y) = x * x - y * y := by
 It works for groups, and for commutative rigs and rings with a one. For groups, the point is a
 vector in `ℤ × ℤ`, and the atoms act on it as matrices. For rigs and rings, its coordinates are
 numbers that are large enough to read off all coefficients. If there are so many atoms that the
-numbers would get too long, then some atoms stay symbols. For rings, this is often much faster than
-`reflect` when everything must be multiplied out, but slower for large products of sums that need not
-be.
+numbers would get too long, then some atoms stay symbols.
+
+For commutative rigs and rings with a one, `reflect` and the `eq_` tactics also compare the two
+sides at a generic point, after they have chosen which sums to keep as atoms. So they are fast
+whether products must be multiplied out or not. Use `generic_point` if you want the point alone.
 
 ### Compared with `grind`
 

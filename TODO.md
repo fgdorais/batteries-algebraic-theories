@@ -18,14 +18,15 @@ These are suggestions, not decisions.
 
 - Handle numerals such as `2` and powers such as `x ^ 2`, which are atoms now.
 - Speed up long sums, where `grind` is still well ahead.
-- Speed up commutative equations with many variables. These laws take over 20 seconds now, but
-  `grind` proves each in under a second: `det (A * B) = det A * det B` for 3 by 3 matrices, the same
-  without negation in commutative semirings, and Degen's identity for eight squares.
+- Use generic points for commutative semirings, rigs and rings without a one, and for semirings with
+  a one. `det (A * B) = det A * det B` for 3 by 3 matrices still takes over 20 seconds there, with or
+  without negation, and `grind` proves it in under a second.
 
 ### Theorems
 
 - Prove that free rings have no zero divisors, so that nonzero factors can be cancelled.
-- Prove that lazy reflection is complete: if it fails, then the equation is not a law.
+- Prove that lazy reflection is complete for a noncommutative multiplication: if it fails, then the
+  equation is not a law.
 
 ### Code and documentation
 

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public meta import BatteriesEquational.GenericPoint.Tactic
 public meta import BatteriesEquational.Reflection.Attr
 public meta import BatteriesEquational.Reflection.Lazy
 public meta import BatteriesEquational.Operations
@@ -15,7 +16,9 @@ public meta import Lean.Parser.Extra
 operations are read from the instances of their `Reflect` class. The tactic uses the same instances
 that instance search would, but it finds the atoms and builds the proof directly, and it leaves the
 comparison of the two normal forms to the kernel. For theories marked with `@[reflect lazy]`, it can
-keep sums in products as atoms until they must be broken up. -/
+keep sums in products as atoms until they must be broken up. For theories that also have a generic
+point with symbols, it compares the two sides there instead of their normal forms, because numbers
+are faster when many products must be multiplied out. -/
 
 open Lean Meta Elab Tactic
 
@@ -140,6 +143,24 @@ meta def reflectAtoms (thy : Theory) (u : Level) (α s : Expr) (atoms tails : Ar
       v ← app (mkConst lift [u]) #[atoms[j]!, x, tails[j+1]!, v]
     return mkApp5 toReflect α s x xs v
 
+/-- A theory with a generic point whose coordinates can be numbers or symbols. -/
+meta structure Point where
+  /-- The theory. -/
+  thy : GenericPoint.Theory
+  /-- The constructor for variables. -/
+  var : Expr
+  /-- The constructor for the operation of each rule. -/
+  ctors : Array Expr
+
+/-- Find a generic point for the theory `cls`. -/
+meta def Point.find? (cls : Name) (α s : Expr) (rules : Array Rule) : MetaM (Option Point) := do
+  let thys := GenericPoint.theoryExt.getState (← getEnv)
+  let some thy := thys.find? fun thy => thy.cls == cls && thy.mixed | return none
+  let (ops, var) ← GenericPoint.operations thy α s
+  let some ctors := rules.mapM fun r => (ops.find? (·.forms.head? == r.forms.head?)).map (·.ctor)
+    | return none
+  return some { thy, var, ctors }
+
 /-- What the proofs for one equation have in common. -/
 meta structure Context where
   thy : Theory
@@ -151,6 +172,8 @@ meta structure Context where
   rules : Array Rule
   atoms : Array Expr
   coarse : Array Lazy.Coarse := #[]
+  /-- How to compare the two sides at a generic point, if the theory has one with symbols. -/
+  point? : Option Point := none
 
 /-- The atoms of a term, in the order in which they appear: `2*i` for the atom `i`, and `2*j+1` for
 the coarse atom `j` unless it is broken up. -/
@@ -221,10 +244,68 @@ meta partial def comparison (c : Context) (opened : Std.HashSet Nat) (a b : Expr
     | throwError "`reflect` can't use {.ofConstName c.thy.thm}"
   return (pf, eq, ← synthInstance (mkApp (mkConst ``Decidable) eq))
 
+/-- Replace the coarse atoms that are not broken up by the first sum with the same normal form.
+Returns the new term and a proof that the old one is equal to it, or `none` if nothing changes. -/
+meta partial def replaceCoarse (c : Context) (opened : Std.HashSet Nat) :
+    Tree → StateRefT (Std.HashMap Expr Expr) MetaM (Option (Expr × Expr))
+| .atom _ => return none
+| .factor e j t => do
+  if opened.contains j then return ← replaceCoarse c opened t
+  let { rep, tree, .. } := c.coarse[j]!
+  if e == rep then return none
+  let h ← match (← get)[e]? with
+    | some h => pure h
+    | none =>
+      let some h ← compare c {} e rep t tree
+        | throwError "`reflect` could not compare the normal forms of the two sides \
+          of{indentExpr (← mkEq e rep)}"
+      modify (·.insert e h)
+      pure h
+  return some (rep, h)
+| .node r es ts => do
+  let rs ← ts.mapM (replaceCoarse c opened)
+  if rs.all (·.isNone) then return none
+  let some form := c.rules[r]!.forms.head? | return none
+  let mut h ← mkEqRefl form.eta
+  for e in es, r in rs do
+    h ← mkCongr h (← match r with
+      | some (_, h') => pure h'
+      | none => mkEqRefl e)
+  let es' := (es.zip rs).map fun (e, r) => (r.map (·.1)).getD e
+  return some (form.beta es', h)
+
+/-- Prove `a = b` at a generic point, where only the coarse atoms in `opened` are broken up. Returns
+`none` if the values there are different. -/
+meta partial def comparePoint (c : Context) (point : Point) (opened : Std.HashSet Nat) (a b : Expr)
+    (ta tb : Tree) : StateRefT (Std.HashMap Expr Expr) MetaM (Option Expr) := do
+  let ids := leaves opened tb (leaves opened ta #[])
+  let atoms := ids.map fun i => if i % 2 == 0 then c.atoms[i/2]! else c.coarse[i/2]!.rep
+  let vars : Std.HashMap Nat Expr :=
+    ids.zipIdx.foldl (init := {}) fun m (i, k) => m.insert i (.app point.var (mkRawNatLit k))
+  let rec term : Tree → Expr
+    | .atom i => vars[2*i]!
+    | .factor _ j t => if opened.contains j then term t else vars[2*j+1]!
+    | .node r _ ts => mkAppN point.ctors[r]! (ts.map term)
+  -- without atoms, the values of the variables do not matter
+  let some h ← GenericPoint.proveTerms? point.thy c.u c.α c.s c.inst point.var (term ta) (term tb)
+      (if atoms.isEmpty then #[a] else atoms)
+    | return none
+  let ra ← replaceCoarse c opened ta
+  let rb ← replaceCoarse c opened tb
+  let a' := (ra.map (·.1)).getD a
+  let b' := (rb.map (·.1)).getD b
+  let mut h ← mkExpectedTypeHint h (← mkEq a' b')
+  if let some (_, ha) := ra then h ← mkEqTrans (← mkExpectedTypeHint ha (← mkEq a a')) h
+  if let some (_, hb) := rb then
+    h ← mkEqTrans h (← mkEqSymm (← mkExpectedTypeHint hb (← mkEq b b')))
+  return some h
+
 /-- Prove `a = b` by comparing normal forms, where only the coarse atoms in `opened` are broken up.
+If the theory has a generic point with symbols, then the two sides are compared there instead.
 Returns `none` if they are different. -/
 meta partial def compare (c : Context) (opened : Std.HashSet Nat) (a b : Expr) (ta tb : Tree) :
     StateRefT (Std.HashMap Expr Expr) MetaM (Option Expr) := do
+  if let some point := c.point? then return ← comparePoint c point opened a b ta tb
   let (pf, eq, dec) ← comparison c opened a b ta tb
   -- the kernel compares the normal forms once, when it checks this lemma
   let lem? ← try
@@ -277,6 +358,8 @@ meta def isLaw (c : Context) (a b : Term) : StateRefT Nat MetaM Bool := do
   if same a.2 b.2 then return true
   if (← get) == 0 then return false
   modify (· - 1)
+  if c.thy.comm then
+    return (← Lazy.searchValues (← lazyOps c.thy c.rules) a.2 b.2).isSome
   if c.thy.lazy then
     let (_, _, _, outcome) ← Lazy.search c.thy.comm (← lazyOps c.thy c.rules) a.2 b.2
     return outcome matches .law _
@@ -459,20 +542,29 @@ meta def proveIn (thy : Theory) (u : Level) (α s inst a b : Expr) (lazy? : Opti
   let readBoth : StateRefT (Array Expr) MetaM (Tree × Tree) :=
     return (← read rules a, ← read rules b)
   let ((ta, tb), atoms) ← readBoth.run #[]
-  let c : Context := { thy, u, α, s, inst, rules, atoms }
+  let point? ← Point.find? thy.cls α s rules
+  let c : Context := { thy, u, α, s, inst, rules, atoms, point? }
+  -- break up everything
+  let proveAll (c : Context) : MetaM (Except MessageData Expr) := do
+    let some h ← (compare c {} a b ta tb).run' {} | return .error (← notLaw c a b ta tb)
+    return .ok h
   if thy.lazy && lazy? != some false then
     let ops ← lazyOps thy rules
     -- without commutativity, the kernel is usually faster at multiplying out than the search
     if lazy? == some true ||
       (thy.comm && (Lazy.hasSumFactor ops ta || Lazy.hasSumFactor ops tb)) then
+      if thy.comm then
+        let some (coarse, ta', tb', opened) ← Lazy.searchValues ops ta tb
+          | return .error (← notLaw c a b ta tb)
+        if let some h ← (compare { c with coarse } opened a b ta' tb').run' {} then return .ok h
+        return ← proveAll c
       let (coarse, ta', tb', outcome) ← Lazy.search thy.comm ops ta tb
       match outcome with
       | .law opened =>
         if let some h ← (compare { c with coarse } opened a b ta' tb').run' {} then return .ok h
       | .notLaw _ => return .error (← notLaw c a b ta tb)
       | .tooLong => trace[reflect] "the polynomials are too long, everything is broken up"
-  let some h ← (compare c {} a b ta tb).run' {} | return .error (← notLaw c a b ta tb)
-  return .ok h
+  proveAll c
 
 /-- Remove the theories that follow from another one in the list. -/
 meta def strongest (sigTy : Expr) (thys : Array (Theory × Expr)) :
@@ -560,6 +652,9 @@ By default, `reflect` does this if multiplication is commutative and there are s
 * `reflect -lazy s` always breaks up everything.
 
 The option `trace.reflect` shows which sums are kept.
+
+For commutative rigs and rings with a one, `reflect` compares the values at a generic point instead
+of the normal forms, as `generic_point` does.
 
 The tactic is available after `open Equational`. -/
 scoped syntax (name := reflectTac) "reflect" reflectOption* ppSpace term (" using " ident)? : tactic

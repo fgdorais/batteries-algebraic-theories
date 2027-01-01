@@ -22,7 +22,7 @@ namespace Equational.GenericPoint
 meta initialize registerTraceClass `generic_point
 
 /-- An operation of a theory. -/
-meta structure Operation where
+public meta structure Operation where
   /-- The constructor of terms. -/
   ctor : Expr
   /-- The number of arguments. -/
@@ -31,7 +31,7 @@ meta structure Operation where
   forms : List Expr
 
 /-- The operations of a theory for the signature `s`, and the constructor for variables. -/
-meta def operations (thy : Theory) (α s : Expr) : MetaM (Array Operation × Expr) := do
+public meta def operations (thy : Theory) (α s : Expr) : MetaM (Array Operation × Expr) := do
   let term := mkConst thy.term
   let some (.inductInfo info) := (← getEnv).find? thy.term
     | throwError "`generic_point` expects{indentExpr term}\nto be an inductive type"
@@ -160,14 +160,10 @@ meta def renumber (var : Expr) (number : Nat → Nat) (t : Expr) : Expr :=
     | .app f (.lit (.natVal i)) => if f == var then some (.app f (mkRawNatLit (number i))) else none
     | _ => none
 
-/-- Prove `a = b` with the generic point of a theory, or return `none` if the two sides have
-different values there. -/
-meta def proveIn? (thy : Theory) (u : Level) (α s inst a b : Expr) : MetaM (Option Expr) := do
-  let (ops, var) ← operations thy α s
-  let ((ta, tb), atoms) ← (return (← read ops var a, ← read ops var b) :
-    StateRefT (Array Expr) MetaM (Expr × Expr)).run #[]
-  -- without atoms, the values of the variables do not matter
-  let atoms := if atoms.isEmpty then #[a] else atoms
+/-- Prove that the terms `ta` and `tb` have the same value at `atoms` with the generic point of a
+theory, or return `none` if they have different values there. There must be at least one atom. -/
+public meta def proveTerms? (thy : Theory) (u : Level) (α s inst var ta tb : Expr)
+    (atoms : Array Expr) : MetaM (Option Expr) := do
   -- choose which atoms become numbers, and put them first
   let (ta, tb, atoms, n) ← if !thy.mixed then pure (ta, tb, atoms, #[]) else do
     let (order, k) := (Shape.add (← Shape.ofTerm ta) (← Shape.ofTerm tb)).choose atoms.size
@@ -191,8 +187,17 @@ meta def proveIn? (thy : Theory) (u : Level) (α s inst a b : Expr) : MetaM (Opt
   let value ← ofExceptKernelException <| Kernel.whnf (← getEnv) (← getLCtx) check.appFn!.appArg!
   unless value.isConstOf ``Bool.false do
     throwError "`generic_point` could not compute the values of the two sides \
-      of{indentExpr (← mkEq a b)}"
+      of an equation"
   return none
+
+/-- Prove `a = b` with the generic point of a theory, or return `none` if the two sides have
+different values there. -/
+meta def proveIn? (thy : Theory) (u : Level) (α s inst a b : Expr) : MetaM (Option Expr) := do
+  let (ops, var) ← operations thy α s
+  let ((ta, tb), atoms) ← (return (← read ops var a, ← read ops var b) :
+    StateRefT (Array Expr) MetaM (Expr × Expr)).run #[]
+  -- without atoms, the values of the variables do not matter
+  proveTerms? thy u α s inst var ta tb (if atoms.isEmpty then #[a] else atoms)
 
 /-- Prove `a = b` with the generic point of the given theory, or else of any theory that `s` is
 known to satisfy. -/
