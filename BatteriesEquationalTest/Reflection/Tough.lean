@@ -602,6 +602,9 @@ end CommRing
 section UnitalCommRing
 variable {α : Type _} (s : UnitalRingSig α) [UnitalCommRing s] (a b c d x : α)
 
+local notation "det(" a ", " b ", " c "; " d ", " e ", " f "; " g ", " h ", " i ")" =>
+  a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g)
+
 local macro_rules
   | `($x + $y) => `(s.add $x $y)
   | `($x * $y) => `(s.mul $x $y)
@@ -619,6 +622,26 @@ example :
     a ^ 2 * b ^ 3 * d - a ^ 2 * b ^ 3 * c - a ^ 3 * c * d ^ 2 + a ^ 3 * c ^ 2 * d +
     a ^ 3 * b * d ^ 2 - a ^ 3 * b * c ^ 2 - a ^ 3 * b ^ 2 * d + a ^ 3 * b ^ 2 * c =
       (b - a) * (c - a) * (d - a) * (c - b) * (d - b) * (d - c) := by
+  reflect s
+
+/-- The determinant of a product of 3 by 3 matrices. -/
+example (e f g h i a' b' c' d' e' f' g' h' i' : α) :
+    det(a * a' + b * d' + c * g', a * b' + b * e' + c * h', a * c' + b * f' + c * i';
+      d * a' + e * d' + f * g', d * b' + e * e' + f * h', d * c' + e * f' + f * i';
+      g * a' + h * d' + i * g', g * b' + h * e' + i * h', g * c' + h * f' + i * i') =
+    det(a, b, c; d, e, f; g, h, i) * det(a', b', c'; d', e', f'; g', h', i') := by
+  reflect s
+
+/-- Degen's identity for eight squares. -/
+example (e f g h p q r t u v w : α) :
+    (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2 + f ^ 2 + g ^ 2 + h ^ 2) * (p ^ 2 + q ^ 2 + r ^ 2 + t
+      ^ 2 + u ^ 2 + v ^ 2 + w ^ 2 + x ^ 2) = (a * p - q * b - r * c - d * t - u * e - f * v - g
+      * w - x * h) ^ 2 + (q * a + b * p + t * c + v * e + h * w - d * r - f * u - x * g) ^ 2 +
+      (r * a + c * p + q * d + w * e + f * x - b * t - g * u - v * h) ^ 2 + (b * r + t * a + d *
+      p + v * g + x * e - q * c - h * u - f * w) ^ 2 + (u * a + e * p + q * f + r * g + h * t -
+      b * v - c * w - x * d) ^ 2 + (b * u + v * a + d * w + f * p + h * r - x * c - q * e - t *
+      g) ^ 2 + (c * u + w * a + b * x + f * t + g * p - v * d - r * e - q * h) ^ 2 + (v * c + d
+      * u + x * a + q * g + h * p - b * w - f * r - t * e) ^ 2 := by
   reflect s
 
 /-! This is a law of the integers modulo 7. -/
