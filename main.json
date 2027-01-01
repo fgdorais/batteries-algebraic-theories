@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/batteries-equational",
  "branch": "main",
- "sha": "fbf3ce060f79a47dcb144eb482035161e235c5d4",
- "run": "https://github.com/fgdorais/batteries-equational/actions/runs/53096936045",
- "time": "2027-01-01T05:53:21+00:00",
+ "sha": "be3a136fda0f7ccb8cdca74acea41600c96d5b6f",
+ "run": "https://github.com/fgdorais/batteries-equational/actions/runs/53104895115",
+ "time": "2027-01-01T07:10:13+00:00",
  "toolchain": "leanprover/lean4:v4.38.0-rc2",
  "packages": [
   {
@@ -109,8 +109,8 @@
   "BatteriesEquationalTest.Reflection.UnitalSemiring"
  ],
  "declarations": {
-  "count": 4241,
-  "sha256": "0f481251a7eb5874e41c17306aa2926770fcf7d873893822cf072e30cb691b60",
+  "count": 4265,
+  "sha256": "25c2d3c2f5bac92ad9cb6ce953997418687554b6107aef1917642fac022eebf9",
   "file": "main.decls.txt"
  }
 }
