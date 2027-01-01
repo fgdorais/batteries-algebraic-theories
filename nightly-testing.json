@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/batteries-equational",
  "branch": "nightly-testing",
- "sha": "d1f5de8fa7960a5c427e886bcfb88d688b052067",
- "run": "https://github.com/fgdorais/batteries-equational/actions/runs/53072718287",
- "time": "2027-01-01T02:01:25+00:00",
+ "sha": "5591f9a046337aef262dd63668d5c4aaa51f9be7",
+ "run": "https://github.com/fgdorais/batteries-equational/actions/runs/53097047055",
+ "time": "2027-01-01T05:54:48+00:00",
  "toolchain": "leanprover/lean4:nightly-2026-12-31",
  "packages": [
   {
@@ -18,11 +18,20 @@
  "modules": [
   "BatteriesEquational",
   "BatteriesEquational.Categories",
+  "BatteriesEquational.GenericPoint",
+  "BatteriesEquational.GenericPoint.Attr",
+  "BatteriesEquational.GenericPoint.Group",
+  "BatteriesEquational.GenericPoint.Mixed",
+  "BatteriesEquational.GenericPoint.Point",
+  "BatteriesEquational.GenericPoint.Tactic",
+  "BatteriesEquational.GenericPoint.UnitalCommRig",
+  "BatteriesEquational.GenericPoint.UnitalCommRing",
   "BatteriesEquational.Identities",
   "BatteriesEquational.Index",
   "BatteriesEquational.Instances",
   "BatteriesEquational.ListFunctor",
   "BatteriesEquational.Morphisms",
+  "BatteriesEquational.Operations",
   "BatteriesEquational.Reflection",
   "BatteriesEquational.Reflection.AdjoinOne",
   "BatteriesEquational.Reflection.AdjoinZero",
@@ -68,6 +77,7 @@
   "BatteriesEquationalStyle",
   "BatteriesEquationalTest",
   "BatteriesEquationalTest.Arrows",
+  "BatteriesEquationalTest.GenericPoint",
   "BatteriesEquationalTest.Implications",
   "BatteriesEquationalTest.Morphisms",
   "BatteriesEquationalTest.Readme",
@@ -99,8 +109,8 @@
   "BatteriesEquationalTest.Reflection.UnitalSemiring"
  ],
  "declarations": {
-  "count": 3993,
-  "sha256": "695dd568c36713ebcc3939686806c00b1758f364db3ef57e37d717843a1cdf93",
+  "count": 4241,
+  "sha256": "0f481251a7eb5874e41c17306aa2926770fcf7d873893822cf072e30cb691b60",
   "file": "nightly-testing.decls.txt"
  }
 }

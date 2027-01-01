@@ -847,6 +847,27 @@ Equational.FnRightInv.fn_right_inv	641442194516336829
 Equational.FnRightInv.mk
 Equational.FnRightInv.rec
 Equational.FnRightInv.recOn
+Equational.GenericPoint.Theory
+Equational.GenericPoint.Theory.casesOn
+Equational.GenericPoint.Theory.cls
+Equational.GenericPoint.Theory.ctorIdx
+Equational.GenericPoint.Theory.eval
+Equational.GenericPoint.Theory.mixed
+Equational.GenericPoint.Theory.mk
+Equational.GenericPoint.Theory.mk.inj	6161078892137651851
+Equational.GenericPoint.Theory.mk.injEq	17515724429660432562
+Equational.GenericPoint.Theory.mk.noConfusion
+Equational.GenericPoint.Theory.mk.sizeOf_spec	6243763300611115135
+Equational.GenericPoint.Theory.noConfusion
+Equational.GenericPoint.Theory.noConfusionType
+Equational.GenericPoint.Theory.rec
+Equational.GenericPoint.Theory.recOn
+Equational.GenericPoint.Theory.sig
+Equational.GenericPoint.Theory.term
+Equational.GenericPoint.Theory.thm
+Equational.GenericPoint.instInhabitedTheory
+Equational.GenericPoint.instInhabitedTheory.default
+Equational.GenericPoint.theoryExt	13410539746271320958
 Equational.Group
 Equational.Group.Expr
 Equational.Group.Expr.casesOn
@@ -931,6 +952,43 @@ Equational.Group.Reflect.noConfusion
 Equational.Group.Reflect.noConfusionType
 Equational.Group.Reflect.rec
 Equational.Group.Reflect.recOn
+Equational.Group.Term
+Equational.Group.Term.act
+Equational.Group.Term.below
+Equational.Group.Term.brecOn
+Equational.Group.Term.brecOn.eq	11561864500637083116
+Equational.Group.Term.brecOn.go
+Equational.Group.Term.casesOn
+Equational.Group.Term.check
+Equational.Group.Term.ctorElim
+Equational.Group.Term.ctorElimType
+Equational.Group.Term.ctorIdx
+Equational.Group.Term.eval
+Equational.Group.Term.id
+Equational.Group.Term.id.elim
+Equational.Group.Term.id.sizeOf_spec	17265882864831263564
+Equational.Group.Term.inv
+Equational.Group.Term.inv.elim
+Equational.Group.Term.inv.inj	10365506541870307782
+Equational.Group.Term.inv.injEq	14456485292964989609
+Equational.Group.Term.inv.noConfusion
+Equational.Group.Term.inv.sizeOf_spec	4913299388546528585
+Equational.Group.Term.noConfusion
+Equational.Group.Term.noConfusionType
+Equational.Group.Term.op
+Equational.Group.Term.op.elim
+Equational.Group.Term.op.inj	7801488202869605509
+Equational.Group.Term.op.injEq	8696937769681764164
+Equational.Group.Term.op.noConfusion
+Equational.Group.Term.op.sizeOf_spec	14676479825372909183
+Equational.Group.Term.rec
+Equational.Group.Term.recOn
+Equational.Group.Term.var
+Equational.Group.Term.var.elim
+Equational.Group.Term.var.inj	3274140537135165982
+Equational.Group.Term.var.injEq	2682313866187797052
+Equational.Group.Term.var.noConfusion
+Equational.Group.Term.var.sizeOf_spec	5591092273887642420
 Equational.Group.Word
 Equational.Group.Word.below
 Equational.Group.Word.brecOn
@@ -983,6 +1041,8 @@ Equational.Group.Word.rinv
 Equational.Group.Word.rneg
 Equational.Group.Word.rpos
 Equational.Group.casesOn
+Equational.Group.check_iff	15443034233926701412
+Equational.Group.generic_point	17815264287089305286
 Equational.Group.infer
 Equational.Group.instGroupoidUnitToGroupoidSig	1798512718141657666
 Equational.Group.instInvIdInvId	291939664497548759
@@ -1253,8 +1313,12 @@ Equational.Internal.Raw.scons
 Equational.Internal.Raw.zero
 Equational.Internal.Raw.zero.elim
 Equational.Internal.Raw.zero.sizeOf_spec	136418532605118800
+Equational.Internal.Symbols
+Equational.Internal.exists_hom_mixed	14031775169676706178
 Equational.Internal.instDecidableEqRaw
 Equational.Internal.instDecidableEqRaw.decEq
+Equational.Internal.mixed
+Equational.Internal.symbol
 Equational.InvHom
 Equational.InvHom.casesOn
 Equational.InvHom.inv_hom	1837542813039787985
@@ -2233,7 +2297,58 @@ Equational.UnitalCommRig.Reflect.noConfusion
 Equational.UnitalCommRig.Reflect.noConfusionType
 Equational.UnitalCommRig.Reflect.rec
 Equational.UnitalCommRig.Reflect.recOn
+Equational.UnitalCommRig.Term
+Equational.UnitalCommRig.Term.Below
+Equational.UnitalCommRig.Term.Below.mono	8527104770378726986
+Equational.UnitalCommRig.Term.Generic
+Equational.UnitalCommRig.Term.add
+Equational.UnitalCommRig.Term.add.elim
+Equational.UnitalCommRig.Term.add.inj	5372366640205168831
+Equational.UnitalCommRig.Term.add.injEq	5452179683384043058
+Equational.UnitalCommRig.Term.add.noConfusion
+Equational.UnitalCommRig.Term.add.sizeOf_spec	10214875100942478189
+Equational.UnitalCommRig.Term.agree
+Equational.UnitalCommRig.Term.below
+Equational.UnitalCommRig.Term.below_bound	17360563366610654326
+Equational.UnitalCommRig.Term.bound
+Equational.UnitalCommRig.Term.brecOn
+Equational.UnitalCommRig.Term.brecOn.eq	11634679258341953550
+Equational.UnitalCommRig.Term.brecOn.go
+Equational.UnitalCommRig.Term.casesOn
+Equational.UnitalCommRig.Term.check
+Equational.UnitalCommRig.Term.ctorElim
+Equational.UnitalCommRig.Term.ctorElimType
+Equational.UnitalCommRig.Term.ctorIdx
+Equational.UnitalCommRig.Term.eq_of_generic	173504027890073428
+Equational.UnitalCommRig.Term.eval
+Equational.UnitalCommRig.Term.hom_eval	11217582992209086972
+Equational.UnitalCommRig.Term.mul
+Equational.UnitalCommRig.Term.mul.elim
+Equational.UnitalCommRig.Term.mul.inj	15315478062790758205
+Equational.UnitalCommRig.Term.mul.injEq	7376513882739860389
+Equational.UnitalCommRig.Term.mul.noConfusion
+Equational.UnitalCommRig.Term.mul.sizeOf_spec	11697022139516996964
+Equational.UnitalCommRig.Term.noConfusion
+Equational.UnitalCommRig.Term.noConfusionType
+Equational.UnitalCommRig.Term.one
+Equational.UnitalCommRig.Term.one.elim
+Equational.UnitalCommRig.Term.one.sizeOf_spec	17140010530549223699
+Equational.UnitalCommRig.Term.rec
+Equational.UnitalCommRig.Term.recOn
+Equational.UnitalCommRig.Term.value
+Equational.UnitalCommRig.Term.value_eq	11455485569112753751
+Equational.UnitalCommRig.Term.var
+Equational.UnitalCommRig.Term.var.elim
+Equational.UnitalCommRig.Term.var.inj	10908910106710647044
+Equational.UnitalCommRig.Term.var.injEq	8533313588938613003
+Equational.UnitalCommRig.Term.var.noConfusion
+Equational.UnitalCommRig.Term.var.sizeOf_spec	7119591936309493958
+Equational.UnitalCommRig.Term.zero
+Equational.UnitalCommRig.Term.zero.elim
+Equational.UnitalCommRig.Term.zero.sizeOf_spec	17746764465371083480
 Equational.UnitalCommRig.casesOn
+Equational.UnitalCommRig.check_iff	14420225067079231562
+Equational.UnitalCommRig.generic_point	17919208854717793062
 Equational.UnitalCommRig.infer
 Equational.UnitalCommRig.mk
 Equational.UnitalCommRig.mul_right_id	9033590791946229178
@@ -2320,7 +2435,59 @@ Equational.UnitalCommRing.Reflect.noConfusion
 Equational.UnitalCommRing.Reflect.noConfusionType
 Equational.UnitalCommRing.Reflect.rec
 Equational.UnitalCommRing.Reflect.recOn
+Equational.UnitalCommRing.Term
+Equational.UnitalCommRing.Term.add
+Equational.UnitalCommRing.Term.add.elim
+Equational.UnitalCommRing.Term.add.inj	11969599931146039185
+Equational.UnitalCommRing.Term.add.injEq	1081457497548239578
+Equational.UnitalCommRing.Term.add.noConfusion
+Equational.UnitalCommRing.Term.add.sizeOf_spec	6757335151052974646
+Equational.UnitalCommRing.Term.agree
+Equational.UnitalCommRing.Term.below
+Equational.UnitalCommRing.Term.bound
+Equational.UnitalCommRing.Term.brecOn
+Equational.UnitalCommRing.Term.brecOn.eq	17743951628566718275
+Equational.UnitalCommRing.Term.brecOn.go
+Equational.UnitalCommRing.Term.casesOn
+Equational.UnitalCommRing.Term.check
+Equational.UnitalCommRing.Term.ctorElim
+Equational.UnitalCommRing.Term.ctorElimType
+Equational.UnitalCommRing.Term.ctorIdx
+Equational.UnitalCommRing.Term.eval
+Equational.UnitalCommRing.Term.hom_eval	3756927102114731511
+Equational.UnitalCommRing.Term.mul
+Equational.UnitalCommRing.Term.mul.elim
+Equational.UnitalCommRing.Term.mul.inj	14151704891743864349
+Equational.UnitalCommRing.Term.mul.injEq	3869257574979306298
+Equational.UnitalCommRing.Term.mul.noConfusion
+Equational.UnitalCommRing.Term.mul.sizeOf_spec	10682428172294376238
+Equational.UnitalCommRing.Term.neg
+Equational.UnitalCommRing.Term.neg.elim
+Equational.UnitalCommRing.Term.neg.inj	4696310509936507173
+Equational.UnitalCommRing.Term.neg.injEq	9106257645844069331
+Equational.UnitalCommRing.Term.neg.noConfusion
+Equational.UnitalCommRing.Term.neg.sizeOf_spec	17475968268543559497
+Equational.UnitalCommRing.Term.noConfusion
+Equational.UnitalCommRing.Term.noConfusionType
+Equational.UnitalCommRing.Term.one
+Equational.UnitalCommRing.Term.one.elim
+Equational.UnitalCommRing.Term.one.sizeOf_spec	6997149107408160795
+Equational.UnitalCommRing.Term.rec
+Equational.UnitalCommRing.Term.recOn
+Equational.UnitalCommRing.Term.size
+Equational.UnitalCommRing.Term.value
+Equational.UnitalCommRing.Term.var
+Equational.UnitalCommRing.Term.var.elim
+Equational.UnitalCommRing.Term.var.inj	4295935123670286371
+Equational.UnitalCommRing.Term.var.injEq	5639066147739143069
+Equational.UnitalCommRing.Term.var.noConfusion
+Equational.UnitalCommRing.Term.var.sizeOf_spec	2793549168844138468
+Equational.UnitalCommRing.Term.zero
+Equational.UnitalCommRing.Term.zero.elim
+Equational.UnitalCommRing.Term.zero.sizeOf_spec	13760032211179457887
 Equational.UnitalCommRing.casesOn
+Equational.UnitalCommRing.check_iff	7996224561757649156
+Equational.UnitalCommRing.generic_point	2631845867064241925
 Equational.UnitalCommRing.infer
 Equational.UnitalCommRing.mk
 Equational.UnitalCommRing.mul_right_id	4477495180669454550
@@ -2799,12 +2966,19 @@ Equational.eqRigTac	2580921258152825194
 Equational.eqRingTac	2580921258152825194
 Equational.eqSemigroupTac	2580921258152825194
 Equational.eqSemiringTac	2580921258152825194
+Equational.first
+Equational.first_lt	2741885702473979536
+Equational.first_point	3591848508867421190
+Equational.first_self	16709324577011099666
 Equational.fn_comm
 Equational.fn_fix
 Equational.fn_idem
 Equational.fn_invol
 Equational.fn_left_inv
 Equational.fn_right_inv
+Equational.force
+Equational.force_eq	8988786022868443411
+Equational.genericPointTac	2580921258152825194
 Equational.hom_ct
 Equational.hom_fn
 Equational.hom_op
@@ -2818,6 +2992,7 @@ Equational.inv_invol
 Equational.inv_mul
 Equational.inv_one
 Equational.inv_op
+Equational.matchOp?	1142506750493730295
 Equational.mul_assoc
 Equational.mul_comm
 Equational.mul_cross_comm
@@ -2849,10 +3024,17 @@ Equational.op_right_distrib
 Equational.op_right_id
 Equational.op_right_inv
 Equational.op_right_nil
+Equational.point	18161019201590023924
+Equational.point_self	5258002817587904024
 Equational.reflectOption	10733047007929097194
 Equational.reflectOption.formatter	5312285938404567954
 Equational.reflectOption.parenthesizer	13851923353560064994
 Equational.reflectTac	2580921258152825194
+Equational.small
+Equational.unfoldField	8225893638189933609
+Equational.unfoldNotation?	7337941398615308645
+Equational.withPoint
+Equational.withPoint_eq	3911186010442814068
 Function.sig
 Int.instUnitalCommRing	2208888493486710388
 Int.sig
