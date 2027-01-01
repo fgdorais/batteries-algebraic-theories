@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import BatteriesEquational.GenericPoint
 import BatteriesEquational.Reflection.AdjoinOne
 import BatteriesEquational.Reflection.AdjoinZero
 public import BatteriesEquational.Reflection.CommGroup

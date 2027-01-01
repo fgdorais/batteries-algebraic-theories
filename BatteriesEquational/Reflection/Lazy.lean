@@ -17,8 +17,8 @@ share it, also when they are written differently. The two sides are compared ove
 and only a coarse atom that is left in their difference is broken up. If the difference is not zero
 when nothing is left to break up, then the equation is not a law.
 
-The polynomials here only decide which atoms to use. The proof is still a comparison of normal forms
-in the free model, checked by the kernel. The coefficients are integers for theories without
+The search here only decides which atoms to use. The proof is still a comparison of the two sides
+in a model, checked by the kernel. The coefficients are integers for theories without
 negation too, because their free models are contained in free rings. -/
 
 open Lean Meta
@@ -84,7 +84,7 @@ public meta structure Coarse where
   rep : Expr
   /-- The sum as a tree. -/
   tree : Tree
-  /-- The normal form. -/
+  /-- The normal form. It is only computed if multiplication does not commute. -/
   poly : Poly
 deriving Inhabited
 
@@ -180,5 +180,108 @@ public meta partial def hasSumFactor (ops : Array Op) : Tree → Bool
 | .atom _ => false
 | .factor _ _ t => hasSumFactor ops t
 | .node r _ ts => (ops[r]! == .mul && ts.any (hasSum ops)) || ts.any (hasSumFactor ops)
+
+/-! If multiplication is commutative, then no polynomials are needed. Instead, the two sides are
+evaluated in the integers modulo a prime, at random values of the atoms. If the results are
+different, then this is a counterexample. Otherwise, sums with the same value share a coarse atom,
+and each coarse atom gets a random value of its own. A coarse atom is left in the difference of the
+two sides if the difference changes with its value. With very small probability, equal values are a
+coincidence. Then the kernel rejects the proof, and everything is broken up. -/
+
+namespace Values
+
+/-- A prime, `2 ^ 61 - 1`. -/
+meta def prime : Nat := 2305843009213693951
+
+/-- A sequence of numbers that look random. -/
+meta def random (i : Nat) : Nat := ((i + 1) * 0x9E3779B97F4A7C15 % prime) ^ 3 % prime
+
+/-- The value of an operation. -/
+meta def evalOp (op : Op) (xs : Array Nat) : Nat :=
+  match op with
+  | .zero => 0
+  | .one => 1
+  | .neg => (prime - xs[0]!) % prime
+  | .add => (xs[0]! + xs[1]!) % prime
+  | .mul => xs[0]! * xs[1]! % prime
+
+/-- Whether a term is a sum, up to its sign. -/
+meta def isSum (ops : Array Op) : Tree → Bool
+| .node r _ ts =>
+  match ops[r]!, ts with
+  | .add, _ => true
+  | .neg, #[t] => isSum ops t
+  | _, _ => false
+| _ => false
+
+/-- The coarse atoms found so far. -/
+meta structure State where
+  /-- The coarse atoms. -/
+  coarse : Array Coarse := #[]
+  /-- The coarse atoms by value. -/
+  index : Std.HashMap Nat Nat := {}
+
+/-- The value of a term, and the term with its coarse atoms marked. -/
+meta partial def mark (ops : Array Op) : Tree → StateM State (Nat × Tree)
+| .atom i => return (random (2*i), .atom i)
+| .factor _ _ t => mark ops t
+| .node r es ts => do
+  let rs ← ts.mapM (mark ops)
+  let value := evalOp ops[r]! (rs.map (·.1))
+  unless ops[r]! == .mul do return (value, .node r es (rs.map (·.2)))
+  let factors ← (rs.zip es).mapM fun ((v, t), e) => do
+    unless isSum ops t && v != 0 do return t
+    let st ← get
+    if let some j := st.index[v]? then return .factor e j t
+    let j := st.coarse.size
+    set { coarse := st.coarse.push ⟨e, t, {}⟩, index := st.index.insert v j : State }
+    return .factor e j t
+  return (value, .node r es factors)
+
+/-- The value of a term at a point for the coarse atoms, except for those that are broken up. -/
+meta partial def eval (ops : Array Op) (opened : Std.HashSet Nat) (g : Nat → Nat) : Tree → Nat
+| .atom i => random (2*i)
+| .factor _ j t => if opened.contains j then eval ops opened g t else g j
+| .node r _ ts => evalOp ops[r]! (ts.map (eval ops opened g))
+
+/-- The coarse atoms in a term that are not broken up. -/
+meta partial def visible (opened : Std.HashSet Nat) (t : Tree) (acc : Std.HashSet Nat) :
+    Std.HashSet Nat :=
+  match t with
+  | .atom _ => acc
+  | .factor _ j t => if opened.contains j then visible opened t acc else acc.insert j
+  | .node _ _ ts => ts.foldl (init := acc) fun acc t => visible opened t acc
+
+/-- Break up the coarse atoms that are left in the difference of the two sides, from the outside in,
+until it is zero. Returns `none` if that does not happen. -/
+meta partial def refine (ops : Array Op) (a b : Tree) (opened : Std.HashSet Nat := {}) :
+    MetaM (Option (Std.HashSet Nat)) := do
+  checkSystem "reflect"
+  let difference (g : Nat → Nat) := evalOp .add
+    #[eval ops opened g a, evalOp .neg #[eval ops opened g b]]
+  let g j := random (2*j+1)
+  let d := difference g
+  if d == 0 then return some opened
+  -- a coarse atom only contains earlier ones, so the last one is not contained in another
+  for j in (visible opened b (visible opened a {})).toArray.qsort (· > ·) do
+    unless difference (fun i => if i == j then g j + 1 else g i) == d do
+      return ← refine ops a b (opened.insert j)
+  return none
+
+end Values
+
+/-- Find the coarse atoms of an equation and the ones that must be broken up, for a commutative
+multiplication. Returns the two sides with the coarse atoms marked, or `none` if the equation is not
+a law. -/
+public meta def searchValues (ops : Array Op) (a b : Tree) :
+    MetaM (Option (Array Coarse × Tree × Tree × Std.HashSet Nat)) := do
+  let (((v, a), (w, b)), st) := (do return (← Values.mark ops a, ← Values.mark ops b) :
+    StateM Values.State _).run {}
+  unless v == w do return none
+  let opened := (← Values.refine ops a b).getD (.ofArray (Array.range st.coarse.size))
+  let brokenUp := st.coarse.zipIdx.filterMap fun (c, j) =>
+    if opened.contains j then some c.rep else none
+  trace[reflect] "coarse atoms: {st.coarse.map (·.rep)}\nbroken up: {brokenUp}"
+  return some (st.coarse, a, b, opened)
 
 end Equational.Reflection.Lazy
