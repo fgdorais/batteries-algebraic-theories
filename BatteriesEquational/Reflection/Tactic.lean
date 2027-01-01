@@ -6,6 +6,7 @@ module
 
 public meta import BatteriesEquational.Reflection.Attr
 public meta import BatteriesEquational.Reflection.Lazy
+public meta import BatteriesEquational.Operations
 public meta import Lean.Elab.Tactic.Basic
 public meta import Lean.Elab.Tactic.ElabTerm
 public meta import Lean.Parser.Extra
@@ -53,17 +54,6 @@ meta def instancesOf (cls : Name) : MetaM (Array Name) := do
   let found ← (← getGlobalInstancesIndex).getUnify e
   return found.filterMap (·.globalName?)
 
-/-- Unfold a field of a concrete signature, such as `Int.sig.toAddGroupSig.op` to `Int.add`. -/
-meta partial def unfoldField (e : Expr) : MetaM Expr := do
-  let .const f _ := e.getAppFn | return e
-  let some info ← getProjectionFnInfo? f | return e
-  let args := e.getAppArgs
-  if args.size < info.numParams + 1 then return e
-  let s ← whnf args[info.numParams]!
-  let .const c _ := s.getAppFn | return e
-  let some (.ctorInfo c) := (← getEnv).find? c | return e
-  unfoldField ((mkAppN (s.getArg! (c.numParams + info.i)) args[info.numParams+1:]).headBeta)
-
 /-- Read an instance of `Reflect` for `s`. This fails for the instance that finds atoms. -/
 meta def readRule? (thy : Theory) (u : Level) (α s : Expr) (n : Name) : MetaM (Option Rule) := do
   let inst := mkConst n [u]
@@ -95,37 +85,11 @@ meta def readRule? (thy : Theory) (u : Level) (α s : Expr) (n : Name) : MetaM (
       inst, args, arity := terms.size
       forms := if form == form' then [form] else [form, form'] }
 
-/-- Find the subterms such that `e` is the operation of a rule applied to them. -/
-meta def Rule.match? (r : Rule) (e : Expr) : MetaM (Option (Array Expr)) := do
-  if r.arity == 0 then
-    -- numerals are unfolded further, to recognize `0` and `1`
-    let eq (t : Expr) : MetaM Bool := withNewMCtxDepth <|
-      if e.isAppOfArity ``OfNat.ofNat 3 then isDefEq t e
-      else withReducibleAndInstances <| isDefEq t e
-    return if ← r.forms.anyM eq then some #[] else none
-  -- first without unification
-  for form in r.forms do
-    let f := form.eta
-    if !f.isLambda && e.getAppNumArgs ≥ r.arity && e.getBoundedAppFn r.arity == f then
-      return some (e.getBoundedAppArgs r.arity)
-  r.forms.findSomeM? fun form => withNewMCtxDepth <| withReducibleAndInstances do
-    let (xs, _, t) ← lambdaMetaTelescope form r.arity
-    if ← isDefEq t e then return some (← xs.mapM instantiateMVars)
-    return none
-
 /-- Find a rule for `e`. -/
 meta def match? (rules : Array Rule) (e : Expr) : MetaM (Option (Nat × Array Expr)) := do
   for h : i in [0:rules.size] do
-    if let some xs ← rules[i].match? e then return some (i, xs)
+    if let some xs ← matchOp? rules[i].arity rules[i].forms e then return some (i, xs)
   return none
-
-/-- Unfold notation for a defined operation, such as `x - y` on `Int` to `x + -y`. -/
-meta def unfoldNotation? (e : Expr) : MetaM (Option Expr) := do
-  let some c := e.getAppFn.constName? | return none
-  if c == ``OfNat.ofNat then return none
-  let some info ← getProjectionFnInfo? c | return none
-  unless info.fromClass do return none
-  unfoldDefinition? (← withReducibleAndInstances <| whnf e)
 
 /-- Read a term, adding the atoms that are not in the list yet. -/
 meta partial def read (rules : Array Rule) (e : Expr) : StateRefT (Array Expr) MetaM Tree :=
@@ -433,7 +397,7 @@ meta def mkOp (c : Context) (ops : Array Lazy.Op) (terms : Array Term) (op : Laz
     | _ => none
   if let some n := numeral? then
     if let some e ← observing? (mkNumeral c.α n) then
-      if (← rule.match? e).isSome then return some e
+      if (← matchOp? rule.arity rule.forms e).isSome then return some e
   return rule.forms.head?.map (·.beta ys)
 
 /-- What is left of an equation when everything is multiplied out and the terms that the two sides

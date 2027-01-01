@@ -1,6 +1,7 @@
 module
 
 import BatteriesEquationalTest.Arrows
+import BatteriesEquationalTest.GenericPoint
 import BatteriesEquationalTest.Implications
 import BatteriesEquationalTest.Morphisms
 import BatteriesEquationalTest.Readme
